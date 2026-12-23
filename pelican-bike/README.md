@@ -15,6 +15,6 @@ Rebuild: `python3 audio.py && node render.js`
 `realistic/pelican_realistic.mp4` (1280x720, 30 fps) is modelled, animated and rendered in Blender.
 Rebuild from `realistic/` with Python 3.13 and `pip install bpy numpy`:
 
-    python scene3d.py --out frames          # add --scale 150 for 1080p
+    python scene3d.py --out frames --device optix   # NVIDIA RTX; omit --device for CPU. --scale 150 for 1080p
     python audio_real.py
     ffmpeg -framerate 30 -i frames/%04d.png -i soundtrack.wav -c:v libx264 -crf 18 -pix_fmt yuv420p -c:a aac -t 4 pelican_realistic.mp4

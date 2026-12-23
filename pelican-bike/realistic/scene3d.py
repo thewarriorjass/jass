@@ -12,7 +12,8 @@ ap = argparse.ArgumentParser()
 ap.add_argument('--out', default='frames')
 ap.add_argument('--frames', default='')
 ap.add_argument('--scale', type=int, default=100)
-ap.add_argument('--samples', type=int, default=40)
+ap.add_argument('--samples', type=int, default=24)
+ap.add_argument('--device', choices=['cpu', 'optix'], default='cpu', help='optix = NVIDIA RTX GPU')
 args = ap.parse_args(sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else sys.argv[1:])
 
 FPS, DUR = 30, 4.0
@@ -788,6 +789,18 @@ r.motion_blur_shutter = .45
 r.image_settings.file_format = 'PNG'
 c = scene.cycles
 c.device = 'CPU'
+if args.device == 'optix':
+    prefs = bpy.context.preferences.addons['cycles'].preferences
+    try:
+        prefs.compute_device_type = 'OPTIX'
+        prefs.get_devices()
+    except TypeError:
+        sys.exit('This Blender build has no OptiX support.')
+    for d in prefs.devices: d.use = d.type == 'OPTIX'
+    found = [d.name for d in prefs.devices if d.use]
+    if not found: sys.exit('No OptiX GPU found. Update the NVIDIA driver, or use --device cpu.')
+    print('Rendering on', ', '.join(found), flush=True)
+    c.device = 'GPU'
 c.samples = args.samples
 c.use_adaptive_sampling = True
 c.adaptive_threshold = .02
