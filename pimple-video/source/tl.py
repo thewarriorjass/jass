@@ -2,12 +2,12 @@
 import json, os
 HERE = os.path.dirname(os.path.abspath(__file__)); FPS = 30
 # (name, folder, first source frame, number of frames)
-SHOTS = [('dive', 's1', 0, 88), ('hairs', 's2', 0, 63), ('snot', 's3', 2, 46), ('nerve', 's4', 0, 86), ('brain', 's4b', 2, 40), ('lungs', 's5', 2, 36), ('cords', 's6', 0, 45),
-         ('press', 's7c', 1, 56), ('aah1', 's7b2', 0, 23), ('aah2', 's7b2', 31, 23), ('aah3', 's7b2', 63, 35), ('hold', 's7b2', 99, 11), ('choo', 's9', 0, 29), ('cloud', 's10g', 1, 99),
-         ('pinch', 's11', 0, 62), ('tear', 's11b', 0, 90), ('pimple', 's12', 0, 126)]
+SHOTS = [('open', 'p1', 0, 88), ('rew', 'REW', 0, 20), ('ride', 'p3', 6, 50), ('jam', 'p4', 14, 62), ('germs', 'p5', 4, 72), ('alarm', 'p6', 0, 36), ('breach', 'p7', 0, 56), ('pus', 'p8', 0, 46),
+         ('swell', 'p8b', 0, 38), ('finger', 'p9', 0, 56), ('squeeze', 'p10', 0, 44), ('hold', 'p10', 44, 10), ('pop', 'p11', 0, 26), ('free', 'p12', 0, 94), ('below', 'p13', 0, 78), ('scar', 'p14', 0, 48), ('patch', 'p15', 0, 104), ('next', 'p16', 0, 106)]
+if os.path.exists(f'{HERE}/shots.json'): SHOTS = [tuple(x) for x in json.load(open(f'{HERE}/shots.json'))]
 ST = {}; f = 0
 for n, d, a, k in SHOTS: ST[n] = f / FPS; f += k
-NF = f; DUR = NF / FPS
+NF = f; DUR = NF / FPS; A0 = {n: a for n, d, a, k in SHOTS}
 
 
 def shot(i):
@@ -18,9 +18,12 @@ def shot(i):
     n, d, a, k = SHOTS[0]; return n, d, a, 0, k
 
 
-HIT = dict(snot=ST['snot'] + 7 / 30, spark=ST['nerve'] + 27 / 30, brain=ST['brain'] + 3 / 30, slam=ST['cords'] + 17 / 30, choo=ST['choo'], burst=ST['cloud'], rip=ST['tear'] + 1.25, end=DUR)
-# voice: id -> (take file, start time, playback speed); filled by pickvo.py
+def at(n, sf): return ST[n] + (sf - A0[n]) / FPS      # time of a source frame
+
+
+HIT = dict(slam=at('jam', 22), wave=at('alarm', 3), crash=at('breach', 20), pop=ST['pop'], burst=ST['free'], rip=at('below', 39), slap=at('patch', 24), land=at('next', 12.6), end=DUR)
+TK = [at('germs', t * 30) for t in (.55, .80, 1.02, 1.22, 1.40, 1.56, 1.70, 1.83)]; POUNCE = at('germs', 62)
 VO = json.load(open(f'{HERE}/vo.json')) if os.path.exists(f'{HERE}/vo.json') else {}
 if __name__ == '__main__':
     print(NF, 'frames', round(DUR, 2), 's')
-    for n, *_ in SHOTS: print(f'{n:7s} {ST[n]:6.2f}')
+    for n, *_ in SHOTS: print(f'{n:8s} {ST[n]:6.2f}')

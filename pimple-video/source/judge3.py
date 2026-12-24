@@ -5,7 +5,7 @@ import sys; sys.path.insert(0,'pz'); from lines import L
 only=sys.argv[1:]
 db=json.load(open('pz/scores2.json')) if os.path.exists('pz/scores2.json') else {}
 m=WhisperModel('tts/whm',device='cpu',compute_type='int8',cpu_threads=int(os.environ.get("CT","2")))
-W=lambda s: re.sub(r"[^a-z0-9 ]","",s.lower().replace('-',' ').replace('twenty seven','27')).split()
+W=lambda s: re.sub(r"[^a-z0-9 ]","",s.lower().replace('-',' ').replace('eighty five percent','85')).split()
 for f in sorted(glob.glob('pz/takes/*.wav')):
     n=os.path.basename(f)[:-4]; k=n.split('_')[0]
     if n in db or k not in L or (only and k not in only): continue

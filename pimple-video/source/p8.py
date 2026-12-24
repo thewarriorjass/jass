@@ -1,6 +1,6 @@
 """Shot 8: the trap fills with pus and closes in on the drop from every side."""
 from w2 import *
-N=56; E=N/FPS
+N=47; E=N/FPS
 r=np.random.default_rng(6); nb=190; A=r.uniform(0,6.28,nb); Z0=r.uniform(-7.5,7.5,nb); RB=r.uniform(.45,1.05,nb); RO=r.uniform(-.25,.5,nb); SP=r.uniform(.6,1.8,nb); PH=r.uniform(0,6.28,(nb,2))
 def st(t): q=3.55-1.75*float(ss(0,E,t))-.10*math.sin(t*2*math.pi*1.9); a=A+.35*np.sin(t*1.3+PH[:,0]); rr=q+RO+.12*np.sin(t*5+PH[:,1]); z=((Z0+SP*t*1.5+7.5)%15)-7.5; return np.stack([rr*np.cos(a)*.92,rr*np.sin(a)+1.0*0,z],1)
 def build(s):

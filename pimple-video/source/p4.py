@@ -1,7 +1,7 @@
 """Shot 4: dead skin flakes tumble in and lock the exit. The last one slams, the drop splats against it."""
 from w2 import *
 from p3 import hair_shaft
-N=60; HIT=22
+N=80; HIT=22
 PATH=Path([(0,4,0),(0,-3,0),(0,-9,0),(0,-16,0)])
 def rad(S,T): return 2.6+.16*np.cos(2*T+.3*S)+.12*np.sin(3*T-.5*S)+.10*np.abs(np.sin(S*1.2))**.6+.25*ss(12,17,S)
 def mat_flake():

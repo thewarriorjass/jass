@@ -1,6 +1,6 @@
 """Shot 16: teaser. A mosquito drops onto the skin and lowers her needle towards the drop, and the lens."""
 from w2 import *
-N=122; E=N/FPS; LAND=.42
+N=int(os.environ.get("N16","107")); E=N/FPS; LAND=.42
 def tube(pts,n=40):
     from scipy.interpolate import CubicSpline
     pts=np.asarray(pts,float); u=np.r_[0,np.cumsum(np.linalg.norm(np.diff(pts,axis=0),axis=1))]; return CubicSpline(u,pts)(np.linspace(0,u[-1],n))
@@ -45,15 +45,15 @@ def legs(B,q,dk,wh):
             for z in (.27,.45,.62,.74,.84,.93): i=int(z*n); W.append(P[i-2:i+3]); WR.append(rr[i-2:i+3]*1.12)
     strands('legs',np.array(C),np.array(R),dk,nseg=9); strands('legw',np.array(W),np.array(WR),wh,nseg=9)
 def pose(t):
-    bob=.05*math.sin(t*9)*math.exp(-max(t-LAND,0)*.8); z=kf(t,(0,4.6),(LAND,1.28)) if t<LAND else 1.32-.30*math.exp(-(t-LAND)*7)*math.cos((t-LAND)*24)*1.; st=float(ss(2.75,E-.10,t)); y=kf(t,(0,2.2),(LAND,.35)); pit=kf(t,(0,-.35),(LAND,.05),(2.3,.10),(2.75,-.04)); return np.array([.03*math.sin(t*5),y-1.05*st**2,z+bob-.33*st]),np.array([pit+.36*st,.04*math.sin(t*3),.05*math.sin(t*2)])
+    bob=.05*math.sin(t*9)*math.exp(-max(t-LAND,0)*.8); z=kf(t,(0,4.6),(LAND,1.28)) if t<LAND else 1.32-.30*math.exp(-(t-LAND)*7)*math.cos((t-LAND)*24)*1.; st=float(ss(E-.62,E+.02,t)); y=kf(t,(0,2.2),(LAND,.35)); pit=kf(t,(0,-.35),(LAND,.05),(2.3,.10),(2.75,-.04)); return np.array([.03*math.sin(t*5),y-2.35*st**1.6,z+bob-.02*st]),np.array([pit+.16*float(ss(E-1.3,E-.75,t))*(1-st)-.30*st,.04*math.sin(t*3),.05*math.sin(t*2)])
 def build(s):
     world((1,1,1),.55,f'{HERE}/tex/garden2.hdr',rot=.9); W=bpy.context.scene.world.node_tree; bg=[n for n in W.nodes if n.type=='BACKGROUND'][0]; e=[n for n in W.nodes if n.type=='TEX_ENVIRONMENT'][0]; mx=W.nodes.new('ShaderNodeMix'); mx.data_type='RGBA'; mx.blend_type='MULTIPLY'; mx.inputs[0].default_value=1; mx.inputs[7].default_value=(1.5,.55,.95,1); W.links.new(e.outputs[0],mx.inputs[6]); W.links.new(mx.outputs[2],bg.inputs[0]); s.view_settings.exposure=.05
-    sk=Skin(tone=(.80,.44,.30),n=560); sk.set(g=.02,head=0); sk.colour(red=.12,head=0); sk.fuzz(free=.6,g=.02,k=260); light('AREA',(-5,-5,4),620,(1,.62,.34),1.8,look=(0,0,1)); light('AREA',(5,3,4),800,(1,.30,.62),2.,look=(0,0,1)); light('AREA',(4,-6,2.),340,(.35,.55,1),2.,look=(0,0,1)); light('AREA',(0,6,3),500,(1,.45,.25),2.,look=(0,0,1)); B=D.objects.new('B',None); link(B); Wg,dk,wh=body(B); he=Hero(); c=cam(24,3.2); hz=np.array([.05,-2.45,.30])
+    sk=Skin(tone=(.70,.34,.24),n=560); sk.set(g=.02,head=0); sk.colour(red=.12,head=0); sk.fuzz(free=.6,g=.02,k=260); light('AREA',(-5,-5,4),620,(1,.62,.34),1.8,look=(0,0,1)); light('AREA',(5,3,4),800,(1,.30,.62),2.,look=(0,0,1)); light('AREA',(4,-6,2.),340,(.35,.55,1),2.,look=(0,0,1)); light('AREA',(0,6,3),500,(1,.45,.25),2.,look=(0,0,1)); B=D.objects.new('B',None); link(B); Wg,dk,wh=body(B); he=Hero(); c=cam(24,3.2); hz=np.array([.05,-2.45,.30])
     for f in range(-1,N+2):
-        t=f/FPS; p,e_=pose(t); key(B,f,p,eul=e_); fl=float(ss(LAND+.35,LAND,t)); 
+        t=f/FPS; p,e_=pose(t); key(B,f,p,eul=e_); fl=max(float(ss(LAND+.35,LAND,t)),float(ss(E-.6,E-.3,t))); 
         for w,sd in Wg: key(w,f,eul=(.10+.25*fl*math.sin(f*2.4),0,sd*lerp(.13,-1.15,fl)+0) if True else None)
-        th=float(ss(2.75,E-.05,t)); a=kf(t,(0,-1.0),(LAND,-.75),(2.4,.42),(E,.06)); D_=kf(t,(0,8.2),(LAND,7.4),(1.6,6.0),(2.75,5.2),(E,4.25)); h=kf(t,(0,2.5),(LAND,1.5),(2.4,1.15),(E,.50)); ctr=np.array([0,-.35-.75*th,0]); cp=ctr+np.array([math.sin(a)*D_,-math.cos(a)*D_,h]); lk=np.array([0,-.5-.9*th,kf(t,(0,2.4),(LAND,1.0),(2.4,1.05),(E,.62))]); sh=shk(t,.02+.12*math.exp(-max(t-LAND,0)*7)*(t>=LAND)+.05*th,12); key(c,f,cp+sh,lk+sh*.5,roll=kf(t,(0,-.25),(LAND,.08),(2.4,-.10),(E,.05)),up=(0,0,1)); tip=np.array(Matrix.Translation(p)@__import__('mathutils').Euler(e_).to_matrix().to_4x4()@Vector((0,-1.3,-.4))); keyv(c.data.dof,'focus_distance',f,float(np.linalg.norm(cp-tip))); j=.05*th*math.sin(t*50); he.put(f,hz+np.array([.30*float(ss(2.6,3.4,t))+j,-.0,.0]),.31)
+        th=float(ss(2.75,E-.05,t)); a=kf(t,(0,-1.0),(LAND,-.75),(2.4,.42),(E,.06)); D_=kf(t,(0,6.6),(LAND,5.3),(1.6,4.2),(2.75,4.0),(E-.5,4.1),(E,3.3)); h=kf(t,(0,2.5),(LAND,1.5),(2.4,1.15),(E,1.22)); ctr=np.array([0,-.35-.75*th,0]); cp=ctr+np.array([math.sin(a)*D_,-math.cos(a)*D_,h]); lk=np.array([0,-.5-.9*th,kf(t,(0,2.4),(LAND,1.0),(2.4,1.05),(E,1.18))]); sh=shk(t,.02+.12*math.exp(-max(t-LAND,0)*7)*(t>=LAND)+.05*th,12); key(c,f,cp+sh,lk+sh*.5,roll=kf(t,(0,-.25),(LAND,.08),(2.4,-.10),(E,.05)),up=(0,0,1)); tip=np.array(Matrix.Translation(p)@__import__('mathutils').Euler(e_).to_matrix().to_4x4()@Vector((0,-1.3,-.4))); keyv(c.data.dof,'focus_distance',f,float(np.linalg.norm(cp-tip))); j=.05*th*math.sin(t*50); he.put(f,hz+np.array([.30*float(ss(2.6,3.4,t))+j+.75*float(ss(E-1.1,E-.3,t)),-.0,.0]),.31)
     def upd(f):
-        t=f/FPS; s.frame_set(f); legs(B.matrix_world.copy(),float(ss(LAND,LAND-.22,t)),dk,wh); he.shape(t,.06+.10*float(ss(2.4,3.6,t)),st=.92+.05*math.sin(t*12))
+        t=f/FPS; s.frame_set(f); legs(B.matrix_world.copy(),max(float(ss(LAND,LAND-.22,t)),.8*float(ss(E-.45,E,t))),dk,wh); he.shape(t,.06+.10*float(ss(2.4,3.6,t)),st=.92+.05*math.sin(t*12))
     return upd
 if __name__=='__main__': run('p16',build)

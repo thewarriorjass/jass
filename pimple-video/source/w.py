@@ -256,6 +256,7 @@ def run(shot, build, w=720, h=1280, spp=8):
             if n.type == 'BSDF_PRINCIPLED': n.subsurface_method = 'BURLEY'
     print("built", round(time.time() - t, 1), flush=True)
     for f in fr:
-        t = time.time();
+        t = time.time()
+        if os.path.exists(f"{out}/{f:04d}.png"): continue
         if upd: upd(f)
         s.frame_set(f); s.render.filepath = f"{out}/.{f:04d}.{os.getpid()}.png"; bpy.ops.render.render(write_still=True); os.replace(s.render.filepath, f"{out}/{f:04d}.png"); print(shot, f, round(time.time() - t, 1), flush=True)

@@ -1,6 +1,6 @@
 """Shot 8b: days in one second. The skin swells while the light sweeps over it."""
 from w2 import *
-N=44; E=N/FPS
+N=39; E=N/FPS
 def grow(t): return .20+.86*float(ss(0,E*.95,t))+.045*abs(math.sin(t*2*math.pi*1.9))**5
 def build(s):
     world((1,1,1),.42,f'{HERE}/tex/garden2.hdr',rot=.35); s.view_settings.exposure=.02; sk=Skin(); sk.fuzz(g=.4); c=cam(22,2.6); H=Head(); W=bpy.context.scene.world.node_tree; mp=[n for n in W.nodes if n.type=='MAPPING'][0]; en=[n for n in W.nodes if n.type=='TEX_ENVIRONMENT'][0]; bn=[n for n in W.nodes if n.type=='BACKGROUND'][0]; mxx=W.nodes.new('ShaderNodeMix'); mxx.data_type='RGBA'; mxx.blend_type='MULTIPLY'; mxx.inputs[0].default_value=1; W.links.new(en.outputs[0],mxx.inputs[6]); W.links.new(mxx.outputs[2],bn.inputs[0]); TI=mxx.inputs[7]; L=[light('AREA',(-6,-3,4),900,(1,.62,.30),1.2,look=(0,0,.4)),light('AREA',(5,3,3),420,(.75,.20,1),2.,look=(0,0,.4)),light('AREA',(4,-6,2),320,(.30,.45,1),2.,look=(0,0,.4))]
