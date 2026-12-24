@@ -189,7 +189,7 @@ def frame(i, ui=True):
         nonlocal dx, dy, r; x = shake(t, t0, a, dd); dx += x[0]; dy += x[1]; r += x[2]
     aft = lambda h: t - HIT[h]; on = lambda h: t >= HIT[h]
     if n == 'open':
-        fl = .26 * np.exp(-k / 1.2); g = float(ss(.5, 2.4, q)); a = 2 + 11 * g * g; dx, dy, r = a * np.sin(t * 97), a * np.cos(t * 83), .04 * a * np.sin(t * 61); z = 1.05 + .04 * g + .07 * np.exp(-k / 3); u = float(ss(K / FPS - .62, K / FPS, q)); ub = .22 * u + .10 * np.exp(-k / 3); cx, cy = np.clip(X[0], 250, 830), np.clip(X[1], 500, 1300); ca = 1 + 6 * u; top = .22
+        fl = .05 * np.exp(-k / 1.2); g = float(ss(.5, 2.4, q)); a = 2 + 11 * g * g; dx, dy, r = a * np.sin(t * 97), a * np.cos(t * 83), .04 * a * np.sin(t * 61); z = 1.05 + .04 * g + .07 * np.exp(-k / 3); u = float(ss(K / FPS - .62, K / FPS, q)); ub = .22 * u + .10 * np.exp(-k / 3); cx, cy = np.clip(X[0], 250, 830), np.clip(X[1], 500, 1300); ca = 1 + 6 * u; top = .22
     elif n == 'rew': ca = 3; z = 1.05
     elif n == 'ride':
         ub = .05 + .28 * np.exp(-k / 2.5) + .20 * max(0, 1 - end / 5) ** 2; fl = .10 * np.exp(-k / 2); flc = (1, .7, .4); cx, cy = 540 + .4 * (X[0] - 540), 960 + .4 * (X[1] - 960); ca = 2
@@ -274,7 +274,7 @@ def overlay(img, i, t, n, k, K, q):
         j = max(a for a, h in enumerate(TK) if t >= h); e = t - TK[j]; s = f'x{2 ** (j + 1)}'; hud.paste(img, T_((s,), 170 + 9 * j, .12, (170, 255, 60)), 540, 1500, 1 + .45 * np.exp(-e * 16), min(1, (POUNCE + .12 - t) / .08), -4)
     if n == 'germs': word(img, 'YUM!', 235, 545, 1500, t, POUNCE + .14, 99, -7, (170, 255, 60), 8, i)
     if n == 'breach': word(img, 'CRASH!', 215, 550, 1500, t, HIT['crash'], HIT['crash'] + .75, -6, (150, 225, 255), 9 * np.exp(-max(t - HIT['crash'], 0) * 5), i)
-    if n == 'squeeze': word(img, 'NOOOO!', 250, 560, 1650, t, T('squeeze') + .05, T('hold'), -3, (255, 60, 40), 4 + 9 * k / K, i, .09)
+    if n == 'squeeze': word(img, 'NOOOO!', 250, 560, 1650, t, T('squeeze') + .80, T('hold') + .10, -3, (255, 60, 40), 4 + 9 * k / K, i, .09)
     if n == 'pop': word(img, 'POP!', 440, 540, 1010, t, T('pop') + .03, 99, -7, (255, 214, 10), 15 * np.exp(-q * 3), i, .10)
     if n == 'free':
         a0 = EV.get('pct0', 1.5)

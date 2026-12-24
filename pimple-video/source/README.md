@@ -6,6 +6,7 @@
 - `w.py`, `nose.py`: shared tools from the sneeze episode (sculpting with distance fields, tissue and liquid materials, cameras, lights, strands, droplets).
 - `w2.py`: new shared tools: `Hero` (the liquid golden drop with squash, stretch and wobble), `Skin` (living skin with pores, hairs, redness, bulge, crater and ripples), `Head` (the see-through white head with the drop inside), `Finger` (sculpted fingertips with nails), `glow` (light that does not show up in reflections).
 - `p1` race to the pimple, `p3` surfing up the hair, `p4` dead skin slams shut, `p5` germs doubling, `p6` alarm wave, `p7` white blood cells break in, `p8` pus and pressure, `p8b` time-lapse swelling, `p9` giant fingers, `p10` squeeze and held breath, `p11` pop, `p12` slow-motion freedom, `p13` what happens underneath, `p14` scar, `p15` patch, `p16` mosquito teaser. `p10w` is the wide version for the thumbnail.
+- `p5b`, `p8d`, `p12b`, `p15b` are the final versions of those shots (round germs, matching white cells, cleaner goo, cleaner patch); `p5`, `p8`, `p12`, `p15` are the earlier ones.
 - `final_p.sh`, `final_list.txt`: the render queue with the exact frame ranges used.
 
 **Voice**

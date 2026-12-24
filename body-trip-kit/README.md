@@ -85,6 +85,12 @@ Before writing anything, look at the reference: make a contact sheet of the fini
 - (#4) Do not show the same word as a caption and as a giant word at once (list of exceptions in `caps4.py`).
 - (#4) Trailing sound of one line must not overlap the next one: the table printed by `mix2.py` shows start and end of each line.
 - (#4) `ed.py` applies several text edits to a file only if every one of them matches: safer than sed on long lines.
+- (#4) Before the long render, make one full-size frame of every shot (about 2 minutes in total) and look at it closely. It showed faceted germs and cube-like cells that small test pictures had hidden.
+- (#4) `final_p.sh` reads its list once at the start. After changing `final_list.txt`, stop it and start it again: finished frames are kept.
+- (#4) The final frames took about 4 hours on four cores. `render_all4.py` in 3 parts took under 10 minutes; `need4.py` takes about 10 minutes on one core, so run it in the background.
+- (#4) Run `flash.py` on the rough draft too: the rewind effect broke the limit (3.5 flashes in one second) long before the final frames existed.
+- (#4) Keep the very first frame clean (no white flash on it): it is what people see before the video plays.
+- (#4) Giant words must start with their own voice line, not with the shot.
 
 ## Where #5 can beat #4
 
