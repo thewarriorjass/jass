@@ -1,0 +1,20 @@
+[
+{"id": "a1", "take": "a1_3", "t": 0.0, "speed": 1.1, "gap": 0.14},
+{"id": "b1", "take": "b1_4", "t": "hairs-0.17", "speed": 1.12, "db": 0.5, "gap": 0.08},
+{"id": "c1", "take": "c1_1", "t": "snot+0.36", "speed": 1.08, "db": 3},
+{"id": "d1", "take": "d5_h12", "t": "nerve+0.02", "speed": 1.1, "gap": 0.12},
+{"id": "f1", "take": "f1_h2", "t": "brain+0.09", "a": 0.02, "b": 1.46, "speed": 1.22, "db": 1.5, "mega": 1, "hall": 0.18},
+{"id": "g1", "take": "g1_h1", "t": "lungs+0.10", "speed": 1.0},
+{"id": "h1", "take": "h2_h21", "on": ["slams", "slam"], "off": 0.0, "speed": 1.0, "semi": 1, "db": 1},
+{"id": "i1", "take": "i4_h21", "t": "press+0.10", "speed": 1.13, "semi": 1, "gap": 0.08},
+{"id": "j1", "take": "k2_h0", "t": "aah1+0.0", "a": 0.88, "b": 1.55, "speed": 0.95, "hall": 0.12, "db": -1},
+{"id": "j2", "take": "k2_h0", "t": "aah2+0.0", "a": 1.58, "b": 2.18, "speed": 0.88, "semi": 2, "hall": 0.16, "db": 0},
+{"id": "j3", "take": "k2_h0", "t": "aah3+0.0", "a": 2.24, "b": 2.95, "speed": 0.72, "semi": 3, "hall": 0.22, "db": 1},
+{"id": "k1", "take": "k1_1", "t": "choo+0.06", "a": 0.82, "b": 1.5, "speed": 0.8, "semi": 1, "hall": 0.4, "db": 3},
+{"id": "k2", "take": "k1_h0", "t": "choo+0.06", "a": 0.68, "b": 1.14, "speed": 0.62, "semi": -5, "hall": 0.4, "db": 0, "pan": -0.3},
+{"id": "k3", "take": "k1_h1", "t": "choo+0.08", "a": 0.7, "b": 1.12, "speed": 0.62, "semi": 3, "hall": 0.4, "db": -2, "pan": 0.3},
+{"id": "m1", "take": "m1_h0", "t": "cloud+0.42", "speed": 1.06, "gap": 0.12},
+{"id": "n1", "take": "n1_h1", "t": "pinch+0.16", "speed": 1.02},
+{"id": "n3", "take": "n4_h12", "on": ["tore", "rip"], "off": -0.02, "speed": 1.0},
+{"id": "o1", "take": "o3_h10", "t": "pimple+0.10", "speed": 1.0, "gap": 0.14}
+]
