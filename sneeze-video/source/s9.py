@@ -6,7 +6,7 @@ LEN=52.
 def pos_s(t): return 1.5+34*t+26*t*t
 def rad(S,T): return (2.75+.30*np.cos(2*T+.12*S)+.22*np.sin(3*T-.3*S)+.16*np.sin(S*.9))*(1-.16*np.exp(-((S-47)/3.5)**2))+.9*np.clip((S-49)/3,0,1)**2
 def build(s):
-    world((1,1,1),1.15,f'{HERE}/tex/garden.hdr',rot=.2); s.view_settings.exposure=.05; s.render.motion_blur_shutter=.26; r=np.random.default_rng(12); m=tissue(tint=(1.,.60,.66),sat=1.25,glow=.16,glow_col=(1,.05,.08),veins=.4); tunnel(PATH,rad,m,s1=LEN,ns=620,nt=200,uv=(2,.085),disp=lambda V,S,T:.28*fbm(V*.8,3))
+    world((1,1,1),1.15,f'{HERE}/tex/garden2.hdr',rot=.2); s.view_settings.exposure=.05; s.render.motion_blur_shutter=.26; r=np.random.default_rng(12); m=tissue(tint=(1.,.60,.66),sat=1.25,glow=.16,glow_col=(1,.05,.08),veins=.4); tunnel(PATH,rad,m,s1=LEN,ns=620,nt=200,uv=(2,.085),disp=lambda V,S,T:.28*fbm(V*.8,3))
     n=300; sr=r.uniform(4,49,n); th=r.uniform(0,6.28,n); L=r.uniform(1.1,2.2,n); u=np.linspace(0,1,12); C=np.zeros((n,12,3)); sd=r.normal(0,.3,n)
     for i in range(n): R=rad(sr[i],th[i])*1.04; rr=R-L[i]*np.sin(u*1.1)*.42; a=th[i]+sd[i]*u; C[i]=PATH.pos(np.full(12,sr[i])+L[i]*1.25*u**1.3,rr*np.cos(a),rr*np.sin(a))
     strands('hairs',C,(1-u**1.5*.93)[None]*r.uniform(.026,.055,n)[:,None],princ('hair',(.035,.014,.008),.22,coat=.6,rim=(1,.7,.4),rim_s=.5),nseg=6)

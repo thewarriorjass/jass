@@ -62,7 +62,7 @@ for w in ('left', 'right'):
     if w in EV: fx.add(whoosh(.42, 250, 5000, .45), EV[w] - .12, .40, -.8 if w == 'left' else .8, ROOM); fx.add(thump(140, 60, .2, 6), EV[w], .35)
 fx.add(whoosh(.4, 300, 3000, .85), S['snot'] - .30, .30)
 # ================= 3 snot
-h = HIT['snot']; fx.add(splat(), h, .95, rev=WET, mix=.4); fx.add(boom(1.1, 110, 36), h, .60)
+h = HIT['snot']; fx.add(splat(), h, .72, rev=WET, mix=.3); fx.add(boom(1.1, 110, 36), h, .60)
 for t0 in h + .08 + np.sort(rng.exponential(.35, 26)):
     if t0 < S['nerve']: fx.add(bubble(), t0, rng.uniform(.08, .24), rng.uniform(-.8, .8), WET)
 fx.add(creak(.8, 40, 90), h + .45, .14, .2, WET)

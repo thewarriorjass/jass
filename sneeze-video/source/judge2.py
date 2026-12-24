@@ -2,7 +2,7 @@
 import glob,os,json,re,numpy as np,soundfile as sf,librosa,difflib,sys
 from faster_whisper import WhisperModel
 L={}
-for f in ('record.py','record2.py','record3.py'):
+for f in ('record.py','record2.py','record3.py','record4.py'):
     s=open('sz/'+f).read().split('L=dict(')[1]; d=0
     for i,c in enumerate(s):
         d+=c=='('; d-=c==')'

@@ -92,7 +92,7 @@ def light(kind, loc, power, col, size=.5, look=None, parent=None, spot=60):
     o = link(D.objects.new("L", ld)); o.location = loc
     if look is not None: o.rotation_mode = "QUATERNION"; o.rotation_quaternion = (Vector(look) - Vector(loc)).to_track_quat("-Z", "Y")
     if parent: o.parent = parent
-    return o
+    o.visible_camera = False; return o
 
 
 def key(o, f, loc=None, look=None, roll=0., quat=None, scale=None, eul=None, up=None):

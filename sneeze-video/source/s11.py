@@ -1,6 +1,6 @@
 """Shot 11a: a pinched nose holding a sneeze in. Cheeks balloon, everything trembles."""
 from w import *
-import nose
+import nose,head2
 from nose import smin,ell
 N=66
 def fingers(P,press,jit):
@@ -10,7 +10,7 @@ def fingers(P,press,jit):
         ax=np.array(b)-np.array(a); ax/=np.linalg.norm(ax); s=(X-np.array(a))@ax; f=f+.018*np.exp(-((s-1.02)/.035)**2)+.014*np.exp(-((s-1.14)/.03)**2)+.012*np.exp(-((s-.93)/.03)**2); d=np.minimum(d,f)
     return d
 def build(s):
-    world((1,1,1),.50,f'{HERE}/tex/garden.hdr',rot=1.5); s.view_settings.exposure=.04; light('AREA',(5,-6,4),800,(1,.74,.48),2.2,look=(0,0,0)); light('AREA',(-5,-3,-3),420,(.40,.62,1),3,look=(0,0,0)); light('AREA',(-3,2,4),500,(1,.35,.25),2,look=(0,0,0)); c=cam(38,3.); sk=nose.skin(); fm=D.meshes.new('fing'); fm.materials.append(sk); fo=link(D.objects.new('fing',fm))
+    world((1,1,1),.50,f'{HERE}/tex/garden2.hdr',rot=1.5); s.view_settings.exposure=.04; light('AREA',(5,-6,4),800,(1,.74,.48),2.2,look=(0,0,0)); light('AREA',(-5,-3,-3),420,(.40,.62,1),3,look=(0,0,0)); light('AREA',(-3,2,4),500,(1,.35,.25),2,look=(0,0,0)); c=cam(38,3.); sk=nose.skin(); head2.dress(False); fm=D.meshes.new('fing'); fm.materials.append(sk); fo=link(D.objects.new('fing',fm))
     for f in range(-1,N+2):
         t=f/FPS; g=float(ss(0,2.,t)); sh=shk(t,.02+.07*g,13); a=kf(t,(0,.80),(2.2,.30)); D_=kf(t,(0,6.6),(2.2,5.0)); lk=np.array([0,-.55,-.45]); key(c,f,np.array([math.sin(a)*D_,-math.cos(a)*D_,.1])+sh,lk+sh*.7,roll=.06*math.sin(t*5)+sh[0]*.5); keyv(c.data.dof,'focus_distance',f,D_-.9)
     def upd(f):

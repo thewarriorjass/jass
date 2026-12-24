@@ -1,13 +1,13 @@
 """Shot 1 (and the loop ending, shot 12): pollen riding the wind, then the dive into the nostril."""
 from w import *
-import nose
+import nose,head2
 N=98; MODE='dive'
 def rig(s,seed=0):
-    world((1,1,1),.75,f'{HERE}/tex/garden.hdr',rot=.55); s.view_settings.exposure=.05; nose.make(res=.055,cache=f'{HERE}/tex/face0_v3.npz')
+    world((1,1,1),.75,f'{HERE}/tex/garden2.hdr',rot=.55); s.view_settings.exposure=.05; nose.make(res=.055,cache=f'{HERE}/tex/face0_v4.npz',box=((-5.4,-2.0,-7.6),(5.4,5.6,6.6))); head2.dress()
     light('AREA',(-4,-7,4),900,(1,.78,.50),2.5,look=(0,0,0)); light('AREA',(5,-4,-4),300,(.40,.68,1),3,look=(0,0,0)); light('POINT',(.40,-.15,1.0),9,(1,.10,.05),.12); light('POINT',(-.40,-.15,1.0),9,(1,.10,.05),.12)
     pm=pollen(mat_pollen()); po=inst(pm,'hero'); r=np.random.default_rng(2); fl=[]
     for i in range(46): o=inst(pm,'fl'); fl.append((o,np.array([r.uniform(-2.6,2.6),r.uniform(-9.5,-1.8),r.uniform(-4.8,-.4)]),r.uniform(.02,.075),r.uniform(-3,3,3),r.uniform(0,6.28,3)))
-    d=r.uniform(-1,1,(500,3))*[3,5,3]+[0,-6,-2.4]; points('fz',d,r.uniform(.004,.013,500),emit('fz',(1,.85,.45),2.5)); return po,fl
+    d=r.uniform(-1,1,(500,3))*[3,5,3]+[0,-6,-2.4]; d=d[np.linalg.norm(d[:,None]-np.stack([lerp(a_,b_,k_) for a_,b_ in (((1.25,-5.1,-5.3),(-.35,-5.,-5.1)),((-.35,-5.,-5.1),(-1.35,-3.9,-4.3)),((-1.35,-3.9,-4.3),(-.25,-2.7,-3.6)),((-.25,-2.7,-3.6),(.42,-1.55,-2.65))) for k_ in np.linspace(0,1,6) for a_,b_ in ((np.array(a_),np.array(b_)),)])[None],axis=-1).min(1)>.8]; points('fz',d,r.uniform(.004,.013,len(d)),emit('fz',(1,.85,.45),2.5)); return po,fl
 START=dict(cam=np.array([1.25,-5.1,-5.3]),look=np.array([.05,-.9,-1.05]),pol=np.array([1.12,-4.02,-4.55]))
 def build(s):
     po,fl=rig(s); c=cam(24,2.2); c.data.dof.use_dof=True; hd=light('POINT',(0,0,0),0,(1,.45,.28),.04,parent=c)

@@ -13,6 +13,14 @@ T = lambda n: ST[n]
 
 
 # ------------------------------------------------------------------ source frames
+@lru_cache(1)
+def _calm():
+    F = list(range(1, 57)); m = np.array([((cv2.imread(f'{HERE}/fin/s7c/{i:04d}.png')[::4, ::4, 2] / 255.) ** 2.2).mean() for i in F]); p = np.polyval(np.polyfit(F, m, 2), F); return {i: float(q / v) * (1 + .03 * np.sin(i * .35)) for i, q, v in zip(F, p, m)}
+
+
+def calm(f): return _calm().get(int(f), 1.)
+
+
 @lru_cache(4)
 def src(d, f):
     p = f'{HERE}/fin/{d}/{f:04d}.png'
@@ -21,6 +29,8 @@ def src(d, f):
         if not c: return np.zeros((H, W, 3), np.float32) + .2
         p = min(c, key=lambda q: abs(int(q[-8:-4]) - f))
     a = cv2.imread(p)[..., ::-1].astype(np.float32) / 255
+    if d == 's7c': a = np.clip(a ** 2.2 * calm(f), 0, 1) ** (1 / 2.2)      # no rapid red flicker
+    if d == 's2': a = a[:, ::-1].copy()          # mirrored so that left is left
     a = cv2.resize(a, (W, H), interpolation=cv2.INTER_LANCZOS4)
     return np.clip(a + .60 * (a - cv2.GaussianBlur(a, (0, 0), 1.7)), 0, 1)
 
@@ -93,7 +103,7 @@ def splat_map(seed, n, rmin, rmax, blobby):
 def lens(img, h, tint, body, k, slide=0.):
     """refract the picture through liquid on the lens; k = strength 0..1"""
     if k <= .01: return img
-    if slide: h = cv2.warpAffine(h, np.float32([[1, 0, 0], [0, 1, slide / 2]]), (W // 2, H // 2));
+    if slide: h = cv2.warpAffine(h, np.float32([[1, 0, 0], [0, 1, slide / 2]]), (W // 2, H // 2), borderMode=cv2.BORDER_REPLICATE);
     g = cv2.GaussianBlur(h, (0, 0), 2.5); m = np.clip((g - (1.02 - .62 * k)) / .16, 0, 1); m = m * m * (3 - 2 * m); p = np.sqrt(np.clip((g - (1.02 - .62 * k)), 0, 2)); gx, gy = cv2.Sobel(p, cv2.CV_32F, 1, 0, ksize=5) * .05, cv2.Sobel(p, cv2.CV_32F, 0, 1, ksize=5) * .05
     up = lambda a: cv2.resize(a, (W, H), interpolation=cv2.INTER_LINEAR); m, gx, gy = up(m), up(gx), up(gy); o = cv2.remap(img, np.clip(XX - gx * 620, 0, W - 1), np.clip(YY - gy * 620, 0, H - 1), cv2.INTER_LINEAR); t = np.array(tint, np.float32)
     o = o * (1 - body) * (.35 + .65 * t) + t * body * (.72 + .5 * np.clip(-gy * 5, -.8, 1))[..., None]; sp = np.clip((-gx * .5 - gy * .85) * 3.1 - .55, 0, 1) ** 2; dark = np.clip((gy * .9 + gx * .3) * 2.2, 0, .55); o = o * (1 - dark[..., None]) + sp[..., None] * .95; M = m[..., None]; return img * (1 - M) + o * M
@@ -160,9 +170,9 @@ def cursor(img, x, y, s): hud.paste(img, _cur(), x + 45, y + 70, s * 1.15)
 
 
 def captions(img, t):
-    for a, b, L in CAPS:
+    for a, b, L, g0 in CAPS:
         if a <= t < b - 1e-6:
-            L = tuple(L); n = max(len(l.replace('*', '')) for l in L); size = 118 if n <= 14 else 104 if n <= 17 else 92; r = T_(L, size, .125); hud.paste(img, r, 540, 430 + (30 if len(L) > 1 else 0), hud.pop(t - a, .14, .26) if a > .05 else 1., 1, 0)
+            L = tuple(L); n = max(len(l.replace('*', '')) for l in L); size = 118 if n <= 14 else 104 if n <= 17 else 92; r = T_(L, size, .125); hud.paste(img, r, 540, (430 if t < T('pimple') else 350) + (30 if len(L) > 1 else 0), (hud.pop(t - g0, .12, .30) if g0 > .05 else 1.) * (1 + .055 * np.exp(-(t - a) * 13)), 1, 0)
 
 
 # ------------------------------------------------------------------ the shots
@@ -172,15 +182,15 @@ def frame(i, ui=True):
     def hit(t0, a, dd=8.):
         nonlocal dx, dy, r; x = shake(t, t0, a, dd); dx += x[0]; dy += x[1]; r += x[2]
     if n == 'dive':
-        fl = 1.0 * np.exp(-k / 1.6); z = 1.04 + .05 * np.exp(-k / 4); sp = float(ss(1.7, 2.6, q)); ub = .10 * sp + .35 * max(0, 1 - end / 5) ** 2; X = TR['s1'][min(f, 91)]; cx, cy = np.clip(X[0], 200, 880), np.clip(X[1], 500, 1300)
+        fl = .75 * np.exp(-k / 1.1); z = 1.04 + .05 * np.exp(-k / 4); sp = float(ss(1.7, 2.6, q)); ub = .10 * sp + .35 * max(0, 1 - end / 5) ** 2; X = TR['s1'][min(f, 91)]; cx, cy = np.clip(X[0], 200, 880), np.clip(X[1], 500, 1300)
     elif n == 'hairs':
         ub = .05 + .30 * np.exp(-k / 2.5); fl = .25 * np.exp(-k / 2); flc = (1, .3, .2); wp = (900 * max(0, 1 - end / 4) ** 2, 0); ca = 2
         for w in ('left', 'right'):
             if w in EV: hit(EV[w], 16, 9)
     elif n == 'snot':
-        wp = (900 * max(0, 1 - k / 4) ** 2, 0); hit(HIT['snot'], 60, 6.5); fl = .7 * np.exp(-max(t - HIT['snot'], 0) * 18) * (t >= HIT['snot']); flc = (.7, 1, .3); z = 1.04 + .10 * np.exp(-max(t - HIT['snot'], 0) * 6) * (t >= HIT['snot']); ub = .28 * max(0, 1 - end / 4) ** 2; ca = 9 * np.exp(-max(t - HIT['snot'], 0) * 7) * (t >= HIT['snot'])
+        wp = (900 * max(0, 1 - k / 4) ** 2, 0); hit(HIT['snot'], 60, 6.5); fl = .38 * np.exp(-max(t - HIT['snot'], 0) * 20) * (t >= HIT['snot']); flc = (.7, 1, .3); z = 1.04 + .10 * np.exp(-max(t - HIT['snot'], 0) * 6) * (t >= HIT['snot']); ub = .28 * max(0, 1 - end / 4) ** 2; ca = 9 * np.exp(-max(t - HIT['snot'], 0) * 7) * (t >= HIT['snot'])
     elif n == 'nerve':
-        a = t - HIT['spark']; ub = .28 * np.exp(-k / 2) + (.10 if a > 0 else 0) + .4 * max(0, 1 - end / 4) ** 2; hit(HIT['spark'], 46, 6); fl = 1.1 * np.exp(-a * 11) if a >= 0 else 0; flc = (.55, .8, 1); ca = (2.5 + 8 * np.exp(-a * 6)) if a >= 0 else 0
+        a = t - HIT['spark']; ub = .28 * np.exp(-k / 2) + (.10 if a > 0 else 0) + .4 * max(0, 1 - end / 4) ** 2; hit(HIT['spark'], 46, 6); fl = .55 * np.exp(-a * 12) if a >= 0 else 0; flc = (.55, .8, 1); ca = (2.5 + 8 * np.exp(-a * 6)) if a >= 0 else 0
         if a < 0: dx += np.sin(t * 90) * 3.2 * float(ss(.1, .3, q)); dy += np.cos(t * 77) * 2.5 * float(ss(.1, .3, q))
         if 's4head' in TR: X = TR['s4head'][min(f, 85)]; cx, cy = np.clip(X[0], 150, 930), np.clip(X[1], 350, 1500)
     elif n == 'brain':
@@ -192,32 +202,33 @@ def frame(i, ui=True):
     elif n == 'press':
         g = float(ss(0, 1.9, q)); a = 3 + 17 * g * g; dx, dy, r = a * np.sin(t * 101), a * np.cos(t * 89), .05 * a * np.sin(t * 61); z = 1.05 + .10 * g; fl = .3 * np.exp(-k / 1.5); flc = (1, .3, .2); ca = 6 * g
     elif n in ('aah1', 'aah2', 'aah3'):
-        g = dict(aah1=.35, aah2=.65, aah3=1.)[n]; u = k / K; a = (2 + 15 * g * u); dx, dy, r = a * np.sin(t * 97), a * np.cos(t * 83), .05 * a * np.sin(t * 59); z = 1.05 + (.07 + .12 * g) * u; fl = .55 * np.exp(-k / 1.4); flc = (1, .35, .25); ca = 9 * g * u; ub = .08 * g * u + .15 * np.exp(-k / 1.8)
+        g = dict(aah1=.35, aah2=.65, aah3=1.)[n]; u = k / K; a = (2 + 15 * g * u); dx, dy, r = a * np.sin(t * 97), a * np.cos(t * 83), .05 * a * np.sin(t * 59); z = 1.05 + (.07 + .12 * g) * u; fl = .34 * np.exp(-k / 1.4); flc = (1, .35, .25); ca = 9 * g * u; ub = .08 * g * u + .15 * np.exp(-k / 1.8)
     elif n == 'hold':
         z = 1.24 + .012 * k; r = 0;
     elif n == 'choo':
-        a = 48 * np.exp(-q * 1.2); dx, dy, r = a * np.sin(t * 103), a * np.cos(t * 91), .04 * a * np.sin(t * 67); fl = 1.6 * np.exp(-k / 1.7) + 1.3 * max(0, 1 - end / 3) ** 1.5; ub = .13 + .25 * np.exp(-k / 3); ca = 12 * np.exp(-q * 1.6); z = 1.10; X = TR['s9'][min(f, 29)]; cx, cy = 540, 940
+        a = 48 * np.exp(-q * 1.2); dx, dy, r = a * np.sin(t * 103), a * np.cos(t * 91), .04 * a * np.sin(t * 67); fl = 1.5 * np.exp(-k / 1.3) + .75 * max(0, 1 - end / 3) ** 1.5; ub = .13 + .25 * np.exp(-k / 3); ca = 12 * np.exp(-q * 1.6); z = 1.10; X = TR['s9'][min(f, 29)]; cx, cy = 540, 940
     elif n == 'cloud':
-        fl = 1.25 * np.exp(-k / 2.2); hit(T('cloud'), 50, 5); ub = .22 * np.exp(-k / 3); z = 1.04 + .05 * float(ss(.3, 3.3, q)); ca = 8 * np.exp(-q * 4); wp = (0, 900 * max(0, 1 - end / 4) ** 2); top = .30
+        fl = .80 * np.exp(-k / 1.8); hit(T('cloud'), 50, 5); ub = .22 * np.exp(-k / 3); z = 1.04 + .05 * float(ss(.3, 3.3, q)); ca = 8 * np.exp(-q * 4); wp = (0, 900 * max(0, 1 - end / 4) ** 2); top = .30
     elif n == 'pinch':
         g = float(ss(0, 2., q)); a = 2 + 9 * g; wp = (0, 900 * max(0, 1 - k / 4) ** 2); dx, dy, r = a * np.sin(t * 99), a * np.cos(t * 87), 0; z = 1.05 + .06 * g; ub = .30 * max(0, 1 - end / 4) ** 2
     elif n == 'tear':
         a = t - HIT['rip']; g = float(ss(0, 1.25, q)); ub = .28 * np.exp(-k / 2);
         if a < 0: b = 2 + 15 * g * g; dx, dy = b * np.sin(t * 101), b * np.cos(t * 88); z = 1.04 + .09 * g
-        else: hit(HIT['rip'], 80, 5); fl = .85 * np.exp(-a * 12); flc = (.8, .95, 1); z = 1.04 + .16 * np.exp(-a * 6); ca = 10 * np.exp(-a * 5)
+        else: hit(HIT['rip'], 80, 5); fl = .42 * np.exp(-a * 12); flc = (.8, .95, 1); z = 1.04 + .16 * np.exp(-a * 6); ca = 10 * np.exp(-a * 5)
         wp = (900 * max(0, 1 - end / 4) ** 2, 0)
     elif n == 'pimple':
         wp = (900 * max(0, 1 - k / 4) ** 2, 0); g = float(ss(2.6, 4.2, q)); a = 13 * g * g; dx, dy = a * np.sin(t * 98), a * np.cos(t * 85); hb = abs(np.sin(q * 2 * np.pi * 1.15)) ** 8; z = 1.04 + .022 * hb; fl = 1.5 * max(0, 1 - end / 4) ** 1.6; ub = .30 * max(0, 1 - end / 6) ** 2
-    img = grade(img, **{**dict(sat=1.18, con=.30), **{'dive': dict(sat=1.14, con=.36), 'cloud': dict(sat=1.26), 'pinch': dict(sat=1.02, con=.36), 'pimple': dict(sat=1.10, con=.48, lift=-.03), 'aah1': dict(sat=1.10, con=.36), 'aah2': dict(sat=1.10, con=.36), 'aah3': dict(sat=1.08, con=.36), 'lungs': dict(con=.42), 'brain': dict(sat=1.1), 'tear': dict(con=.42), 'snot': dict(con=.40, sat=1.12)}.get(n, {})})
+    img = grade(img, **{**dict(sat=1.18, con=.30), **{'dive': dict(sat=1.14, con=.36), 'cloud': dict(sat=1.26), 'pinch': dict(sat=1.02, con=.36), 'pimple': dict(sat=1.30, con=.40, lift=.0), 'aah1': dict(sat=1.10, con=.36), 'aah2': dict(sat=1.10, con=.36), 'aah3': dict(sat=1.08, con=.36), 'lungs': dict(con=.42), 'brain': dict(sat=1.1), 'cords': dict(sat=1.32, con=.36, tint=(1.12, .97, .92)), 'tear': dict(con=.42), 'snot': dict(con=.40, sat=1.12)}.get(n, {})})
+    if n == 'cords': ch = img.max(-1) - img.min(-1); m = cv2.GaussianBlur(np.clip(1 - ch / .42, 0, 1).astype(np.float32), (0, 0), 6)[..., None]; img = img * (1 + m * np.array([.75, .50, .42], np.float32))      # pearly cords
     if n == 'hold': L = img.mean(-1, keepdims=True); img = L + (img - L) * .35; img = img * .80
     # light drawn into the scene
     if n == 'dive' and q > 1.5: lines(img, i, 26, (1, .95, .8), .35 * float(ss(1.5, 2.4, q)), cx, cy, 380)
     if n == 'hairs': lines(img, i, 24, (.6, .9, 1), .30)
-    if n == 'nerve' and t >= HIT['spark']: a = t - HIT['spark']; lightning(img, i, (cx, cy), 3 if a > .15 else 7, .55 + .6 * np.exp(-a * 5), (260, 900) if a > .15 else (500, 1200)); lines(img, i, 22, (.4, .75, 1), .30, cx, cy, 380)
+    if n == 'nerve' and t >= HIT['spark']: a = t - HIT['spark']; lightning(img, i, (cx, cy), 3 if a > .15 else 6, .55 + .35 * np.exp(-a * 5), (260, 900) if a > .15 else (500, 1200)); lines(img, i, 22, (.4, .75, 1), .30, cx, cy, 380)
     if n == 'brain' and t >= HIT['brain']: a = t - HIT['brain']; lightning(img, i, (540, 1000), 5, .9 * np.exp(-a * 3.2) + .25 * (np.sin(a * 20) > .5), (300, 900)); img = vig(img, (.95, .02, .02), .55 * abs(np.sin(a * 10.2)) + .15, .5)
     if n == 'lungs': lines(img, i, 40, (.55, .9, 1), .50 * (1 - .5 * float(ss(.6, 1.2, q))), 540, 960, 260)
     if n == 'cords' and t < HIT['slam']: lines(img, i, 26, (.6, .92, 1), .35)
-    if n in ('press', 'aah1', 'aah2', 'aah3'): p = pressure(t); img = vig(img, (.85, .02, .0), (.18 + .5 * float(ss(.55, 1.05, p))) * (.65 + .35 * np.sin(t * 24)), .55)
+    if n in ('press', 'aah1', 'aah2', 'aah3'): p = pressure(t); img = vig(img, (.85, .02, .0), (.18 + .5 * float(ss(.55, 1.05, p))) * (.80 + .20 * np.sin(t * 10)), .55)
     if n in ('aah1', 'aah2', 'aah3'): lines(img, i, 18, (1, 1, 1), .22 * k / K, 540, 960, 520)
     if n == 'pinch': img = vig(img, (.85, .02, .0), .55 * float(ss(.3, 2., q)) * (.7 + .3 * np.sin(t * 22)), .5)
     if n == 'tear' and t < HIT['rip']: img = vig(img, (.8, .0, .0), .5 * float(ss(.2, 1.2, q)) * (.7 + .3 * np.sin(t * 25)), .5)
@@ -231,7 +242,7 @@ def frame(i, ui=True):
     # liquid on the lens
     if t >= HIT['snot'] and n == 'snot': a = t - HIT['snot']; img = lens(img, splat_map(3, 15, 70, 210, 5), (.62, 1., .10), .34, min(1, a * 14) * (1 - .35 * float(ss(.5, 1.6, a))), 60 * a * a + 26 * a)
     if n == 'cloud' and q < 2.6: img = lens(img, splat_map(8, 22, 34, 110, 2), (.90, .98, 1.), .05, min(1, .35 + q * 9) * (1 - float(ss(1.1, 2.6, q))), 30 * q * q + 8 * q)
-    if n == 'choo' and k > 5: img = lens(img, splat_map(12, 12, 40, 130, 3), (.80, 1., .40), .16, min(1, (k - 5) / 6))
+    if n == 'choo' and k > 5: img = lens(img, splat_map(12, 26, 16, 58, 2), (.90, 1., .75), .22, min(1, (k - 5) / 6))
     if fl > .004: img = img + np.array(flc, np.float32) * float(min(fl, 1.6))
     img = finish(img, i, .75 if n not in ('hold',) else 1.3, top=top, bl=.42)
     if not ui: return img
@@ -247,15 +258,15 @@ def overlay(img, i, t, n, k, K, q):
         X = TR['s1'][min(k, 91)]; op = min(1, (q - .06) / .08) * min(1, (1.45 - q) / .1); x, y, R = X[:3]; bx, by = np.clip(x - 330, 150, 800), y + R + 160; b = 10 * np.sin(q * 14); th = np.arctan2(y - by, x - bx); ex, ey = x - np.cos(th) * (R * .92 + 26 + b), y - np.sin(th) * (R * .92 + 26 + b); arrow(img, bx + 120 * np.cos(th) + 10, by + 95 * np.sin(th), ex, ey, op=op); hud.paste(img, T_(('YOU',), 120, .13, (255, 214, 10)), bx, by + 15, hud.pop(q - .06, .18, .3), op, -5)
     if n == 'hairs':
         for w, sx in (('left', -1), ('right', 1)):
-            if w in EV and EV[w] <= t < EV[w] + .46: e = t - EV[w]; u = min(e / .12, 1); x = 540 + sx * (150 + 60 * u + 16 * np.sin(e * 30)); arrow(img, x - sx * 130, 1450, x + sx * 170, 1450, w=44, op=min(1, .3 + u) * min(1, (.46 - e) / .08))
+            if w in EV and EV[w] <= t < EV[w] + .40: e = t - EV[w]; u = min(e / .12, 1); x = 540 + sx * (150 + 60 * u + 16 * np.sin(e * 30)); arrow(img, x - sx * 130, 1450, x + sx * 170, 1450, w=44, op=min(1, .3 + u) * min(1, (.40 - e) / .06))
     if n == 'snot': word(img, 'SPLAT!', 210, 560, 1430, t, HIT['snot'] + .02, HIT['snot'] + .75, -8, (150, 240, 40), 5 * np.exp(-(t - HIT['snot']) * 6), i)
     if n == 'nerve': word(img, 'ZAP!', 200, 700, 1450, t, HIT['spark'] + .03, HIT['spark'] + .60, 7, (120, 215, 255), 6, i)
     if n == 'cords': word(img, 'SLAM!', 215, 560, 1510, t, HIT['slam'], HIT['slam'] + .70, -6, None, 9 * np.exp(-(t - HIT['slam']) * 5), i)
     for a, b, s, sz, jt in ((T('aah1') + .05, T('aah2'), 'AAH...', 170, 2), (T('aah2'), T('aah3'), 'AAAAH...', 220, 5), (T('aah3'), T('hold'), 'AAAAAAH!', 262, 11)): word(img, s, sz, 545, 1530 if sz > 200 else 1500, t, a, b, -3, (255, 214, 10) if sz < 260 else (255, 60, 40), jt, i, .09)
-    if n == 'choo': word(img, 'AH-', 210, 330, 700, t, T('choo'), T('cloud'), -8, None, 14, i, .06); word(img, 'CHOOO!', 330, 545, 960, t, T('choo') + .10, T('cloud'), -5, (255, 214, 10), 17, i, .08)
+    if n == 'choo': word(img, 'AH-', 200, 300, 640, t, T('choo'), T('choo') + .74, -8, None, 14, i, .06); word(img, 'CHOOO!', 330, 545, 940, t, T('choo') + .10, T('choo') + .78, -5, (255, 214, 10), 17, i, .08)
     if n == 'cloud' and q > EV.get('feet0', .9):
         u = min(1, (q - EV.get('feet0', .9)) / .95); v = int(round(27 * (1 - (1 - u) ** 2.2))); s = f'{v} FEET'; hud.paste(img, T_((s,), 190, .12, (255, 214, 10)), 540, 1470, hud.pop(q - EV.get('feet0', .9), .16, .3) * (1 + .12 * np.exp(-max(0, q - EV.get('feet0', .9) - .95) * 9) * (u >= 1)), min(1, (K - k) / 3));
-    if n == 'tear': word(img, 'TRUE STORY', 96, 640, 1500, t, T('tear') + .12, HIT['rip'] + .02, -7, (255, 255, 255), 0, i); word(img, 'RIIIP!', 215, 570, 1510, t, HIT['rip'], HIT['rip'] + .85, -7, (150, 225, 255), 9 * np.exp(-(t - HIT['rip']) * 4), i)
+    if n == 'tear': word(img, 'TRUE STORY', 96, 640, 1500, t, T('tear') + .12, HIT['rip'] - .01, -7, (255, 255, 255), 0, i); word(img, 'RIIIP!', 215, 570, 1510, t, HIT['rip'], HIT['rip'] + .85, -7, (150, 225, 255), 9 * np.exp(-(t - HIT['rip']) * 4), i)
     draw_gauge(img, t, i)
     if n == 'pimple': pill(img, t, EV.get('sub', T('pimple') + 2.3))
     captions(img, t)

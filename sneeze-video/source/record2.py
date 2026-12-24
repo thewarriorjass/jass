@@ -1,6 +1,6 @@
 """Record many takes of each line with Chatterbox. python record.py <part> <nparts>"""
 import torch,time,sys,os,soundfile as sf
-torch.set_num_threads(2); part,n=int(sys.argv[1]),int(sys.argv[2])
+torch.set_num_threads(2); pass
 from chatterbox.tts import ChatterboxTTS
 m=ChatterboxTTS.from_local('tts/cbm','cpu')
 L=dict(
