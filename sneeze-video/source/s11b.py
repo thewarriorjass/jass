@@ -1,0 +1,28 @@
+"""Shot 11b: the windpipe seen from outside. It balloons, then a small tear lets the air rip through."""
+from w import *
+from nose import smax
+N=92; RIP=float(os.environ.get('RIP','1.25'))
+def swell(t): g=float(ss(0,RIP,t)) if t<RIP else math.exp(-(t-RIP)*2.2)*.75+.12; return g
+def sdf(P,t):
+    x,y,z=P[...,0],P[...,1],P[...,2]; g=swell(t); R=np.sqrt(x*x+y*y); a=np.arctan2(x,-y); tr=(.02+.05*g)*np.sin(t*58+z*2.4) if t<RIP else .05*np.sin(t*80+z*5)*math.exp(-(t-RIP)*2); ph=(z/.74)%1.; ring=ss(.0,.22,ph)*ss(1.,.78,ph)*ss(2.75,2.35,np.abs(a)); rad=1.0+(.46*g*np.exp(-(z/1.5)**2)+tr)*(1-.55*ring)+.115*ring; d=np.abs(R-rad+.075)-.075
+    if t>=RIP:
+        q=t-RIP; o=1-math.exp(-q*13); zz=z-.08; w=(.30+.045*np.sin(q*70))*o*np.sqrt(np.clip(1-(zz/(.80*o+.02))**2,0,1)); w=w*(1+.35*noise(np.stack([zz*6,0*zz,0*zz],-1),3)); hole=np.where((y<0)&(np.abs(zz)<.82*o),np.abs(x-.18-.05*np.sin(zz*5))-w,1.); d=smax(d,-hole,.06); lip=np.exp(-((np.abs(x-.18)-w-.06)/.10)**2)*(np.abs(zz)<.86)*(y<0)*o; d=d-.05*lip
+    k=np.abs(d)<.12; d[k]+=.014*fbm(P[k]*3.2,3); return d
+def build(s):
+    world((.03,.0,.012),1); s.view_settings.exposure=.10; m=D.materials.new('trach'); t=NT(m); p=t.n('ShaderNodeBsdfPrincipled'); I=p.inputs; at=t.n('ShaderNodeAttribute',attribute_name='ring'); tc=t.n('ShaderNodeTexCoord'); nz=t.n('ShaderNodeTexNoise',_Scale=2.4,_Detail=5.,_Distortion=.8); t.l(tc.outputs['Object'],nz.inputs['Vector']); mem=t.ramp(nz.outputs[0],[(.32,(.60,.05,.07)),(.52,(.90,.20,.20)),(.72,(1,.45,.38))]).outputs[0]; car=t.ramp(nz.outputs[0],[(.3,(.90,.66,.58)),(.65,(1,.90,.82))]).outputs[0]; mx=t.n('ShaderNodeMix',data_type='RGBA'); t.l(at.outputs['Fac'],mx.inputs[0]); t.l(mem,mx.inputs[6]); t.l(car,mx.inputs[7]); vn=t.n('ShaderNodeTexNoise',_Scale=1.5,_Detail=3.,_Distortion=1.2); t.l(tc.outputs['Object'],vn.inputs['Vector']); vv=t.ramp(t.math('ABSOLUTE',t.math('SUBTRACT',vn.outputs[0],.5)),[(0,(1,1,1)),(.010,(.8,.8,.8)),(.022,(0,0,0))]).outputs[0]; m2=t.n('ShaderNodeMix',data_type='RGBA'); t.l(t.math('MULTIPLY',vv,t.math('SUBTRACT',.62,t.math('MULTIPLY',at.outputs['Fac'],.56))),m2.inputs[0]); t.l(mx.outputs[2],m2.inputs[6]); m2.inputs[7].default_value=(.40,.0,.06,1); t.l(m2.outputs[2],I['Base Color']); I['Roughness'].default_value=.24; I['Coat Weight'].default_value=1; I['Coat Roughness'].default_value=.04; I['Subsurface Weight'].default_value=.3; I['Subsurface Radius'].default_value=(1,.35,.3); I['Subsurface Scale'].default_value=.14; n2=t.n('ShaderNodeTexNoise',_Scale=12.,_Detail=4.); t.l(tc.outputs['Object'],n2.inputs['Vector']); b=t.n('ShaderNodeBump',_Strength=.45,_Distance=.035); t.l(n2.outputs[0],b.inputs['Height']); t.l(b.outputs[0],I['Normal']); t.l(p.outputs[0],t.out.inputs[0])
+    me=D.meshes.new('trach'); me.materials.append(m); link(D.objects.new('trach',me)); mus=tissue('mus',tint=(.85,.32,.36),sat=1.2,glow=.05,veins=.5); bp=Path([(0,3,-14),(0,3.3,0),(0,3,14)]); tunnel(bp,lambda S,T:11.5+.7*np.sin(5*T+S*.3),mus,ns=160,nt=260,uv=(6,.07),disp=lambda V,S,T:.8*fbm(V*np.array([.9,.9,.22]),3)+.15*fbm(V*1.6,2))
+    # muscle strands beside the pipe
+    r=np.random.default_rng(4); C=[];R=[]; u=np.linspace(0,1,30)
+    for i in range(34): sd=1 if i%2 else -1; x=sd*r.uniform(1.75,3.4); y=r.uniform(.2,2.4); C.append(np.stack([x+.18*np.sin(u*5+i),np.full(30,y)+.12*np.cos(u*4+i),-7+14*u],1)); R.append(np.full(30,r.uniform(.22,.42)))
+    strands('musc',np.array(C),np.array(R),princ('mm',(.55,.03,.05),.28,coat=1,col2=(.80,.14,.13),nscale=2.,bump=.7,bscale=9),nseg=16)
+    c=cam(30); K=light('AREA',(-3.2,-4.5,2.6),300,(1,.84,.74),1.6,look=(0,0,0)); light('AREA',(3.6,-2.6,-1.5),260,(.30,.58,1),1.6,look=(0,0,0)); light('AREA',(2.6,1.8,3.),200,(1,.30,.45),1.4,look=(0,0,0)); IN=light('POINT',(.1,0,.1),0,(.55,.92,1),.3); q=np.random.default_rng(9); k=1500; dv=np.stack([q.normal(.10,.24,k),-np.ones(k),q.normal(.02,.34,k)],1); sp=q.uniform(3,13,k); born=q.uniform(0,2.,k)**1.2; br=np.exp(q.normal(-3.9,.6,k)).clip(.006,.08); bz=q.uniform(-.42,.5,k); bub=glassy('bub',(.95,1,1),ior=1.2,body=.10,mixc=(.75,.95,1)); air=emit('air',(.62,.94,1),2.0)
+    ns_=150; ab=q.uniform(0,1,ns_); ad=np.stack([q.normal(.08,.17,ns_),-np.ones(ns_),q.normal(.02,.22,ns_)],1); asz=q.uniform(-.40,.48,ns_)
+    for f in range(-1,N+2):
+        t=f/FPS; g=swell(t); q_=max(t-RIP,0); sh=shk(t,.02+.05*g*(t<RIP)+.24*math.exp(-q_*4.5)*(t>=RIP),13); a=kf(t,(0,-.75),(RIP,-.12),(3.2,.42)); D_=kf(t,(0,8.4),(RIP,5.9),(RIP+.12,7.2),(3.2,6.3)); key(c,f,np.array([math.sin(a)*D_,-math.cos(a)*D_,kf(t,(0,1.4),(3.2,-.35))])+sh,np.array([.05,0,.05])+sh*.6,roll=kf(t,(0,.22),(3.2,-.10))+sh[0]*.5); keyv(IN.data,'energy',f,0 if t<RIP else 95*(.7+.3*math.sin(t*50)))
+    def upd(f):
+        t=f/FPS; V,F=polygonize(lambda P:sdf(P,t),(-1.75,-1.75,-5.4),(1.75,1.75,5.4),.056); V=np.asarray(V); fast_mesh(me,V,F); ph=(V[:,2]/.74)%1.; a=np.arctan2(V[:,0],-V[:,1]); rg=ss(.05,.22,ph)*ss(.95,.78,ph)*ss(2.75,2.35,np.abs(a)); at=me.attributes.get('ring') or me.attributes.new('ring','FLOAT','POINT'); at.data.foreach_set('value',rg.astype(np.float32))
+        if t>=RIP:
+            q_=t-RIP; age=(q_-born); al=age>0; age=np.maximum(age,0); L=(1-np.exp(-age*2.2))/2.2; P=np.stack([.18+0*bz,np.full(k,-1.05),bz],1)+dv*(sp*L)[:,None]+np.stack([.05*np.sin(age*9+bz*30),0*age,.25*age*age],1); points('bubs',P,br*al*np.clip(age*8,0,1),bub,vel=dv*(sp*np.exp(-age*2.2))[:,None]/FPS)
+            u=np.linspace(0,1,7); x=(ab+q_*3.1)%1.; C=np.stack([np.array([.18,-1.0,z])+d*((x_*2.9+u*.6)[:,None]) for d,z,x_ in zip(ad,asz,x)]); R=np.stack([.0042*np.sin(np.pi*np.clip(u,.04,.96))*(1-x_)**.6 for x_ in x]); strands('jet',C,R,air,nseg=4)
+    return upd
+if __name__=='__main__': run('s11b',build)
