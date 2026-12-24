@@ -167,7 +167,7 @@ def CAPY(t): return 350 if T('swell') <= t < T('squeeze') or t >= T('next') else
 def hp(d, f, dflt=(540, 960, 120, 5)): X = TR.get(d); return X[int(np.clip(f, 0, len(X) - 1))] if X else dflt
 
 
-REWS = [('p9', 40), ('p7', 26), ('p5', 58), ('p4', 26), ('p3', 40)]       # what flashes past while the film spools backwards
+REWS = [('p9', 40), ('p7', 26), ('p5b', 58), ('p4', 26), ('p3', 40)]       # what flashes past while the film spools backwards
 
 
 def rewind(k, K):

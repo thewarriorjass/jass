@@ -7,4 +7,4 @@ export -f job
 L=$(grep -v '^#' final_list.txt | while read -r s a b sc sp; do for p in 0 1 2 3; do echo "$s $a $b $p $sc $sp"; done; done)
 [ "$2" = r ] && L=$(echo "$L" | tac)
 echo "$L" | xargs -P "$1" -L 1 bash -c 'job $0 $1 $2 $3 $4 $5'
-echo ALLDONE >> fin/done.txt
+echo ALLDONE3 >> fin/done.txt
