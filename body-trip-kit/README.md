@@ -1,0 +1,82 @@
+# Body Trip: series style guide and starter kit
+
+Everything needed to make the next episode look, sound and feel exactly like the last one. **Reference episode: `sneeze-video/inside_a_sneeze_realistic.mp4` (#3).** Match it, then beat it.
+
+| # | Episode | Folder |
+|---|---|---|
+| 2 | Splinter vs Your Body | `splinter-video/` |
+| 3 | Inside a Sneeze | `sneeze-video/` |
+| 4 | Inside a Pimple (promised at the end of #3: "Next trip: inside a pimple! Subscribe before it pops!") | `pimple-video/` |
+
+## Start here
+
+```
+bash body-trip-kit/setup.sh <work folder> pz
+```
+
+It builds a Blender (Python) environment, a voice environment, the narrator voice model and a speech checker, and puts a working copy of the whole sneeze project in `<work folder>/pz/`, ready to adapt. It prints `READY` when everything is verified. Run it first, in the background, and write the script while it works.
+
+Before writing anything, look at the reference: make a contact sheet of the finished video (about 36 frames), look at `sneeze-video/stills/`, and read `tl.py`, `comp.py`, `snd.py` and two or three `s*.py` scenes in `sneeze-video/source/`.
+
+## The format (do not change)
+
+- Vertical 1080x1920, 30 fps, 28 to 34 seconds, one take of pure momentum.
+- **You are the character.** Second person, present tense. A tiny hero object travels through the body ("You're a speck of pollen, and you just flew up the wrong nose!"). It gets a yellow "YOU" label with an arrow in the first two seconds and stays on screen in most shots.
+- About 17 shots in 32 seconds, average under 2 seconds. Something hits, bursts, slams, snaps or zooms every 1 to 2 seconds. The camera never rests, except for one deliberate breath-hold just before the biggest moment.
+- Story shape: hook in the first line, a fast chain of cause and effect, a pressure build-up, a held breath, one huge explosion, a slow-motion payoff with a number, a "never do this" warning, a true story, then the teaser for the next trip plus subscribe. The last frames flash into the first ones so the video loops.
+- Red pill badge at the top for the first seconds: `BODY TRIP #4` (in `hud.py`).
+- Realistic macro photography look, wet, glossy, saturated. Believable, not gory. No cartoon faces, eyes or outlines on anything. No real people; faces are sculpted and wear mirrored sunglasses.
+- Simple words. Short sentences. A 10-year-old should follow it with the sound off.
+
+## Picture
+
+- Every shot is a real 3D scene in Blender (Cycles) with real motion blur and denoising: see `w.py` for the toolbox (sculpting with distance fields, `tissue`, `glassy`, `princ`, `tunnel`, `points`, `strands`, `cam`, `light`, `key`, `shk`). Final frames at 0.75 to 0.9 of 720x1280, then upscaled and sharpened in `comp.py`.
+- Colour: hot reds, magentas and oranges against electric blue, toxic green and deep violet. One dominant colour per shot, and it must change at every cut. Two coloured lights minimum: warm key, cool rim.
+- `comp.py` adds the energy: camera shake on hits, whip pans between shots, radial zoom blur, speed lines, colour fringing, one-frame flashes, liquid on the lens, lightning, light grain and vignette. Use the same functions.
+- Captions: Anton, capitals, white, thick black outline, spoken word turns yellow, 92 to 118 px, centred at about y = 430 (350 when something important is behind them), two short lines at most. Code: `captions()` in `comp.py`, text in `capspec.json`, timing from the real speech via `caps.py`.
+- Impact words: huge tilted Anton words that punch in on the hits (SPLAT! ZAP! SLAM! RIIIP!), colour matched to the shot. A dial, counter or meter that escalates over the build-up (`gauge.py`). Subscribe button that gets clicked by a cursor.
+
+## Voice
+
+- Same narrator every time: Chatterbox with `voice/ref_hype.wav` as the reference (a synthetic voice, not a real person; never clone a real person). Listen target: `voice/narrator_example_sneeze.flac`. Keep the watermark on.
+- Settings that worked best: exaggeration 0.85 to 1.1, cfg 0.30 to 0.40, temperature 0.8 to 0.9. Record 8 or more takes of every line (`record.py`, `record4.py`), with a few different wordings, then score them (`judge2.py`: words right, pitch movement, energy) and choose in `choice.json`.
+- He acts: whispers, yells, gasps, laughs, screams. Spell for performance ("Eww! Snot!", "GET IT OUT!", "Aah! Aaah! Aaaaaah!"). Lines are trimmed and sped up 1.0 to 1.2 times, and key words are locked to the picture hits (`on` in `choice.json`).
+- Speech must stay clearly on top: at least 6 dB above music and effects in the speech band, 10 or more for normal lines (`mix2.py` prints it).
+
+## Sound
+
+- All synthesised (`audio.py`, `snd.py`): 150 bpm trailer-electro locked to the cuts, a hit on every cut, wet detail sounds everywhere, risers into every big moment, hard silence during the breath-hold, then the loudest hit of the video. Heartbeats speed up under tension.
+- Master: -14 LUFS, true peak about -1.5 dB.
+
+## Checks before delivery (all of them)
+
+1. `need.py`: every 3D frame the edit asks for exists (a missing frame is silently replaced by its neighbour).
+2. View the raw frames of every shot at start, middle and end. Look for holes, shapes poking through walls, flat cut edges, hard seams in the sky, blank areas. View a few finished frames at full size.
+3. `flash.py`: no more than 3 brightness or red flashes in any second. Flickering red light is a seizure risk: keep light flicker slower than 3 per second or very faint.
+4. `verify2.py`: length, frame count, cut times, no frozen, black or long white stretches, loudness, true peak.
+5. `asr2.py` on the sound taken from the finished file: every line must be transcribed correctly.
+6. Contact sheet of the finished file. Fix the weakest shot, then check again.
+7. Facts: every claim backed by a good source, linked in `description.txt`.
+
+## Delivery
+
+`<topic>-video/`: the mp4 under 95 MB (GitHub refuses 100 MB; CRF 23 gives about 50 MB), `thumbnail_vertical.jpg` (1080x1920), `thumbnail_wide.jpg` (1280x720), `description.txt` (same layout as the sneeze one: titles, description with sources, tags, TikTok and Instagram caption, pinned comment), `stills/`, `source/` with a README. Thumbnails: one giant readable subject, 3 to 5 word warning in Anton (white plus yellow), checked at small size, rendered separately at high resolution (`thumb2.py`, `s10w.py`).
+
+## Lessons that cost time
+
+- 4 processor cores, 16 GB, no graphics card. Four single-thread render jobs run well together; more than two heavy tests on top of them runs out of memory and the system kills something. Budget 10 to 45 s per frame per job, about 900 frames: two hours or more for the final frames. Lock story, voice and timing first, test with small stills (`tt2.sh TAG shot:frame ...`), then render everything in one restartable queue (`final3.sh`) that skips finished frames.
+- Start long jobs with `setsid nohup ... &` and a log file. Do not wait on them with `pgrep -f`: it finds itself.
+- Never overwrite or delete: write new versions to new folder names and point `tl.py` at them.
+- Do not put liquid drops on the lens over red shots: they look like brown beans.
+- A white flash longer than 3 or 4 frames looks like an error.
+- Give wide shots of a face hair, sunglasses, ears and sky, or it looks like clay. Close-ups are safer and stronger.
+- Say it once: do not repeat a big counter in the caption.
+- Match directions: when the voice says "left", the picture must go left.
+- The voice says "choo" like "shoo": layer two takes at different pitches with a big reverb.
+
+## Where #4 can beat #3
+
+- More detail in close-ups: higher render scale and more samples on slow shots, finer skin and tissue detail, layered depth (foreground, hero, background) in every shot.
+- Hero object with more personality through movement alone: squash, wobble, spin, near misses.
+- More camera variety: tight fly-throughs, orbiting shots, impacts straight into the lens, scale jumps, one seamless transition.
+- An even stronger first second.
