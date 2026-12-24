@@ -6,4 +6,4 @@ I=list(range(a,b)); k=-(-len(I)//n)      # contiguous blocks keep the frame cach
 for i in I[p*k:(p+1)*k]:
     f=f'{o}/{i:05d}.png'
     if os.path.exists(f): continue
-    im=(np.clip(comp.frame(i),0,1)*255+.5).astype(np.uint8)[...,::-1]; cv2.imwrite(f'{o}/.{i:05d}.png',im,[1,1]); os.replace(f'{o}/.{i:05d}.png',f)
+    im=(np.clip(comp.frame(i),0,1)*255+.5).astype(np.uint8)[...,::-1]; cv2.imwrite(f'{o}/.{i:05d}.png',im,[16,1]); os.replace(f'{o}/.{i:05d}.png',f)

@@ -172,7 +172,7 @@ REWS = [('p9', 40), ('p7', 26), ('p5', 58), ('p4', 26), ('p3', 40)]       # what
 
 def rewind(k, K):
     """the film runs backwards: coming shots, last one first, tape noise, tracking tears"""
-    u = k / K * len(REWS); j = min(int(u), len(REWS) - 1); d, f = REWS[j]; img = src(d, int(f - (u - j) * 12)).copy(); q = rng(k, 91); img = whip(warp(img, 1.12, 0, 0), 0, 150 + 130 * abs(np.sin(u * np.pi))); y = np.arange(H); sh = np.zeros(H)
+    u = k / K * len(REWS); j = min(int(u), len(REWS) - 1); d, f = REWS[j]; img = src(d, int(f - (u - j) * 12)).copy(); img = np.clip(img * np.clip(.36 / (img.mean() + 1e-4), .5, 2.2), 0, 1); q = rng(k, 91); img = whip(warp(img, 1.12, 0, 0), 0, 150 + 130 * abs(np.sin(u * np.pi))); y = np.arange(H); sh = np.zeros(H)
     for _ in range(5): c, w = q.uniform(0, H), q.uniform(20, 130); sh += np.exp(-((y - c) / w) ** 2) * q.uniform(-150, 150)
     sh += 5 * np.sin(y * .05 + k); mx = (XX + sh[:, None]).astype(np.float32); img = cv2.remap(img, mx, YY.astype(np.float32), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT); r = np.roll(img[..., 0], 14, 1); b = np.roll(img[..., 2], -14, 1); img = np.stack([r, img[..., 1], b], -1)
     n = cv2.resize(q.random((H // 4, 60)).astype(np.float32), (W, H), interpolation=cv2.INTER_NEAREST); band = np.exp(-((y - ((k * 260 + 300) % (H + 300) - 150)) / 46) ** 2)[:, None]; img = img * (1 - .10 * (np.sin(y * 1.9)[:, None, None] > 0)) + ((n > .72) * band * .55)[..., None] + ((n > .985) * .30)[..., None]; L = img.mean(-1, keepdims=True); return np.clip(L + (img - L) * .80, 0, 1) * np.array([.92, 1., 1.10], np.float32)
@@ -192,7 +192,7 @@ def frame(i, ui=True):
         fl = .26 * np.exp(-k / 1.2); g = float(ss(.5, 2.4, q)); a = 2 + 11 * g * g; dx, dy, r = a * np.sin(t * 97), a * np.cos(t * 83), .04 * a * np.sin(t * 61); z = 1.05 + .04 * g + .07 * np.exp(-k / 3); u = float(ss(K / FPS - .62, K / FPS, q)); ub = .22 * u + .10 * np.exp(-k / 3); cx, cy = np.clip(X[0], 250, 830), np.clip(X[1], 500, 1300); ca = 1 + 6 * u; top = .22
     elif n == 'rew': ca = 3; z = 1.05
     elif n == 'ride':
-        ub = .05 + .28 * np.exp(-k / 2.5) + .20 * max(0, 1 - end / 5) ** 2; fl = .30 * np.exp(-k / 2); flc = (1, .7, .4); cx, cy = 540 + .4 * (X[0] - 540), 960 + .4 * (X[1] - 960); ca = 2
+        ub = .05 + .28 * np.exp(-k / 2.5) + .20 * max(0, 1 - end / 5) ** 2; fl = .10 * np.exp(-k / 2); flc = (1, .7, .4); cx, cy = 540 + .4 * (X[0] - 540), 960 + .4 * (X[1] - 960); ca = 2
     elif n == 'jam':
         a = aft('slam'); ub = .22 * np.exp(-k / 2) + .25 * max(0, 1 - end / 4) ** 2; hit(HIT['slam'], 88, 6.); fl = .42 * np.exp(-a * 16) if a >= 0 else 0; flc = (1, .92, .8); z = 1.04 + .15 * np.exp(-max(a, 0) * 7) * (a >= 0); ca = 10 * np.exp(-a * 7) if a >= 0 else 1
     elif n == 'germs':

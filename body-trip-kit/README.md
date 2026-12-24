@@ -1,12 +1,13 @@
 # Body Trip: series style guide and starter kit
 
-Everything needed to make the next episode look, sound and feel exactly like the last one. **Reference episode: `sneeze-video/inside_a_sneeze_realistic.mp4` (#3).** Match it, then beat it.
+Everything needed to make the next episode look, sound and feel exactly like the last one. **Reference episode: `pimple-video/inside_a_pimple.mp4` (#4), then `sneeze-video/inside_a_sneeze_realistic.mp4` (#3).** Match them, then beat them.
 
 | # | Episode | Folder |
 |---|---|---|
 | 2 | Splinter vs Your Body | `splinter-video/` |
 | 3 | Inside a Sneeze | `sneeze-video/` |
-| 4 | Inside a Pimple (promised at the end of #3: "Next trip: inside a pimple! Subscribe before it pops!") | `pimple-video/` |
+| 4 | Inside a Pimple | `pimple-video/` |
+| 5 | Inside a Mosquito Bite (promised at the end of #4: "Next trip: inside a mosquito bite! Subscribe, before she bites!" The last picture is a mosquito lunging into the lens over skin, with the golden drop next to her.) | `mosquito-video/` |
 
 ## Start here
 
@@ -14,9 +15,9 @@ Everything needed to make the next episode look, sound and feel exactly like the
 bash body-trip-kit/setup.sh <work folder> pz
 ```
 
-It builds a Blender (Python) environment, a voice environment, the narrator voice model and a speech checker, and puts a working copy of the whole sneeze project in `<work folder>/pz/`, ready to adapt. It prints `READY` when everything is verified. Run it first, in the background, and write the script while it works.
+It builds a Blender (Python) environment, a voice environment, the narrator voice model and a speech checker, and puts a working copy of the pimple project (plus the sneeze scenes) in `<work folder>/pz/`, ready to adapt. It prints `READY` when everything is verified. Run it first, in the background, and write the script while it works.
 
-Before writing anything, look at the reference: make a contact sheet of the finished video (about 36 frames), look at `sneeze-video/stills/`, and read `tl.py`, `comp.py`, `snd.py` and two or three `s*.py` scenes in `sneeze-video/source/`.
+Before writing anything, look at the reference: make a contact sheet of the finished video (about 36 frames), look at `pimple-video/stills/`, and read `tl.py`, `comp4.py`, `snd4.py`, `w2.py` and two or three `p*.py` scenes in `pimple-video/source/`.
 
 ## The format (do not change)
 
@@ -24,7 +25,7 @@ Before writing anything, look at the reference: make a contact sheet of the fini
 - **You are the character.** Second person, present tense. A tiny hero object travels through the body ("You're a speck of pollen, and you just flew up the wrong nose!"). It gets a yellow "YOU" label with an arrow in the first two seconds and stays on screen in most shots.
 - About 17 shots in 32 seconds, average under 2 seconds. Something hits, bursts, slams, snaps or zooms every 1 to 2 seconds. The camera never rests, except for one deliberate breath-hold just before the biggest moment.
 - Story shape: hook in the first line, a fast chain of cause and effect, a pressure build-up, a held breath, one huge explosion, a slow-motion payoff with a number, a "never do this" warning, a true story, then the teaser for the next trip plus subscribe. The last frames flash into the first ones so the video loops.
-- Red pill badge at the top for the first seconds: `BODY TRIP #4` (in `hud.py`).
+- Red pill badge at the top for the first seconds: `BODY TRIP #5` (change the number in `hud.py`).
 - Realistic macro photography look, wet, glossy, saturated. Believable, not gory. No cartoon faces, eyes or outlines on anything. No real people; faces are sculpted and wear mirrored sunglasses.
 - Simple words. Short sentences. A 10-year-old should follow it with the sound off.
 
@@ -74,9 +75,20 @@ Before writing anything, look at the reference: make a contact sheet of the fini
 - Match directions: when the voice says "left", the picture must go left.
 - The voice says "choo" like "shoo": layer two takes at different pitches with a big reverb.
 
-## Where #4 can beat #3
+- (#4) Order that worked: record the first two rounds of takes, fix the shot lengths from their word times, then render. Later takes of the same line are swapped in with a small speed change, so rendering never has to wait for the voice.
+- (#4) Voice recording and rendering fight over the four cores: with both running, a frame took 75 s instead of 25 s. Record first, stop the recorder, then render with four workers.
+- (#4) Render a rough moving draft of every scene (every 4th frame, quarter size, `anim.sh`) and look at it as film strips (`strip.py`). It showed what stills hide: calm cameras, subjects too small, fingers out of frame.
+- (#4) `comp4.py` runs on the rough draft too (put it in `an/`), so captions, big words and effects can be checked before any final frame exists.
+- (#4) A light close to a shiny drop shows up in it as a white eyeball. Use `glow()` from `w2.py`, and keep flash lights behind the drop, not in front of it.
+- (#4) Fingerprint ridges must be fine and faint, or fingertips look like seashells.
+- (#4) Goo that is only balls looks like balloons: add two smaller balls trailing behind each one and blend them.
+- (#4) Do not show the same word as a caption and as a giant word at once (list of exceptions in `caps4.py`).
+- (#4) Trailing sound of one line must not overlap the next one: the table printed by `mix2.py` shows start and end of each line.
+- (#4) `ed.py` applies several text edits to a file only if every one of them matches: safer than sed on long lines.
 
-- More detail in close-ups: higher render scale and more samples on slow shots, finer skin and tissue detail, layered depth (foreground, hero, background) in every shot.
-- Hero object with more personality through movement alone: squash, wobble, spin, near misses.
-- More camera variety: tight fly-throughs, orbiting shots, impacts straight into the lens, scale jumps, one seamless transition.
+## Where #5 can beat #4
+
+- One seamless transition (camera flies through something and comes out in the next scene) instead of whip pans only.
+- A living creature as a second character: the mosquito in `p16.py` is ready to reuse (body, legs, wings, needle).
+- More depth in every shot: something close to the lens, the hero, something far away.
 - An even stronger first second.

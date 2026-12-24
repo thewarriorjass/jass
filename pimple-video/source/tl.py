@@ -3,7 +3,7 @@ import json, os
 HERE = os.path.dirname(os.path.abspath(__file__)); FPS = 30
 # (name, folder, first source frame, number of frames)
 SHOTS = [('open', 'p1', 0, 88), ('rew', 'REW', 0, 20), ('ride', 'p3', 6, 50), ('jam', 'p4', 14, 62), ('germs', 'p5', 4, 72), ('alarm', 'p6', 0, 36), ('breach', 'p7', 0, 56), ('pus', 'p8', 0, 46),
-         ('swell', 'p8b', 0, 38), ('finger', 'p9', 0, 56), ('squeeze', 'p10', 0, 44), ('hold', 'p10', 44, 10), ('pop', 'p11', 0, 26), ('free', 'p12', 0, 94), ('below', 'p13', 0, 78), ('scar', 'p14', 0, 48), ('patch', 'p15', 0, 104), ('next', 'p16', 0, 106)]
+         ('swell', 'p8b', 0, 38), ('finger', 'p9', 0, 56), ('squeeze', 'p10', 0, 44), ('hold', 'p10', 44, 10), ('pop', 'p11', 0, 26), ('free', 'p12b', 0, 94), ('below', 'p13', 0, 78), ('scar', 'p14', 0, 48), ('patch', 'p15b', 0, 104), ('next', 'p16', 0, 106)]
 if os.path.exists(f'{HERE}/shots.json'): SHOTS = [tuple(x) for x in json.load(open(f'{HERE}/shots.json'))]
 ST = {}; f = 0
 for n, d, a, k in SHOTS: ST[n] = f / FPS; f += k
