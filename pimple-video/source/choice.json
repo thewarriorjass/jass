@@ -1,22 +1,171 @@
 [
-{"id":"a","take":"a2_0","t":0.0,"speed":1.2,"gap":0.10,"db":1},
-{"id":"b","take":"b1_1","t":"rew+0.0","speed":1.1},
-{"id":"c","take":"c1_1","t":"ride+0.14","speed":1.2,"gap":0.08},
-{"id":"d","take":"d2_1","on":["slam","slam"],"off":-0.05,"a":0.32,"speed":1.2,"gap":0.08,"db":1},
-{"id":"e","take":"e1_1","t":"germs+0.32","speed":1.18,"gap":0.08},
-{"id":"f","take":"f1_1","t":"alarm+0.03","speed":1.18,"gap":0.08,"db":1},
-{"id":"g","take":"g1_0","on":["smash","crash"],"off":-0.04,"speed":1.1,"gap":0.08,"db":1},
-{"id":"h","take":"h1_0","t":"pus+0.10","speed":1.13,"gap":0.10},
-{"id":"i","take":"i2_0","t":"finger+0.06","speed":1.15,"gap":0.12},
-{"id":"j1","take":"j2_1","t":"squeeze+0.02","b":0.86,"speed":1.15,"db":1},
-{"id":"j2","take":"j1_0","t":"squeeze+0.72","a":1.28,"b":2.2,"speed":1.12,"semi":1,"hall":0.12,"db":0},
-{"id":"k1","take":"k1_0","t":"pop+0.04","speed":0.8,"hall":0.3,"db":2},
-{"id":"k2","take":"k2_0","t":"pop+0.62","speed":1.05,"gap":0.12,"hall":0.15,"db":1},
-{"id":"l","take":"l1_0","t":"free+0.98","speed":1.2,"gap":0.08},
-{"id":"m","take":"m2_0","on":["blast","rip"],"off":-0.04,"speed":1.18,"gap":0.08},
-{"id":"n","take":"n1_0","t":"scar+0.04","speed":1.14,"gap":0.2},
-{"id":"o","take":"o1_0","on":["slap","slap"],"off":-0.02,"a":0.72,"speed":1.15,"gap":0.10,"db":1},
-{"id":"p","take":"p2_0","t":"patch+1.95","speed":1.2,"gap":0.08},
-{"id":"q","take":"q2_0","t":"next+0.10","speed":1.15,"gap":0.10},
-{"id":"r","take":"r2_0","t":"next+1.98","speed":1.05,"gap":0.12,"db":1}
+{
+"id": "a",
+"take": "a1_2",
+"t": 0.0,
+"speed": 1.13,
+"gap": 0.1,
+"db": 1
+},
+{
+"id": "b",
+"take": "b1_1",
+"t": "rew+0.0",
+"speed": 1.1
+},
+{
+"id": "c",
+"take": "c1_1",
+"t": "ride+0.14",
+"speed": 1.2,
+"gap": 0.06
+},
+{
+"id": "d",
+"take": "d1_2",
+"on": [
+"slam",
+"slam"
+],
+"off": -0.05,
+"speed": 1.1,
+"gap": 0.08,
+"db": 1
+},
+{
+"id": "e",
+"take": "e3_2",
+"t": "germs+0.10",
+"speed": 1.12,
+"gap": 0.07
+},
+{
+"id": "f",
+"take": "f1_2",
+"t": "alarm-0.07",
+"speed": 1.2,
+"gap": 0.08,
+"db": 1
+},
+{
+"id": "g",
+"take": "g1_0",
+"on": [
+"smash",
+"crash"
+],
+"off": -0.04,
+"speed": 1.14,
+"gap": 0.08,
+"db": 1
+},
+{
+"id": "h",
+"take": "h2_2",
+"t": "pus+0.08",
+"speed": 1.13,
+"gap": 0.09
+},
+{
+"id": "i",
+"take": "i2_2",
+"t": "finger+0.06",
+"speed": 1.15,
+"gap": 0.12
+},
+{
+"id": "j1",
+"take": "j2_1",
+"t": "squeeze+0.02",
+"b": 0.94,
+"speed": 1.15,
+"db": 1
+},
+{
+"id": "j2",
+"take": "j1_2",
+"t": "squeeze+0.80",
+"a": 0.93,
+"b": 1.65,
+"speed": 0.95,
+"hall": 0.12,
+"db": 0
+},
+{
+"id": "k1",
+"take": "k1_0",
+"t": "pop+0.04",
+"speed": 0.9,
+"hall": 0.3,
+"db": 4.5
+},
+{
+"id": "k2",
+"take": "k2_2",
+"t": "pop+0.62",
+"speed": 1.24,
+"gap": 0.12,
+"hall": 0.15,
+"db": 1
+},
+{
+"id": "l",
+"take": "l1_2",
+"t": "free+1.03",
+"speed": 1.1,
+"gap": 0.08
+},
+{
+"id": "m",
+"take": "m2_2",
+"on": [
+"blast",
+"rip"
+],
+"off": -0.04,
+"speed": 1.2,
+"gap": 0.08
+},
+{
+"id": "n",
+"take": "n2_2",
+"t": "scar+0.04",
+"speed": 1.12,
+"gap": 0.2
+},
+{
+"id": "o",
+"take": "o1_2",
+"on": [
+"slap",
+"slap"
+],
+"off": -0.02,
+"speed": 1.12,
+"gap": 0.1,
+"db": 1,
+"a": 0.57
+},
+{
+"id": "p",
+"take": "p2_0",
+"t": "patch+1.95",
+"speed": 1.2,
+"gap": 0.08
+},
+{
+"id": "q",
+"take": "q2_0",
+"t": "next+0.10",
+"speed": 1.15,
+"gap": 0.1
+},
+{
+"id": "r",
+"take": "r2_0",
+"t": "next+1.98",
+"speed": 1.05,
+"gap": 0.12,
+"db": 1
+}
 ]
