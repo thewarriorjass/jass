@@ -2,7 +2,7 @@
 import json,os,sys
 HERE=os.path.dirname(os.path.abspath(__file__)); os.chdir(HERE); sys.path.insert(0,HERE); import tl
 SPEC=json.load(open('capspec5.json')); WD=dict((k,v) for k,v in json.load(open('words.json'))); VO={o['id']:o for o in json.load(open('vo.json'))}
-caps=[]; starts=[]; HIDE=('SPLAT!',"SPLAT!")
+caps=[]; starts=[]; HIDE=('SPLAT!','SLURP!','NO!')
 for k in [o['id'] for o in sorted(VO.values(),key=lambda o:o['t']) if o['id'] in SPEC]:
     g=SPEC[k]; n=sum(len(l.split()) for G in g for l in G); w=WD[k]; o=VO[k]; T=[x[1] for x in w] if len(w)==n else [o['t']+o['d']*.94*i/n for i in range(n)]
     if len(w)!=n: print('spread evenly:',k,n,len(w),[x[0] for x in w])
@@ -25,4 +25,4 @@ def f(k,*ws,dflt=None):
     for x in WD.get(k,[]):
         if any(x[0].lower().strip('.,!?:').startswith(w) for w in ws): return x[1]
     return dflt
-ev=dict(sub=f('u','subs',dflt=tl.ST['next']+1.7)-.04,slurp=f('h','slur','slu',dflt=tl.ST['suck']+.1)-.03); json.dump(ev,open('events.json','w')); print(ev)
+ev=dict(no=f('r','no',dflt=tl.ST['scratch']+.05)-.03,itch=f('q','itch',dflt=tl.ST['bump']+.1)-.03,sub=f('u','subs',dflt=tl.ST['next']+1.7)-.04,slurp=f('h','slur','slu',dflt=tl.ST['suck']+.1)-.03); json.dump(ev,open('events.json','w')); print(ev)

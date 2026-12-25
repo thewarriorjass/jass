@@ -1,934 +1,1199 @@
 [
 [
 0,
-0.15,
+0.17,
 [
-"*YOU'RE* A DROP",
-"OF OIL..."
+"*YOU'RE* A BLOOD CELL..."
 ],
 0
 ],
 [
-0.15,
-0.22,
+0.17,
+0.25,
 [
-"YOU'RE *A* DROP",
-"OF OIL..."
+"YOU'RE *A* BLOOD CELL..."
 ],
 0
 ],
 [
-0.22,
-0.4,
+0.25,
+0.45,
 [
-"YOU'RE A *DROP*",
-"OF OIL..."
+"YOU'RE A *BLOOD* CELL..."
 ],
 0
 ],
 [
-0.4,
-0.57,
+0.45,
+0.76,
 [
-"YOU'RE A DROP",
-"*OF* OIL..."
+"YOU'RE A BLOOD *CELL...*"
 ],
 0
 ],
 [
-0.57,
-0.81,
+0.76,
+0.9,
 [
-"YOU'RE A DROP",
-"OF *OIL...*"
+"*AND* THAT MOSQUITO"
 ],
-0
+0.76
 ],
 [
-0.81,
-1.08,
+0.9,
+1.03,
 [
-"*TRAPPED* IN",
-"A PIMPLE"
+"AND *THAT* MOSQUITO"
 ],
-0.81
+0.76
 ],
 [
-1.08,
-1.21,
+1.03,
+1.26,
 [
-"TRAPPED *IN*",
-"A PIMPLE"
+"AND THAT *MOSQUITO*"
 ],
-0.81
+0.76
 ],
 [
-1.21,
-1.28,
+1.26,
+1.53,
 [
-"TRAPPED IN",
-"*A* PIMPLE"
+"*WANTS* TO DRINK YOU!"
 ],
-0.81
+1.26
 ],
 [
-1.28,
-1.45,
+1.53,
+1.63,
 [
-"TRAPPED IN",
-"A *PIMPLE*"
+"WANTS *TO* DRINK YOU!"
 ],
-0.81
+1.26
 ],
 [
-1.45,
-1.66,
+1.63,
+1.81,
 [
-"*THAT'S* ABOUT",
-"TO BLOW!"
+"WANTS TO *DRINK* YOU!"
 ],
-1.45
+1.26
 ],
 [
-1.66,
-1.85,
+1.81,
+2.31,
 [
-"THAT'S *ABOUT*",
-"TO BLOW!"
+"WANTS TO DRINK *YOU!*"
 ],
-1.45
+1.26
 ],
 [
-1.85,
-1.98,
+2.59,
+2.78,
 [
-"THAT'S ABOUT",
-"*TO* BLOW!"
+"*SHE* FOLLOWED",
+"YOUR BREATH"
 ],
-1.45
+2.59
 ],
 [
-1.98,
-2.97,
+2.78,
+3.05,
 [
-"THAT'S ABOUT",
-"TO *BLOW!*"
+"SHE *FOLLOWED*",
+"YOUR BREATH"
 ],
-1.45
+2.59
 ],
 [
-3.65,
-3.85,
+3.05,
+3.19,
 [
-"*YOU* SURF UP",
-"A HAIR"
+"SHE FOLLOWED",
+"*YOUR* BREATH"
 ],
-3.65
+2.59
 ],
 [
-3.85,
-4.04,
+3.19,
+3.39,
 [
-"YOU *SURF* UP",
-"A HAIR"
+"SHE FOLLOWED",
+"YOUR *BREATH*"
 ],
-3.65
+2.59
 ],
 [
-4.04,
-4.18,
+3.39,
+3.58,
 [
-"YOU SURF *UP*",
-"A HAIR"
+"*TO* GET HERE!"
 ],
-3.65
+3.39
 ],
 [
-4.18,
-4.24,
+3.58,
+3.75,
 [
-"YOU SURF UP",
-"*A* HAIR"
+"TO *GET* HERE!"
 ],
-3.65
+3.39
 ],
 [
-4.24,
-4.44,
+3.75,
+4.15,
 [
-"YOU SURF UP",
-"A *HAIR*"
+"TO GET *HERE!*"
 ],
-3.65
+3.39
 ],
 [
-4.44,
-4.69,
+4.15,
+4.33,
 [
-"*STRAIGHT* FOR",
-"THE EXIT!"
+"*THAT* IS NOT",
+"ONE NEEDLE."
 ],
-4.44
+4.15
 ],
 [
-4.69,
-4.83,
+4.33,
+4.45,
 [
-"STRAIGHT *FOR*",
-"THE EXIT!"
+"THAT *IS* NOT",
+"ONE NEEDLE."
 ],
-4.44
+4.15
 ],
 [
-4.83,
-4.91,
+4.45,
+4.63,
 [
-"STRAIGHT FOR",
-"*THE* EXIT!"
+"THAT IS *NOT*",
+"ONE NEEDLE."
 ],
-4.44
+4.15
 ],
 [
-4.91,
-5.47,
+4.63,
+4.86,
 [
-"STRAIGHT FOR",
-"THE *EXIT!*"
+"THAT IS NOT",
+"*ONE* NEEDLE."
 ],
-4.44
+4.15
 ],
 [
-6.02,
-6.27,
+4.86,
+5.16,
 [
-"*DEAD* SKIN BLOCKS",
-"THE WAY OUT!"
+"THAT IS NOT",
+"ONE *NEEDLE.*"
 ],
-6.02
+4.15
 ],
 [
-6.27,
-6.5,
+5.16,
+5.51,
 [
-"DEAD *SKIN* BLOCKS",
-"THE WAY OUT!"
+"*THAT'S* SIX",
+"NEEDLES!"
 ],
-6.02
+5.16
 ],
 [
-6.5,
-6.78,
+5.51,
+5.72,
 [
-"DEAD SKIN *BLOCKS*",
-"THE WAY OUT!"
+"THAT'S *SIX*",
+"NEEDLES!"
 ],
-6.02
+5.16
 ],
 [
-6.78,
-6.89,
+5.72,
+6.2,
 [
-"DEAD SKIN BLOCKS",
-"*THE* WAY OUT!"
+"THAT'S SIX",
+"*NEEDLES!*"
 ],
-6.02
+5.16
 ],
 [
-6.89,
-6.99,
+6.2,
+6.4,
 [
-"DEAD SKIN BLOCKS",
-"THE *WAY* OUT!"
+"*TWO* OF THEM",
+"ARE SAWS!"
 ],
-6.02
+6.2
 ],
 [
-6.99,
-7.38,
+6.4,
+6.51,
 [
-"DEAD SKIN BLOCKS",
-"THE WAY *OUT!*"
+"TWO *OF* THEM",
+"ARE SAWS!"
 ],
-6.02
+6.2
 ],
 [
-7.38,
-7.56,
+6.51,
+6.6,
 [
-"*AND* HUNGRY GERMS",
-"WAKE UP!"
+"TWO OF *THEM*",
+"ARE SAWS!"
 ],
-7.38
+6.2
 ],
 [
-7.56,
-7.76,
+6.6,
+6.75,
 [
-"AND *HUNGRY* GERMS",
-"WAKE UP!"
+"TWO OF THEM",
+"*ARE* SAWS!"
 ],
-7.38
+6.2
 ],
 [
-7.76,
-7.94,
+6.75,
+7.35,
 [
-"AND HUNGRY *GERMS*",
-"WAKE UP!"
+"TWO OF THEM",
+"ARE *SAWS!*"
 ],
-7.38
+6.2
 ],
 [
-7.94,
-8.14,
+7.35,
+7.55,
 [
-"AND HUNGRY GERMS",
-"*WAKE* UP!"
+"*THEY* BEND!"
 ],
-7.38
+7.35
 ],
 [
-8.14,
-8.35,
+7.55,
+7.97,
 [
-"AND HUNGRY GERMS",
-"WAKE *UP!*"
+"THEY *BEND!*"
 ],
-7.38
+7.35
 ],
 [
-8.35,
-8.51,
+7.97,
+8.12,
 [
-"*THEY* EAT OIL!"
+"*THEY* TWIST!"
 ],
-8.35
+7.97
 ],
 [
-8.51,
-8.67,
+8.12,
+8.58,
 [
-"THEY *EAT* OIL!"
+"THEY *TWIST!*"
 ],
-8.35
+7.97
 ],
 [
-8.67,
-8.91,
+8.58,
+8.78,
 [
-"THEY EAT *OIL!*"
+"*THEY'RE* HUNTING",
+"FOR BLOOD!"
 ],
-8.35
+8.58
 ],
 [
-8.91,
-9.19,
+8.78,
+8.96,
 [
-"*THAT'S* YOU!"
+"THEY'RE *HUNTING*",
+"FOR BLOOD!"
 ],
-8.91
+8.58
 ],
 [
-9.19,
-9.61,
+8.96,
+9.15,
 [
-"THAT'S *YOU!*"
+"THEY'RE HUNTING",
+"*FOR* BLOOD!"
 ],
-8.91
+8.58
 ],
 [
-9.61,
-9.83,
+9.15,
+9.52,
 [
-"*YOUR* SKIN HITS",
-"THE ALARM!"
+"THEY'RE HUNTING",
+"FOR *BLOOD!*"
 ],
-9.61
+8.58
 ],
 [
-9.83,
-10.18,
-[
-"YOUR *SKIN* HITS",
-"THE ALARM!"
-],
-9.61
-],
-[
-10.18,
-10.43,
-[
-"YOUR SKIN *HITS*",
-"THE ALARM!"
-],
-9.61
-],
-[
-10.43,
-10.58,
-[
-"YOUR SKIN HITS",
-"*THE* ALARM!"
-],
-9.61
-],
-[
-10.58,
-10.83,
-[
-"YOUR SKIN HITS",
-"THE *ALARM!*"
-],
-9.61
-],
-[
-10.83,
-11.09,
-[
-"*WHITE* BLOOD",
-"CELLS"
-],
-10.83
-],
-[
-11.09,
-11.24,
-[
-"WHITE *BLOOD*",
-"CELLS"
-],
-10.83
-],
-[
-11.24,
-11.51,
-[
-"WHITE BLOOD",
-"*CELLS*"
-],
-10.83
-],
-[
-11.51,
-12.1,
-[
-"*SMASH* THROUGH",
-"THE WALL!"
-],
-11.51
-],
-[
-12.1,
-12.36,
-[
-"SMASH *THROUGH*",
-"THE WALL!"
-],
-11.51
-],
-[
-12.36,
-12.45,
-[
-"SMASH THROUGH",
-"*THE* WALL!"
-],
-11.51
-],
-[
-12.45,
-12.83,
-[
-"SMASH THROUGH",
-"THE *WALL!*"
-],
-11.51
-],
-[
-12.83,
-13.02,
-[
-"*NOW* IT'S",
-"ALL PUS!"
-],
-12.83
-],
-[
-13.02,
-13.19,
-[
-"NOW *IT'S*",
-"ALL PUS!"
-],
-12.83
-],
-[
-13.19,
-13.31,
-[
-"NOW IT'S",
-"*ALL* PUS!"
-],
-12.83
-],
-[
-13.31,
-13.67,
-[
-"NOW IT'S",
-"ALL *PUS!*"
-],
-12.83
-],
-[
-13.67,
-13.82,
-[
-"*AND* THE PRESSURE",
-"KEEPS BUILDING"
-],
-13.67
-],
-[
-13.82,
-13.91,
-[
-"AND *THE* PRESSURE",
-"KEEPS BUILDING"
-],
-13.67
-],
-[
-13.91,
-14.17,
-[
-"AND THE *PRESSURE*",
-"KEEPS BUILDING"
-],
-13.67
-],
-[
-14.17,
-14.42,
-[
-"AND THE PRESSURE",
-"*KEEPS* BUILDING"
-],
-13.67
-],
-[
-14.42,
-14.65,
-[
-"AND THE PRESSURE",
-"KEEPS *BUILDING*"
-],
-13.67
-],
-[
-14.65,
-14.97,
-[
-"*AND* BUILDING!"
-],
-14.65
-],
-[
-14.97,
-15.61,
-[
-"AND *BUILDING!*"
-],
-14.65
-],
-[
-15.61,
-15.79,
+9.52,
+9.69,
 [
 "*UH* OH."
 ],
-15.61
+9.52
 ],
 [
-15.79,
-15.98,
+9.69,
+9.97,
 [
 "UH *OH.*"
 ],
-15.61
+9.52
 ],
 [
-15.98,
-16.38,
+9.97,
+10.17,
 [
-"*FINGERS.*"
+"*SHE* FOUND YOU!"
 ],
-15.98
-],
-[
-16.38,
-16.89,
-[
-"*GIANT*",
-"FINGERS!"
-],
-16.38
+9.97
 ],
 [
-16.89,
-17.46,
+10.17,
+10.47,
 [
-"GIANT",
-"*FINGERS!*"
+"SHE *FOUND* YOU!"
 ],
-16.38
-],
-[
-17.46,
-17.82,
-[
-"*DON'T* SQUEEZE!"
-],
-17.46
+9.97
 ],
 [
-17.82,
-18.567,
+10.47,
+10.71,
 [
-"DON'T *SQUEEZE!*"
+"SHE FOUND *YOU!*"
 ],
-17.46
+9.97
 ],
 [
-19.89,
-20.47,
+10.71,
+10.91,
+[
+"*SHE* SPITS",
+"IN YOU"
+],
+10.71
+],
+[
+10.91,
+11.24,
+[
+"SHE *SPITS*",
+"IN YOU"
+],
+10.71
+],
+[
+11.24,
+11.35,
+[
+"SHE SPITS",
+"*IN* YOU"
+],
+10.71
+],
+[
+11.35,
+11.41,
+[
+"SHE SPITS",
+"IN *YOU*"
+],
+10.71
+],
+[
+11.41,
+11.63,
+[
+"*SO* YOUR BLOOD",
+"CAN'T CLOT!"
+],
+11.41
+],
+[
+11.63,
+11.74,
+[
+"SO *YOUR* BLOOD",
+"CAN'T CLOT!"
+],
+11.41
+],
+[
+11.74,
+11.98,
+[
+"SO YOUR *BLOOD*",
+"CAN'T CLOT!"
+],
+11.41
+],
+[
+11.98,
+12.22,
+[
+"SO YOUR BLOOD",
+"*CAN'T* CLOT!"
+],
+11.41
+],
+[
+12.22,
+12.43,
+[
+"SO YOUR BLOOD",
+"CAN'T *CLOT!*"
+],
+11.41
+],
+[
+12.43,
+12.62,
+[
+"*AND* THEN..."
+],
+12.43
+],
+[
+12.62,
+12.82,
+[
+"AND *THEN...*"
+],
+12.43
+],
+[
+14.04,
+14.42,
+[
+"*NOW* YOU'RE INSIDE",
+"THE MOSQUITO!"
+],
+14.04
+],
+[
+14.42,
+14.76,
+[
+"NOW *YOU'RE* INSIDE",
+"THE MOSQUITO!"
+],
+14.04
+],
+[
+14.76,
+15.14,
+[
+"NOW YOU'RE *INSIDE*",
+"THE MOSQUITO!"
+],
+14.04
+],
+[
+15.14,
+15.27,
+[
+"NOW YOU'RE INSIDE",
+"*THE* MOSQUITO!"
+],
+14.04
+],
+[
+15.27,
+15.7,
+[
+"NOW YOU'RE INSIDE",
+"THE *MOSQUITO!*"
+],
+14.04
+],
+[
+15.7,
+15.9,
+[
+"*SHE* DRINKS"
+],
+15.7
+],
+[
+15.9,
+16.08,
+[
+"SHE *DRINKS*"
+],
+15.7
+],
+[
+16.08,
+16.28,
+[
+"*UP* TO THREE TIMES",
+"HER OWN WEIGHT!"
+],
+16.08
+],
+[
+16.28,
+16.4,
+[
+"UP *TO* THREE TIMES",
+"HER OWN WEIGHT!"
+],
+16.08
+],
+[
+16.4,
+16.63,
+[
+"UP TO *THREE* TIMES",
+"HER OWN WEIGHT!"
+],
+16.08
+],
+[
+16.63,
+16.95,
+[
+"UP TO THREE *TIMES*",
+"HER OWN WEIGHT!"
+],
+16.08
+],
+[
+16.95,
+17.15,
+[
+"UP TO THREE TIMES",
+"*HER* OWN WEIGHT!"
+],
+16.08
+],
+[
+17.15,
+17.43,
+[
+"UP TO THREE TIMES",
+"HER *OWN* WEIGHT!"
+],
+16.08
+],
+[
+17.43,
+17.76,
+[
+"UP TO THREE TIMES",
+"HER OWN *WEIGHT!*"
+],
+16.08
+],
+[
+17.76,
+17.93,
+[
+"*AND* SHE PEES"
+],
+17.76
+],
+[
+17.93,
+18.1,
+[
+"AND *SHE* PEES"
+],
+17.76
+],
+[
+18.1,
+18.39,
+[
+"AND SHE *PEES*"
+],
+17.76
+],
+[
+18.39,
+18.65,
+[
+"*TO* MAKE ROOM",
+"FOR MORE!"
+],
+18.39
+],
+[
+18.65,
+18.81,
+[
+"TO *MAKE* ROOM",
+"FOR MORE!"
+],
+18.39
+],
+[
+18.81,
+18.98,
+[
+"TO MAKE *ROOM*",
+"FOR MORE!"
+],
+18.39
+],
+[
+18.98,
+19.18,
+[
+"TO MAKE ROOM",
+"*FOR* MORE!"
+],
+18.39
+],
+[
+19.18,
+19.58,
+[
+"TO MAKE ROOM",
+"FOR *MORE!*"
+],
+18.39
+],
+[
+19.58,
+19.92,
+[
+"*WAIT,* WAIT."
+],
+19.58
+],
+[
+19.92,
+20.06,
+[
+"WAIT, *WAIT.*"
+],
+19.58
+],
+[
+20.06,
+20.39,
+[
+"*WHAT'S* THAT",
+"SHADOW?"
+],
+20.06
+],
+[
+20.39,
+20.56,
+[
+"WHAT'S *THAT*",
+"SHADOW?"
+],
+20.06
+],
+[
+20.56,
+21.323,
+[
+"WHAT'S THAT",
+"*SHADOW?*"
+],
+20.06
+],
+[
+22.24,
+22.43,
+[
+"*OH* YEAH!"
+],
+22.24
+],
+[
+22.43,
+22.75,
+[
+"OH *YEAH!*"
+],
+22.24
+],
+[
+22.75,
+23.2,
 [
 "*FREEDOM!*"
 ],
-19.89
+22.75
 ],
 [
-20.47,
-21.317,
+23.2,
+23.77,
 [
 "*WOOHOO!*"
 ],
-20.47
+23.2
 ],
 [
-23.42,
-23.58,
+23.77,
+24.043,
 [
-"*BUT* UNDERNEATH?"
+"*ONLY* THE",
+"GIRLS BITE!"
 ],
-23.42
-],
-[
-23.58,
-23.91,
-[
-"BUT *UNDERNEATH?*"
-],
-23.42
+23.77
 ],
 [
-23.91,
-24.05,
+24.043,
+24.266,
 [
-"*THE* SQUEEZE",
-"CAN BLAST"
+"ONLY *THE*",
+"GIRLS BITE!"
 ],
-23.91
-],
-[
-24.05,
-24.29,
-[
-"THE *SQUEEZE*",
-"CAN BLAST"
-],
-23.91
+23.77
 ],
 [
-24.29,
-24.53,
+24.266,
+24.489,
 [
-"THE SQUEEZE",
-"*CAN* BLAST"
+"ONLY THE",
+"*GIRLS* BITE!"
 ],
-23.91
-],
-[
-24.53,
-24.75,
-[
-"THE SQUEEZE",
-"CAN *BLAST*"
-],
-23.91
+23.77
 ],
 [
-24.75,
-24.95,
+24.489,
+24.662,
 [
-"*THE* GUNK",
-"DEEPER!"
+"ONLY THE",
+"GIRLS *BITE!*"
 ],
-24.75
-],
-[
-24.95,
-25.2,
-[
-"THE *GUNK*",
-"DEEPER!"
-],
-24.75
+23.77
 ],
 [
-25.2,
-25.814,
+24.662,
+24.935,
 [
-"THE GUNK",
-"*DEEPER!*"
+"*ONE* DRINK",
+"CAN MAKE"
 ],
-24.75
+24.662
 ],
 [
-25.86,
+24.935,
+25.158,
+[
+"ONE *DRINK*",
+"CAN MAKE"
+],
+24.662
+],
+[
+25.158,
+25.381,
+[
+"ONE DRINK",
+"*CAN* MAKE"
+],
+24.662
+],
+[
+25.381,
+25.554,
+[
+"ONE DRINK",
+"CAN *MAKE*"
+],
+24.662
+],
+[
+25.554,
+25.827,
+[
+"*TWO* HUNDRED",
+"EGGS!"
+],
+25.554
+],
+[
+25.827,
 26.05,
 [
-"*THAT* CAN",
-"LEAVE A SCAR"
+"TWO *HUNDRED*",
+"EGGS!"
 ],
-25.86
+25.554
 ],
 [
 26.05,
-26.24,
+26.57,
 [
-"THAT *CAN*",
-"LEAVE A SCAR"
+"TWO HUNDRED",
+"*EGGS!*"
 ],
-25.86
-],
-[
-26.24,
-26.4,
-[
-"THAT CAN",
-"*LEAVE* A SCAR"
-],
-25.86
+25.554
 ],
 [
-26.4,
-26.54,
+26.57,
+26.7,
 [
-"THAT CAN",
-"LEAVE *A* SCAR"
+"*BUT* HER SPIT"
 ],
-25.86
+26.57
 ],
 [
-26.54,
+26.7,
 26.82,
 [
-"THAT CAN",
-"LEAVE A *SCAR*"
+"BUT *HER* SPIT"
 ],
-25.86
-],
-[
-28.2,
-28.43,
-[
-"*SLAP* A PATCH",
-"ON IT!"
-],
-28.2
+26.57
 ],
 [
-28.43,
-28.59,
+26.82,
+27.07,
 [
-"SLAP *A* PATCH",
-"ON IT!"
+"BUT HER *SPIT*"
 ],
-28.2
-],
-[
-28.59,
-28.76,
-[
-"SLAP A *PATCH*",
-"ON IT!"
-],
-28.2
+26.57
 ],
 [
-28.76,
-28.88,
+27.07,
+27.32,
 [
-"SLAP A PATCH",
-"*ON* IT!"
+"*IS* STILL UNDER",
+"THE SKIN!"
 ],
-28.2
-],
-[
-28.88,
-29.28,
-[
-"SLAP A PATCH",
-"ON *IT!*"
-],
-28.2
+27.07
 ],
 [
-29.37,
-29.54,
+27.32,
+27.52,
 [
-"*IT* SLOWLY DRINKS"
+"IS *STILL* UNDER",
+"THE SKIN!"
 ],
-29.37
-],
-[
-29.54,
-29.85,
-[
-"IT *SLOWLY* DRINKS"
-],
-29.37
+27.07
 ],
 [
-29.85,
-30.09,
+27.52,
+27.68,
 [
-"IT SLOWLY *DRINKS*"
+"IS STILL *UNDER*",
+"THE SKIN!"
 ],
-29.37
-],
-[
-30.09,
-30.3,
-[
-"*THE* GUNK",
-"RIGHT UP!"
-],
-30.09
+27.07
 ],
 [
-30.3,
-30.59,
+27.68,
+27.8,
 [
-"THE *GUNK*",
-"RIGHT UP!"
+"IS STILL UNDER",
+"*THE* SKIN!"
 ],
-30.09
-],
-[
-30.59,
-30.83,
-[
-"THE GUNK",
-"*RIGHT* UP!"
-],
-30.09
+27.07
 ],
 [
-30.83,
-30.98,
+27.8,
+28.14,
 [
-"THE GUNK",
-"RIGHT *UP!*"
+"IS STILL UNDER",
+"THE *SKIN!*"
 ],
-30.09
+27.07
 ],
 [
-30.98,
-31.22,
+28.14,
+28.4,
+[
+"*YOUR* BODY",
+"ATTACKS IT."
+],
+28.14
+],
+[
+28.4,
+28.68,
+[
+"YOUR *BODY*",
+"ATTACKS IT."
+],
+28.14
+],
+[
+28.68,
+28.95,
+[
+"YOUR BODY",
+"*ATTACKS* IT."
+],
+28.14
+],
+[
+28.95,
+29.19,
+[
+"YOUR BODY",
+"ATTACKS *IT.*"
+],
+28.14
+],
+[
+29.19,
+29.4,
+[
+"*AND* THAT'S",
+"THE ITCH!"
+],
+29.19
+],
+[
+29.4,
+29.65,
+[
+"AND *THAT'S*",
+"THE ITCH!"
+],
+29.19
+],
+[
+29.65,
+29.78,
+[
+"AND THAT'S",
+"*THE* ITCH!"
+],
+29.19
+],
+[
+29.78,
+30.45,
+[
+"AND THAT'S",
+"THE *ITCH!*"
+],
+29.19
+],
+[
+30.8,
+31.03,
+[
+"*DON'T* SCRATCH IT!"
+],
+30.8
+],
+[
+31.03,
+31.18,
+[
+"DON'T *SCRATCH* IT!"
+],
+30.8
+],
+[
+31.18,
+31.3,
+[
+"DON'T SCRATCH *IT!*"
+],
+30.8
+],
+[
+31.3,
+31.44,
+[
+"*THAT* CAN LET",
+"GERMS IN!"
+],
+31.3
+],
+[
+31.44,
+31.54,
+[
+"THAT *CAN* LET",
+"GERMS IN!"
+],
+31.3
+],
+[
+31.54,
+31.65,
+[
+"THAT CAN *LET*",
+"GERMS IN!"
+],
+31.3
+],
+[
+31.65,
+31.93,
+[
+"THAT CAN LET",
+"*GERMS* IN!"
+],
+31.3
+],
+[
+31.93,
+32.21,
+[
+"THAT CAN LET",
+"GERMS *IN!*"
+],
+31.3
+],
+[
+32.21,
+32.46,
+[
+"*JUST* SLAP SOME",
+"ICE ON IT!"
+],
+32.21
+],
+[
+32.46,
+32.69,
+[
+"JUST *SLAP* SOME",
+"ICE ON IT!"
+],
+32.21
+],
+[
+32.69,
+32.87,
+[
+"JUST SLAP *SOME*",
+"ICE ON IT!"
+],
+32.21
+],
+[
+32.87,
+33.06,
+[
+"JUST SLAP SOME",
+"*ICE* ON IT!"
+],
+32.21
+],
+[
+33.06,
+33.22,
+[
+"JUST SLAP SOME",
+"ICE *ON* IT!"
+],
+32.21
+],
+[
+33.22,
+33.59,
+[
+"JUST SLAP SOME",
+"ICE ON *IT!*"
+],
+32.21
+],
+[
+33.96,
+34.22,
 [
 "*NEXT* TRIP:"
 ],
-30.98
+33.96
 ],
 [
-31.22,
-31.46,
+34.22,
+34.48,
 [
 "NEXT *TRIP:*"
 ],
-30.98
+33.96
 ],
 [
-31.46,
-31.8,
+34.48,
+34.75,
 [
 "*INSIDE* A",
-"MOSQUITO BITE!"
+"BRAIN FREEZE!"
 ],
-31.46
+34.48
 ],
 [
-31.8,
-32.01,
+34.75,
+34.9,
 [
 "INSIDE *A*",
-"MOSQUITO BITE!"
+"BRAIN FREEZE!"
 ],
-31.46
-],
-[
-32.01,
-32.35,
-[
-"INSIDE A",
-"*MOSQUITO* BITE!"
-],
-31.46
+34.48
 ],
 [
-32.35,
-32.84,
+34.9,
+35.08,
 [
 "INSIDE A",
-"MOSQUITO *BITE!*"
+"*BRAIN* FREEZE!"
 ],
-31.46
+34.48
 ],
 [
-32.84,
-33.14,
+35.08,
+35.68,
+[
+"INSIDE A",
+"BRAIN *FREEZE!*"
+],
+34.48
+],
+[
+35.68,
+35.99,
 [
 "*SUBSCRIBE*"
 ],
-32.84
+35.68
 ],
 [
-33.14,
-33.64,
+35.99,
+36.51,
 [
-"*BEFORE* SHE",
-"BITES!"
+"*BEFORE* YOU",
+"FREEZE TOO!"
 ],
-33.14
-],
-[
-33.64,
-33.87,
-[
-"BEFORE *SHE*",
-"BITES!"
-],
-33.14
+35.99
 ],
 [
-33.87,
-34.317,
+36.51,
+36.74,
 [
-"BEFORE SHE",
-"*BITES!*"
+"BEFORE *YOU*",
+"FREEZE TOO!"
 ],
-33.14
+35.99
+],
+[
+36.74,
+37.03,
+[
+"BEFORE YOU",
+"*FREEZE* TOO!"
+],
+35.99
+],
+[
+37.03,
+37.383,
+[
+"BEFORE YOU",
+"FREEZE *TOO!*"
+],
+35.99
 ]
 ]

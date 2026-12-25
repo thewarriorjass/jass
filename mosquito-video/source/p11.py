@@ -1,6 +1,6 @@
 """Shot 11: she pees to make room. Golden drops shoot past the lens."""
 from cells import *
-N=46; GO=float(os.environ.get('T11','.40'))
+N=58; GO=float(os.environ.get('T11','.40'))
 def build(s):
     env('forest',.95,rot=3.6,sat=1.5,tint=(1.,1.1,.72),ex=-.02); sk=Skin2(n=520,ext=13.,pw=1.7); sk.hairs(k=90,free=1.5); m=Mosq(); B=m.B; B.rotation_euler=(-.16,0,0); m.dirn=nrm(np.array([0,-.30,-1.])); m.mouth(.8); c=cam(27,2.0); r=np.random.default_rng(9); light('AREA',(4,5,4),300,(1,.88,.60),1.2,look=(0,2,1.4)); light('AREA',(-4,4,2.5),260,(1,.80,.42),1.4,look=(0,2,1.4)); light('AREA',(0,-3,5),330,(1,.95,.70),1.6,look=(0,2,1.4)); BL=glow('POINT',(0,1.6,1.5),5,(1,.06,.03),.4)
     gm=glassy('pee',(1.,.90,.38),rough=.0,ior=1.36,body=.10,mixc=(1.,.72,.06)); n=46; b0=GO+np.sort(np.r_[r.uniform(0,1.0,n-4),[.02,.05,.16,.22]]); v0=np.array([0,5.6,1.7]); v=v0+r.normal(0,.50,(n,3)); rr=np.exp(r.normal(-2.45,.38,n)).clip(.035,.19); bm=ico('pd',gm,5); O=[inst(bm,'pd') for _ in range(n)]; k=360; b2=GO+r.uniform(0,1.05,k); v2=v0*r.uniform(.5,1.2,(k,1))+r.normal(0,.9,(k,3)); r2=np.exp(r.normal(-3.9,.45,k)).clip(.007,.05); hang=inst(bm,'hang')

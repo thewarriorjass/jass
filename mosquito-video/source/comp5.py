@@ -115,6 +115,7 @@ def draw_tank(img, t, i):
     if not a0 <= t < a1 or T('hush') <= t < HIT['splat']: return
     s = t - a0; v = level(t) / 3; hot = float(ss(.6, 1.0, v)); q = rng(i, 3); k = max((np.exp(-(t - x) * 8) for x in X3 if t >= x), default=0.); e = t - HIT['splat']; g = tank(v, t, k, hot, min(1, max(0, e) * 30)); sc = hud.pop(s, .2, .3) * (1 + .22 * k); j = 3 * hot + 12 * k; x, y, r = 122 + q.normal(0, j), 1240 + q.normal(0, j), q.normal(0, hot * .8 + 2 * k)
     if e > 0: x += 1500 * e; y += -900 * e + 3000 * e * e; r -= 700 * e; sc *= 1 + 2 * e
+    if e > 0: p_ = (g.shape[0] - g.shape[1]) // 2; g = np.pad(g, ((0, 0), (p_, p_), (0, 0)))
     hud.paste(img, g, x, y, sc, 1., r)
 
 
@@ -162,7 +163,7 @@ def captions(img, t):
 
 # ------------------------------------------------------------------ the shots
 EV = json.load(open(f'{HERE}/events.json')) if os.path.exists(f'{HERE}/events.json') else {}
-def CAPY(t): return 350 if t >= T('next') else 400
+def CAPY(t): return 350 if t >= T('next') else 345 if t < T('hunt') else 400
 def hp(d, f, dflt=(540, 960, 120, 5)): X = TR.get(d); return X[int(np.clip(f, 0, len(X) - 1))] if X else dflt
 
 
@@ -204,7 +205,7 @@ def frame(i, ui=True):
     aft = lambda h: t - HIT[h]; on = lambda h: t >= HIT[h]
     inn = lambda a, m=4: a * max(0, 1 - k / m) ** 2; out = lambda a, m=4: a * max(0, 1 - end / m) ** 2
     if n == 'open':
-        a = aft('stab'); z = 1.05 + .06 * np.exp(-k / 3); ub = .08 * np.exp(-k / 3) + out(.30, 6); buzz_(2 + 7 * float(ss(-.7, 0, a)) * (a < 0)); hit(HIT['stab'], 80, 6); fl = .05 * np.exp(-k / 1.2) + (.32 * np.exp(-a * 16) if a >= 0 else 0); flc = (1, .9, .8); ca = 1 + (9 * np.exp(-a * 6) if a >= 0 else 0) + out(5, 6); cx, cy = np.clip(X[0], 250, 830), np.clip(X[1], 500, 1400); z += .13 * np.exp(-max(a, 0) * 7) * (a >= 0); top = .18
+        a = aft('stab'); z = 1.05 + .06 * np.exp(-k / 3); ub = out(.30, 6); buzz_(2 + 7 * float(ss(-.7, 0, a)) * (a < 0)); hit(HIT['stab'], 80, 6); hit(HIT['perch'], 30, 9); fl = (.32 * np.exp(-a * 16) if a >= 0 else 0); flc = (1, .9, .8); ca = 1 + (9 * np.exp(-a * 6) if a >= 0 else 0) + out(5, 6); cx, cy = np.clip(X[0], 250, 830), np.clip(X[1], 500, 1400); z += .13 * np.exp(-max(a, 0) * 7) * (a >= 0); top = .18
     elif n == 'hunt':
         a = aft('land'); buzz_(5 * (a < 0)); ub = .22 * np.exp(-k / 2.5) + .05 * (a < 0) + out(.24); hit(HIT['land'], 50, 7); z = 1.05 + .06 * np.exp(-max(a, 0) * 7) * (a >= 0); ca = 2.5
     elif n == 'six':
@@ -228,7 +229,7 @@ def frame(i, ui=True):
     elif n == 'shadow':
         g = float(ss(.35, L_ - .4, q)); wp = (0, inn(-900)); buzz_(1 + 9 * g * (t < HUSH)); z = 1.05 + .05 * g + (.10 * float(ss(HUSH, HUSH + .10, t)) + .05 * (t - HUSH) if t >= HUSH else 0); ca = 1 + 4 * g
         if t >= HUSH: ca = 1; dx = dy = r = 0
-    elif n == 'splat': a = aft('splat'); hit(HIT['splat'], 120, 4.2); fl = 1.25 * np.exp(-a * 22) if a >= 0 else 0; flc = (1, .95, .88); ub = .12 + .28 * np.exp(-max(a, 0) * 8); z = 1.06 + .16 * np.exp(-max(a, 0) * 6) * (a >= 0); ca = 13 * np.exp(-max(a, 0) * 3); cx, cy = 560, 1080; fl += out(.45, 3)
+    elif n == 'splat': a = aft('splat'); hit(HIT['splat'], 120, 4.2); fl = 1.25 * np.exp(-a * 22) if a >= 0 else 0; flc = (1, .95, .88); ub = (.12 + .28 * np.exp(-a * 8)) if a >= 0 else .04; z = 1.06 + .16 * np.exp(-max(a, 0) * 6) * (a >= 0); ca = 13 * np.exp(-max(a, 0) * 3); cx, cy = 560, 1080; fl += out(.45, 3)
     elif n == 'free': fl = .40 * np.exp(-k / 1.7); flc = (1, .97, .85); ub = .16 * np.exp(-k / 3) + out(.20); z = 1.04 + .05 * q; ca = 5 * np.exp(-q * 4)
     elif n == 'eggs': u = float(ss(EG[0], EG[1], t)); ub = .20 * np.exp(-k / 2.5); buzz_(1 + 4 * u * (t < EG[1])); hit(EG[1], 34, 8); z = 1.05 + .07 * np.exp(-max(t - EG[1], 0) * 7) * (t >= EG[1]); ca = 1.5; wp = (out(900), 0)
     elif n == 'itch': wp = (inn(900), 0); buzz_(2.5); z = 1.05 + .04 * q; ca = 2; ub = out(.22)
@@ -283,15 +284,15 @@ def tag(img, s, x, y, bx, by, q, a, b, col, size=84, rot=-4):
 def overlay(img, i, t, n, k, K, q):
     X = hp(shot(i)[1], shot(i)[2]); aft = lambda h: t - HIT[h]; jit = lambda h, a=9: a * np.exp(-max(t - HIT[h], 0) * 5); L_ = K / FPS; GRN, RED, YEL, ICE = (150, 255, 60), (255, 60, 40), (255, 214, 10), (150, 230, 255)
     if t < T('six') - .02: hud.badge(img, t)
-    if n == 'open': you(img, X[0], X[1], X[2], q, .06, HIT['stab'] + .12, -1, -1); word(img, 'JAB!', 260, 560, 1560, t, HIT['stab'], 99, -6, RED, jit('stab', 12), i)
+    if n == 'open': you(img, X[0], X[1], X[2], q, .06, HIT['stab'] + .12, -1, -1); word(img, 'JAB!', 230, 285, 1210, t, HIT['stab'], 99, -8, RED, jit('stab', 12), i)
     if n == 'hunt': word(img, 'FROM 30 FEET AWAY', 118, 540, 1540, t, T('hunt') + .30, 99, -3, (120, 240, 255), 2, i)
     if n == 'six' and t >= SIX[0]:
-        j = max(a for a, h in enumerate(SIX) if t >= h); e = t - SIX[j]; hud.paste(img, T_((f'{j + 1}',) if j < 5 else ('6 NEEDLES!',), 270 + 14 * j if j < 5 else 190, .12, YEL if j < 5 else RED), 540, 1540, 1 + .45 * np.exp(-e * 16), 1., -4)
+        j = max(a for a, h in enumerate(SIX) if t >= h); e = t - SIX[j]; hud.paste(img, T_((f'{j + 1}',) if j < 5 else ('6 NEEDLES!',), 270 + 14 * j if j < 5 else 158, .12, YEL if j < 5 else RED), 540, 1540, 1 + .45 * np.exp(-e * 16), 1., -4)
     if n == 'saw': word(img, 'BZZZT!', 220, 540, 1590, t, HIT['cut'] + .04, 99, -5, (255, 150, 40), 12, i)
     if n == 'bend': word(img, 'LEFT!', 200, 330, 1500, t, T('bend') + .20, T('bend') + .62, 8, (255, 170, 60), 3, i); word(img, 'RIGHT!', 200, 740, 1500, t, T('bend') + .64, T('bend') + 1.12, -8, (255, 170, 60), 3, i)
     if n == 'found': word(img, 'GOTCHA!', 225, 540, 1560, t, HIT['burst'], 99, -6, RED, jit('burst'), i)
     if n == 'spit': tag(img, 'SPIT!', 660, 790, 800, 1130, q, HIT['squirt'] - T('spit') + .35, L_ - .1, GRN, 130)
-    if n == 'suck': word(img, 'SLURP!', 290, 540, 1560, t, EV.get('slurp', T('suck') + .1), 99, -6, YEL, 9, i)
+    if n == 'suck': word(img, 'SLURP!', 270, 600, 1590, t, EV.get('slurp', T('suck') + .1), 99, -6, YEL, 9, i)
     if n == 'belly': you(img, X[0], X[1], X[2], q, .75, L_ - .08, 1 if X[0] < 540 else -1, -1, 110)
     if n == 'swell' and t >= X3[0]: j = max(a for a, h in enumerate(X3) if t >= h); e = t - X3[j]; hud.paste(img, T_((f'x{j + 1}',), 290 + 55 * j, .12, [YEL, (255, 150, 30), RED][j]), 600, 1520, 1 + .50 * np.exp(-e * 15), 1., -5)
     if n == 'pee': word(img, 'PSSSH!', 240, 560, 1540, t, HIT['pee'], 99, -6, YEL, 5, i)
@@ -300,8 +301,9 @@ def overlay(img, i, t, n, k, K, q):
     if n == 'eggs' and t >= EG[0]:
         u = min(1, (t - EG[0]) / (EG[1] - EG[0])); v = int(round(1 + 199 * min(1, u ** (1 / .52)))); e = t - EG[1]; hud.paste(img, T_((f'{v}',), 300, .11, YEL), 540, 1450, hud.pop(t - EG[0], .16, .3) * (1 + (.22 * np.exp(-e * 9) if e >= 0 else 0)), 1.); hud.paste(img, T_(('EGGS',), 104, .13), 540, 1665, hud.pop(t - EG[0] - .05, .16, .2) if t > EG[0] + .05 else .01, 1.)
     if n == 'itch': tag(img, 'HER SPIT', 600, 900, 690, 1420, q, .35, L_ - .08, GRN, 130)
-    if n == 'attack': word(img, 'ITCH!', 330, 540, 1520, t, HIT['pop'] + .02, 99, -6, RED, jit('pop', 14) + 4, i, .10)
-    if n == 'scratch': word(img, 'NO!', 290, 540, 1560, t, HIT['scr'] + .02, HIT['scr'] + .72, -7, RED, jit('scr', 12) + 3, i); tag(img, 'GERMS', 560, 1010, 700, 1430, t - HIT['scr'], .80, 9 if K - k > 3 else .81, GRN, 130)
+    if n == 'attack': tag(img, 'HISTAMINE!', 640, 1560, 800, 1270, t - HIT['pop'], .06, 9, (255, 90, 190), 118)
+    if n == 'bump': word(img, 'ITCH!', 330, 540, 1500, t, EV.get('itch', T('bump') + .1), 99, -6, RED, 14 * np.exp(-max(t - EV.get('itch', T('bump') + .1), 0) * 5) + 4, i, .10)
+    if n == 'scratch': word(img, 'NO!', 320, 540, 1540, t, EV.get('no', T('scratch') + .05), HIT['scr'] + .10, -7, RED, 16 * np.exp(-max(t - EV.get('no', T('scratch') + .05), 0) * 5) + 3, i); tag(img, 'GERMS', 560, 1010, 700, 1430, t - HIT['scr'], .55, 9 if K - k > 3 else .56, GRN, 130)
     if n == 'ice': word(img, 'AHHH...', 230, 540, 1540, t, HIT['ice'] + .06, 99, -4, ICE, 2, i, .16)
     draw_tank(img, t, i)
     if n == 'next': pill(img, t, EV.get('sub', T('next') + 1.7))

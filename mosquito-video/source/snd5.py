@@ -100,7 +100,7 @@ def ice_tick(f=3000): t = T(.25); return norm(np.sin(2 * np.pi * f * t) * np.exp
 
 E_ = lambda n: ST[n] + LEN[n]
 # ================= 1 open: whine, heartbeat, the needle comes down, STAB
-h = HIT['stab']; fx.add(boom(1.), 0, .45); fx.add(air(.6, 400, 9000, lambda u: np.exp(-u * 7)), 0, .22, rev=HALL, mix=.4); whine(h, 480, 640, .10, .24, -.5, .15, 0.); pump(.05, h, .55, .95, .42, .18); fx.add(riser(h - .1, 90, 1100), .1, .24); fx.add(whoosh(.3, 500, 8000, .9), h - .28, .34)
+h = HIT['stab']; fx.add(boom(1.), 0, .45); fx.add(air(.6, 400, 9000, lambda u: np.exp(-u * 7)), 0, .22, rev=HALL, mix=.4); whine(h, 480, 640, .10, .24, -.5, .15, 0.); pump(.05, h, .55, .95, .42, .18); fx.add(riser(h - .1, 90, 1100), .1, .24); fx.add(whoosh(.3, 500, 8000, .9), h - .28, .34); p_ = HIT['perch']; fx.add(boom(.8, 110, 38), p_, .7); fx.add(thump(180, 60, .2, 5, .5), p_, .7, 0, ROOM); [fx.add(wet(.05, 900, 1700), p_ + a, .13, rng.uniform(-.6, .6), ROOM) for a in (0, .03, .06, .10)]; [fx.add(thump(260, 110, .09, 8), a, .30, .1, ROOM) for a in (.95, 1.18) if a < h - .3]
 hit(h, 1.15); fx.add(shing(1900, .5), h - .02, .20, .2, ROOM); fx.add(splat(), h + .01, .45, rev=WET); fx.add(squelch(.35), h + .04, .45, 0, WET); q = h + .1; fx.add(norm(riser(ST['hunt'] - q, 70, 900)), q, .22)
 for t0 in np.linspace(q + .15, ST['hunt'] - .25, 4): fx.add(squelch(.2), t0, .22, rng.uniform(-.6, .6), WET)
 fx.add(whoosh(.4, 300, 6000, .9), ST['hunt'] - .36, .34)

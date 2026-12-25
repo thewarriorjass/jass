@@ -1,7 +1,7 @@
 """Pick takes for each line -> choice.json"""
-import json
-C=[('a','a1_0',dict(t=0.0,speed=1.2,gap=.08,db=1)),('b','b3_5',dict(t='rew+0.0',a=1.4,speed=1.0,db=1)),('c','c1_1',dict(t='ride+0.10',speed=1.17,gap=.06)),('d','d4_1',dict(t='jam+0.22',a=.60,speed=1.3,gap=.06,db=1)),('e','e4_2',dict(t='germs+0.10',speed=1.1,gap=.08)),
-('f','f1_0',dict(t='alarm-0.07',speed=1.2,gap=.08,db=1)),('g','g1_0',dict(on=['smash','crash'],off=-.04,speed=1.2,gap=.06,db=1)),('h','h2_2',dict(t='pus+0.08',speed=1.17,gap=.09)),('i','i2_3',dict(t='finger+0.06',speed=1.25,gap=.09)),('j1','j5_2',dict(t='squeeze+0.02',a=.47,speed=1.38,db=1)),('j2','j4_1',dict(t='squeeze+0.80',a=1.88,speed=1.25,hall=.12)),
-('k1','k4_2',dict(t='pop+0.04',a=1.40,speed=.9,semi=-1,hall=.3,db=6)),('k2','k7_5',dict(t='pop+0.62',a=1.06,speed=1.05,gap=.12,hall=.15,db=1)),('l','l1_2',dict(t='free+1.03',speed=1.15,gap=.08)),('m','m2_2',dict(on=['blast','rip'],off=-.04,speed=1.18,gap=.08)),('n','n2_4',dict(t='scar+0.04',speed=1.2,gap=.12)),('o','o1_1',dict(on=['slap','slap'],off=-.02,a=.30,speed=1.1,gap=.1,db=1)),
-('p','p2_1',dict(t='patch+1.95',speed=1.1,gap=.08)),('q','q2_4',dict(t='next+0.10',speed=1.24,gap=.08)),('r','r2_1',dict(t='next+1.96',speed=1.2,gap=.08,db=1))]
-json.dump([dict(id=i,take=t,**k) for i,t,k in C],open('mz/choice.json','w'),indent=0)
+import json, os
+C=[('a','a1_1',dict(t=0.0,speed=1.2,gap=.08,db=1)),('b','b1_0',dict(t='hunt+0.04',speed=1.15,gap=.08)),('c','c2_1',dict(t='six+0.00',speed=1.2,gap=.10)),('d','d1_1',dict(t='saw+0.05',speed=1.1,db=1)),('e','e1_1',dict(t='bend+0.00',speed=1.22,gap=.10)),
+('f','f1_1',dict(t='found+0.17',speed=1.08,gap=.10,db=1)),('g','g1_0',dict(on=['spits','squirt'],off=-.04,speed=1.25,gap=.06)),('h','h1_1',dict(on=['slurp','suck'],off=.0,speed=1.06,db=2)),('i','i1_1',dict(t='belly+0.02',speed=1.2)),('j','j1_1',dict(t='swell+0.02',speed=1.2)),
+('k','k1_0',dict(on=['pees','pee'],off=-.03,speed=1.24)),('l','l2_1',dict(t='shadow+0.10',speed=1.06,gap=.12)),('m','m2_0',dict(on=['splat','splat'],a=1.50,speed=1.0,hall=.22,db=5)),('n','n1_1',dict(t='free+0.02',speed=1.2,gap=.07,hall=.15,db=1)),
+('o','o1_0',dict(t='eggs+0.02',speed=1.24,gap=.12)),('p','p1_0',dict(t='itch+0.02',speed=1.2)),('q','q1_0',dict(t='attack+0.02',speed=1.2,gap=.10)),('r','r2_1',dict(t='scratch+0.03',speed=1.24,gap=.06,db=1)),('s','s2_0',dict(on=['ice','ice'],off=-.02,speed=1.12,gap=.1,db=1)),('t','t1_0',dict(t='next+0.08',speed=1.1,gap=.08)),('u','u1_0',dict(t='next+1.80',speed=1.2,gap=.08,db=1))]
+json.dump([dict(id=i,take=t,**k) for i,t,k in C],open(os.path.dirname(os.path.abspath(__file__))+'/choice.json','w'),indent=0)

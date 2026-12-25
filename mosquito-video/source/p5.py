@@ -1,9 +1,9 @@
 """Shot 5: under the skin the needle bends left and right, feeling its way to the vessel."""
 from cells import *
-N=56; E=N/FPS
+N=64; E=N/FPS
 PT=Path([(0,-9,1.4),(.1,-6,.7),(1.7,-3.2,.1),(-1.5,-.2,-.7),(1.35,3.0,-1.4),(-.4,6.2,-2.0),(.0,8.6,-2.9),(0,12,-4.4)],1200)
 def build(s):
-    HZ=(.050,.008,.13); world(HZ,1.); s.view_settings.exposure=.12; r=np.random.default_rng(6); nm=mat_needle('ndl',(.62,.22,.03),(1.,.55,.13),.11,.22); u=np.linspace(0,1,50); C=[];R=[]; PS=PT.P[::8]
+    HZ=(.050,.008,.13); world(HZ,1.); s.view_settings.exposure=.12; r=np.random.default_rng(6); nm=mat_needle('ndl',(.62,.22,.03),(1.,.55,.13),.11,.22); u=np.linspace(0,1,90); u2=np.linspace(0,1,170); C=[];R=[]; PS=PT.P[::8]
     st=lambda t: 3.6+(PT.L-6.3)*float(np.interp(t,[0,.32,.42,.80,.92,1.32,E+.1],[0,.26,.30,.55,.60,.88,1.]))
     def campos(t):
         x=st(t); p=PT.at(np.array(x)); q=max(x-3.7,0); back=PT.at(np.array(q)); T=PT.at(np.array(x),PT.T); sd=np.cross(T,[0,0,1]); sd/=np.linalg.norm(sd); a=.55+.75*math.sin(t*2.6+.3); return back+sd*a*1.25+np.array([0,0,1.35]),p,T
@@ -17,8 +17,8 @@ def build(s):
         if clear(pts,.50+w): C.append(pts); R.append(w)
     co=haze(princ('col',(.62,.22,.40),.30,coat=.8,sss=.35,sss_s=.10,col2=(.92,.58,.60),nscale=1.2,bump=.55,bscale=14),HZ,5.,17.); bundles('col',C,R,co,r)
     C=[];R=[]; n=0
-    while len(C)<130 and n<6000: n+=1; c0=np.array([r.uniform(-6,6),r.uniform(-9,16),r.uniform(-7,5)]); d=nrm(r.normal(0,1,3)*[1,.7,.8]); pts=c0+d*((u-.5)*18)[:,None]+.5*np.stack([np.sin(u*r.uniform(14,40)+n*j) for j in (1,2,3)],1); C+= [pts] if clear(pts,.28) else []
-    strands('ela',np.array(C),np.exp(r.normal(-3.7,.4,len(C)))[:,None]*np.ones(50),haze(princ('ela',(.95,.62,.22),.25,coat=.8,emis=(1,.55,.2),es=.06),HZ,5,17),nseg=6)
+    while len(C)<130 and n<6000: n+=1; c0=np.array([r.uniform(-6,6),r.uniform(-9,16),r.uniform(-7,5)]); d=nrm(r.normal(0,1,3)*[1,.7,.8]); pts=c0+d*((u2-.5)*18)[:,None]+.5*np.stack([np.sin(u2*r.uniform(14,40)+n*j) for j in (1,2,3)],1); C+= [pts] if clear(pts,.28) else []
+    strands('ela',np.array(C),np.exp(r.normal(-3.7,.4,len(C)))[:,None]*np.ones(170),haze(princ('ela',(.95,.62,.22),.25,coat=.8,emis=(1,.55,.2),es=.06),HZ,5,17),nseg=7)
     # sticky jelly drops and resting cells
     k=260; P=np.stack([r.uniform(-5,5,k*3),r.uniform(-8,15,k*3),r.uniform(-6,4,k*3)],1); ok=np.array([np.linalg.norm(PS-p,axis=1).min()>.6 for p in P]); P=P[ok][:k]; points('jel',P,np.exp(r.normal(-2.7,.5,len(P))).clip(.02,.22),haze(princ('jel',(.70,.30,.55),.08,coat=1,trans=.5,ior=1.3),HZ,5,17))
     # the vessel she is looking for
