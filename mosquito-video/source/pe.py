@@ -1,0 +1,24 @@
+"""Eggs: two hundred of them (really 200) pop up on turquoise water while the camera pulls back."""
+from cells import *
+N=100; NE=200; T0,T1=[float(x) for x in os.environ.get('TE','.25,2.45').split(',')]
+def when(i): return T0+(T1-T0)*(i/(NE-1))**.52
+def build(s):
+    env('sunset',.80,rot=2.9,sat=1.5,tint=(.70,1.12,1.10),ex=.08); r=np.random.default_rng(11); c=cam(30,2.2); KL=light('AREA',(-4,-4,6),520,(1,.84,.60),1.4,look=(0,0,0)); KL.visible_glossy=False; light('AREA',(5,5,4),700,(.45,1.,.95),1.6,look=(0,0,0)); UN=light('AREA',(0,0,-3.2),700,(.10,1.,.85),5.,look=(0,0,0))
+    n=420; g=np.linspace(-1,1,n); g=np.sign(g)*(np.abs(g)*4.6+np.abs(g)**7*70); X,Y=np.meshgrid(g,g,indexing='ij'); i=np.arange(n-1)[:,None]; j=np.arange(n-1)[None]; a=i*n+j; F=np.stack([a,a+n,a+n+1,a+1],-1).reshape(-1,4); F=np.concatenate([F[:,[0,1,2]],F[:,[0,2,3]]]); wm=D.materials.new('water'); t=NT(wm); p=t.n('ShaderNodeBsdfPrincipled'); I=p.inputs; lw=t.n('ShaderNodeLayerWeight',_Blend=.5); tc=t.n('ShaderNodeTexCoord'); nz=t.n('ShaderNodeTexNoise',_Scale=.45,_Detail=3.); t.l(tc.outputs['Object'],nz.inputs['Vector']); t.l(t.ramp(nz.outputs[0],[(.3,(.0,.10,.13)),(.7,(.0,.36,.34))]).outputs[0],I['Base Color']); I['Roughness'].default_value=.03; I['Specular IOR Level'].default_value=.8; I['Coat Weight'].default_value=1; I['Coat Roughness'].default_value=.0; t.l(t.ramp(nz.outputs[0],[(.3,(.0,.05,.07)),(.7,(.0,.22,.20))]).outputs[0],I['Emission Color']); I['Emission Strength'].default_value=.5; n2=t.n('ShaderNodeTexNoise',_Scale=5.,_Detail=3.); t.l(tc.outputs['Object'],n2.inputs['Vector']); b=t.n('ShaderNodeBump',_Strength=.06,_Distance=.1); t.l(n2.outputs[0],b.inputs['Height']); t.l(b.outputs[0],I['Normal']); t.l(b.outputs[0],I['Coat Normal']); t.l(p.outputs[0],t.out.inputs[0]); me=D.meshes.new('water'); fast_mesh(me,np.stack([X,Y,0*X],-1).reshape(-1,3),F); me.materials.append(wm); link(D.objects.new('water',me))
+    em=D.materials.new('egg'); t=NT(em); p=t.n('ShaderNodeBsdfPrincipled'); I=p.inputs; tc=t.n('ShaderNodeTexCoord'); vo=t.n('ShaderNodeTexVoronoi',feature='DISTANCE_TO_EDGE',_Scale=9.); mp=t.n('ShaderNodeMapping'); mp.inputs['Scale'].default_value=(1,1,.55); t.l(tc.outputs['Object'],mp.inputs[0]); t.l(mp.outputs[0],vo.inputs['Vector']); oi=t.n('ShaderNodeObjectInfo'); w=t.ramp(vo.outputs[0],[(0,(1,)*3),(.10,(0,)*3)]).outputs[0]; mx=t.n('ShaderNodeMix',data_type='RGBA'); t.l(w,mx.inputs[0]); t.l(t.ramp(oi.outputs['Random'],[(0,(.075,.030,.014)),(.5,(.24,.085,.018)),(1,(.46,.20,.04))]).outputs[0],mx.inputs[6]); mx.inputs[7].default_value=(.80,.62,.38,1); t.l(mx.outputs[2],I['Base Color']); I['Roughness'].default_value=.22; I['Coat Weight'].default_value=1; I['Coat Roughness'].default_value=.04; b=t.n('ShaderNodeBump',_Strength=.6,_Distance=.05); t.l(w,b.inputs['Height']); t.l(b.outputs[0],I['Normal']); t.l(p.outputs[0],t.out.inputs[0]); egg=ico('egg',em,5,disp=lambda q:1.+.10*q.z)
+    k=np.arange(NE)+.6; R=.305*np.sqrt(k); A=k*2.39996; P=np.stack([R*np.cos(A),R*np.sin(A),0*R],1)+r.normal(0,.03,(NE,3))*[1,1,0]; W=np.array([when(i) for i in range(NE)]); O=[inst(egg,'egg') for _ in range(NE)]; az=A+r.normal(np.pi/2,.18,NE); wv=lambda x,y,t:.030*np.sin(x*1.5+t*3.1)+.026*np.sin(y*1.8-t*2.7+x*.5)
+    k2=700; dm=glassy('wd',(.75,1.,.97),ior=1.33); sr=r.integers(0,NE,k2); dv=np.stack([r.normal(0,.8,k2),r.normal(0,.8,k2),r.uniform(1.2,3.2,k2)],1); rr=np.exp(r.normal(-4.,.4,k2)).clip(.007,.045)
+    E=__import__('mathutils').Euler
+    for f in range(-1,N+2):
+        t=f/FPS
+        for i,o in enumerate(O):
+            q=t-W[i]; al=q>0; q=max(q,0); e=1-math.exp(-q*15)*math.cos(q*30); z=wv(P[i,0],P[i,1],t)+.05+.55*math.exp(-q*9)*math.sin(min(q*16,3.14)); key(o,f,(P[i,0],P[i,1],z if al else -1.5),scale=tuple(np.array([.115,.115,.27])*(max(e,.02) if al else .02)),eul=(1.571+.10*math.sin(t*3+i)+.9*math.exp(-q*8),0,az[i]))
+        u=float(ss(T0-.1,T1+.15,t)); a=-.5+1.5*t*.55; D_=lerp(1.35,8.6,u**1.15); h=lerp(.55,7.4,u**1.1); cp=np.array([math.sin(a)*D_,-math.cos(a)*D_,h]); lk=np.array([0,0,lerp(.10,-.35,u)]); hit=sum(math.exp(-(t-w)*16) for w in W[:7] if t>=w); sh=shk(t,.012+.03*hit*(1-u),12); key(c,f,cp+sh,lk,roll=.20*math.sin(t*1.7),up=(0,0,1)); keyv(c.data.dof,'focus_distance',f,float(np.linalg.norm(cp-[0,0,.1]))); keyv(c.data.dof,'aperture_fstop',f,lerp(1.6,2.6,u))
+    def upd(f):
+        t=f/FPS; z=wv(X,Y,t)
+        for i in range(NE):
+            q=t-W[i]
+            if 0<q<.5: d=np.hypot(X-P[i,0],Y-P[i,1]); z=z+.055*math.exp(-q*6)*np.sin(d*13-q*40)*np.exp(-((d-q*3)/.35)**2)
+        me.vertices.foreach_set('co',np.stack([X,Y,z],-1).astype(np.float32).ravel()); me.update(); a=t-W[sr]; ok=(a>0)&(a<.8); a=np.maximum(a,0); Q=P[sr]+dv*a[:,None]+np.array([0,0,-4.9])*(a*a)[:,None]; points('wdr',np.where((ok&(Q[:,2]>0))[:,None],Q,[[0,0,-3]]),rr,dm,vel=(dv+np.array([0,0,-9.8])*a[:,None])/FPS*ok[:,None])
+    return upd
+if __name__=='__main__': run('pe',build)
