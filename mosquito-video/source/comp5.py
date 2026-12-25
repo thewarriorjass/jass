@@ -289,7 +289,7 @@ def overlay(img, i, t, n, k, K, q):
     if n == 'six' and t >= SIX[0]:
         j = max(a for a, h in enumerate(SIX) if t >= h); e = t - SIX[j]; hud.paste(img, T_((f'{j + 1}',) if j < 5 else ('6 NEEDLES!',), 270 + 14 * j if j < 5 else 158, .12, YEL if j < 5 else RED), 540, 1540, 1 + .45 * np.exp(-e * 16), 1., -4)
     if n == 'saw': word(img, 'BZZZT!', 220, 540, 1590, t, HIT['cut'] + .04, 99, -5, (255, 150, 40), 12, i)
-    if n == 'bend': word(img, 'LEFT!', 200, 330, 1500, t, T('bend') + .20, T('bend') + .62, 8, (255, 170, 60), 3, i); word(img, 'RIGHT!', 200, 740, 1500, t, T('bend') + .64, T('bend') + 1.12, -8, (255, 170, 60), 3, i)
+    if n == 'bend': word(img, 'RIGHT!', 200, 740, 1500, t, T('bend') + .44, T('bend') + .86, -8, (255, 170, 60), 3, i); word(img, 'LEFT!', 200, 330, 1500, t, T('bend') + .90, T('bend') + 1.34, 8, (255, 170, 60), 3, i)
     if n == 'found': word(img, 'GOTCHA!', 225, 540, 1560, t, HIT['burst'], 99, -6, RED, jit('burst'), i)
     if n == 'spit': tag(img, 'SPIT!', 660, 790, 800, 1130, q, HIT['squirt'] - T('spit') + .35, L_ - .1, GRN, 130)
     if n == 'suck': word(img, 'SLURP!', 270, 600, 1590, t, EV.get('slurp', T('suck') + .1), 99, -6, YEL, 9, i)
