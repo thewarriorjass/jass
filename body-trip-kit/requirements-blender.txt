@@ -42,3 +42,4 @@ tifffile==2026.12.12
 typing_extensions==4.16.0
 urllib3==2.8.1
 zstandard==0.26.0
+praat-parselmouth==0.4.7

@@ -39,8 +39,12 @@ Before writing anything, look at the reference: make a contact sheet of the fini
 
 ## Voice
 
-- Same narrator every time: Chatterbox with `voice/ref_hype.wav` as the reference (a synthetic voice, not a real person; never clone a real person). Listen target: `voice/narrator_example_sneeze.flac`. Keep the watermark on.
-- Settings that worked best: exaggeration 0.85 to 1.1, cfg 0.30 to 0.40, temperature 0.8 to 0.9. Record 8 or more takes of every line (`record.py`, `record4.py`), with a few different wordings, then score them (`judge2.py`: words right, pitch movement, energy) and choose in `choice.json`.
+- Same narrator every time, on the user's request: the male Splinter narrator of #2, but more enthusiastic. Chatterbox with `voice/ref_act1.wav` and `voice/ref_act2.wav` as references (a synthetic voice, not a real person; never clone a real person). Who he is: `voice/narrator_splinter.flac`. Listen target: `voice/narrator_example_pimple.flac`. Keep the watermark on.
+- Do not use `ref_hype.wav` any more (sneeze and first pimple version): it drifted up to a middle pitch of 200 to 270 Hz and no longer sounded like a man. The user turned that voice down.
+- Record with `record_voice.py`, score with `judge_voice.py`, and check the cut lines with `voxcheck.py`. Aim for a voice match of 0.75 or more on full lines and a middle pitch of 120 to 200 Hz per line, about 150 to 160 Hz over the whole narration. Very short shouts always score a low match, so compare those by pitch.
+- Do not write words in ALL CAPS in the text to be spoken: he spells them out ("S, L, L"). One-word shouts recorded alone drift to another voice: record them inside a sentence ("And it goes, pop!") and cut them out with `a` in `choice.json`.
+- Two voice processes at most: each needs about 4.3 GB.
+- Settings that worked best: exaggeration 0.85 to 1.1, cfg 0.30 to 0.40, temperature 0.8 to 0.9. Record 6 or more takes of every line, with a few different wordings, then choose in `mkchoice.py`, which writes `choice.json`.
 - He acts: whispers, yells, gasps, laughs, screams. Spell for performance ("Eww! Snot!", "GET IT OUT!", "Aah! Aaah! Aaaaaah!"). Lines are trimmed and sped up 1.0 to 1.2 times, and key words are locked to the picture hits (`on` in `choice.json`).
 - Speech must stay clearly on top: at least 6 dB above music and effects in the speech band, 10 or more for normal lines (`mix2.py` prints it).
 
