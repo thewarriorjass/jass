@@ -1,13 +1,14 @@
 # Body Trip: series style guide and starter kit
 
-Everything needed to make the next episode look, sound and feel exactly like the last one. **Reference episode: `pimple-video/inside_a_pimple.mp4` (#4), then `sneeze-video/inside_a_sneeze_realistic.mp4` (#3).** Match them, then beat them.
+Everything needed to make the next episode look, sound and feel exactly like the last one. **Reference episode: `mosquito-video/inside_a_mosquito.mp4` (#5), then `pimple-video/inside_a_pimple_v2.mp4` (#4) and `sneeze-video/inside_a_sneeze_realistic.mp4` (#3).** Match them, then beat them.
 
 | # | Episode | Folder |
 |---|---|---|
 | 2 | Splinter vs Your Body | `splinter-video/` |
 | 3 | Inside a Sneeze | `sneeze-video/` |
 | 4 | Inside a Pimple | `pimple-video/` |
-| 5 | Inside a Mosquito Bite (promised at the end of #4: "Next trip: inside a mosquito bite! Subscribe, before she bites!" The last picture is a mosquito lunging into the lens over skin, with the golden drop next to her.) | `mosquito-video/` |
+| 5 | Inside a Mosquito | `mosquito-video/` |
+| 6 | Inside a Brain Freeze (promised at the end of #5: "Next trip: inside a brain freeze! Subscribe, before you freeze too!" The last picture is a pink brain icing over in front of deep blue, then frost closing over the lens.) | `brainfreeze-video/` |
 
 ## Start here
 
@@ -15,17 +16,17 @@ Everything needed to make the next episode look, sound and feel exactly like the
 bash body-trip-kit/setup.sh <work folder> pz
 ```
 
-It builds a Blender (Python) environment, a voice environment, the narrator voice model and a speech checker, and puts a working copy of the pimple project (plus the sneeze scenes) in `<work folder>/pz/`, ready to adapt. It prints `READY` when everything is verified. Run it first, in the background, and write the script while it works.
+It builds a Blender (Python) environment, a voice environment, the narrator voice model and a speech checker, and puts a working copy of the mosquito project (older episodes fill the gaps) in `<work folder>/pz/`, ready to adapt. It prints `READY` when everything is verified. Run it first, in the background, and write the script while it works.
 
-Before writing anything, look at the reference: make a contact sheet of the finished video (about 36 frames), look at `pimple-video/stills/`, and read `tl.py`, `comp4.py`, `snd4.py`, `w2.py` and two or three `p*.py` scenes in `pimple-video/source/`.
+Before writing anything, look at the reference: make a contact sheet of the finished video (about 36 frames), look at `mosquito-video/stills/`, and read `README.md`, `tl.py`, `comp5.py`, `snd5.py`, `w2.py` and two or three `p*.py` scenes in `mosquito-video/source/`.
 
 ## The format (do not change)
 
-- Vertical 1080x1920, 30 fps, 28 to 34 seconds, one take of pure momentum.
+- Vertical 1080x1920, 30 fps, 28 to 38 seconds, one take of pure momentum.
 - **You are the character.** Second person, present tense. A tiny hero object travels through the body ("You're a speck of pollen, and you just flew up the wrong nose!"). It gets a yellow "YOU" label with an arrow in the first two seconds and stays on screen in most shots.
 - About 17 shots in 32 seconds, average under 2 seconds. Something hits, bursts, slams, snaps or zooms every 1 to 2 seconds. The camera never rests, except for one deliberate breath-hold just before the biggest moment.
 - Story shape: hook in the first line, a fast chain of cause and effect, a pressure build-up, a held breath, one huge explosion, a slow-motion payoff with a number, a "never do this" warning, a true story, then the teaser for the next trip plus subscribe. The last frames flash into the first ones so the video loops.
-- Red pill badge at the top for the first seconds: `BODY TRIP #5` (change the number in `hud.py`).
+- Red pill badge at the top for the first seconds: `BODY TRIP #6` (change the number in `hud.py`).
 - Realistic macro photography look, wet, glossy, saturated. Believable, not gory. No cartoon faces, eyes or outlines on anything. No real people; faces are sculpted and wear mirrored sunglasses.
 - Simple words. Short sentences. A 10-year-old should follow it with the sound off.
 
@@ -96,9 +97,17 @@ Before writing anything, look at the reference: make a contact sheet of the fini
 - (#4) Keep the very first frame clean (no white flash on it): it is what people see before the video plays.
 - (#4) Giant words must start with their own voice line, not with the shot.
 
-## Where #5 can beat #4
+- (#5) Real places behind the subject make it look filmed: `env()` in `hdri.py` puts the blurred skies and rooms that ship inside Blender behind a macro subject (forest, sunrise, sunset, home, night). Shallow focus plus a real sky did more for the "live action" look than any surface detail. Try three or four rotations of each and pick the one without a building in it.
+- (#5) `shots.json` holds the shot list and the moment of every hit. Voice, sound, scenes and words all read it, so changing one number moves everything together. `build_audio5.sh` rebuilds the whole sound in seconds.
+- (#5) Two voice recorders and the judge fill the memory completely: a render on top of them gets one of them killed. Record two rounds of every line (about 84 takes, 25 minutes), stop the recorders, then render.
+- (#5) Make a complete rough cut from the drafts, with voice, words and sound, before the final frames. It showed that the victim was missing in the splat shot, that a caption covered the face in the first second, and that a giant word came before it was spoken.
+- (#5) In the first shot, use one-line captions and leave the top third free for them.
+- (#5) Grow brain folds or other winding patterns with `gyri.py` (short-range on, long-range off, repeated). Random noise looks like crumpled cloth. Carve the grooves where the pattern crosses zero.
+- (#5) Thin wavy strands need at least 8 points per wave, or they show corners at full size.
+- (#5) Pose the thumbnail as its own picture (`pw.py`) instead of taking a frame from the video.
 
-- One seamless transition (camera flies through something and comes out in the next scene) instead of whip pans only.
-- A living creature as a second character: the mosquito in `p16.py` is ready to reuse (body, legs, wings, needle).
-- More depth in every shot: something close to the lens, the hero, something far away.
-- An even stronger first second.
+## Where #6 can beat #5
+
+- Two or three seamless moves instead of one (in #5 the camera is sucked into the needle and comes out in the straw).
+- A real room or street that you travel through before going into the body (a hand with a slushy, a mouth, a straw).
+- `gyri.py` and `p18.py` already contain the brain, the ice crystals and the frost for the lens.

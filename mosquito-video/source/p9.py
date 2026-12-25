@@ -13,8 +13,10 @@ def build(s):
     C=[];R=[]
     def grow(d0,dirn,L,w,k):
         n=16; pts=[]; d=nrm(d0); g=nrm(dirn-(dirn@d)*d)
-        for i in range(n): pts.append(C0+d*RAD*.945*(1+.05*fbm(d[None]*2.,4)[0])); g=nrm(g+r.normal(0,.16,3)); d=nrm(d+g*L/n); g=nrm(g-(g@d)*d)
-        C.append(pts); R.append(w*np.linspace(1,.55,n))
+        for i in range(n): rb=abs(math.sin(d[1]*RAD[1]*.62+.7))**.5; pts.append(C0+d*RAD*.935*(1+.05*fbm(d[None]*2.,4)[0])*(1-.13*math.exp(-(rb/.35)**2))); g=nrm(g+r.normal(0,.16,3)); d=nrm(d+g*L/n); g=nrm(g-(g@d)*d)
+        uu=np.linspace(0,1,n); u4=np.linspace(0,1,48); pts=np.array(pts); pts=np.stack([np.interp(u4,uu,pts[:,q_]) for q_ in range(3)],1); kk=np.array([.06,.24,.40,.24,.06]); sm=np.stack([np.convolve(np.pad(pts[:,q_],2,mode='edge'),kk,'valid') for q_ in range(3)],1); sm[0]=pts[0]; sm[-1]=pts[-1]
+        if k==0: sm=C0+(sm-C0)*(1+.20*np.exp(-(np.arange(48)/9.)**2))[:,None]      # the thick end comes out of the wall
+        C.append(sm); R.append(w*np.linspace(1,.55,48))
         if k<4:
             for sg in (-1,1): a=sg*r.uniform(.35,.75); x=np.cross(d,g); grow(d,g*math.cos(a)+x*math.sin(a),L*r.uniform(.6,.85),w*.56,k+1)
     for d0,g in (((-.75,.1,-.15),(.1,.5,1.)),((.80,.35,-.25),(-.1,.5,1.)),((-.4,.85,-.2),(.4,0,1.)),((.25,.9,-.35),(-.2,0,1.)),((-.85,-.2,.1),(.1,.8,.6)),((.75,-.1,.35),(0,1.,.5))): grow(np.array(d0),np.array(g,float),.62,.20,0)

@@ -2,15 +2,16 @@
 # One-command workshop for the Body Trip videos (Linux, Python 3.13, CPU only, ~13 GB of disk, a few minutes).
 #   bash body-trip-kit/setup.sh <work folder> <short project name>       e.g.  setup.sh "$SCRATCH" pz
 # Result: <work>/venv (Blender as a Python module + picture and sound tools), <work>/ttsv + <work>/tts (narrator voice and
-# speech checker), and <work>/<name>/ holding a working copy of the pimple project (plus the sneeze scenes) to adapt. Safe to run again.
+# speech checker), and <work>/<name>/ holding a working copy of the mosquito project (older episodes fill the gaps) to adapt. Safe to run again.
 set -u
 KIT="$(cd "$(dirname "$0")" && pwd)"; REPO="$(dirname "$KIT")"; W="$(mkdir -p "$1" && cd "$1" && pwd)"; N="${2:-pz}"; PY=$(command -v python3.13 || command -v python3)
 mkdir -p "$W/$N/tex" "$W/$N/takes" "$W/$N/aud" "$W/$N/fin" "$W/$N/out" "$W/$N/deliver" "$W/tts/raw_voice" "$W/tts/raw_check" "$W/tts/cbm" "$W/tts/whm" "$W/log"
 cp -n "$KIT/Anton.ttf" "$REPO"/sneeze-video/source/{core,hud,audio,blib}.py "$W/"
+cp -n "$REPO"/mosquito-video/source/*.{py,sh,json,txt} "$W/$N/"   # newest episode first, everything below only fills the gaps
 cp -n "$KIT"/tools/* "$REPO"/pimple-video/source/voice2/*.json "$REPO"/pimple-video/source/voice2/{lines,mkchoice,comp4}.py "$W/$N/"   # current narrator first
-cp -n "$REPO"/pimple-video/source/*.{py,sh,json,txt} "$W/$N/"   # newest episode first, the sneeze files fill the gaps
+cp -n "$REPO"/pimple-video/source/*.{py,sh,json,txt} "$W/$N/"
 cp -n "$REPO"/sneeze-video/source/*.{py,sh,json} "$KIT"/voice/ref_*.wav "$KIT"/voice/narrator_splinter.flac "$KIT/Anton.ttf" "$W/$N/"; cp -n "$KIT"/tex/* "$W/$N/tex/"
-sed -i "s#\b[sp]z/#$N/#g" "$W/$N"/*.py "$W/$N"/*.sh
+sed -i "s#\b[smp]z/#$N/#g" "$W/$N"/*.py "$W/$N"/*.sh
 ( [ -x "$W/venv/bin/python" ] || "$PY" -m venv "$W/venv"; "$W/venv/bin/pip" install -q --no-deps -r "$KIT/requirements-blender.txt" && echo ok ) > "$W/log/venv.log" 2>&1 &
 ( [ -x "$W/ttsv/bin/python" ] || "$PY" -m venv "$W/ttsv"; "$W/ttsv/bin/pip" install -q --no-deps -r "$KIT/requirements-voice.txt" && echo ok ) > "$W/log/ttsv.log" 2>&1 &
 # Model files. They come out of public container images because the usual download host is not on the default network list.
@@ -35,4 +36,6 @@ ln_ok "$W/tts/raw_check" 0adcd01e7c237205d593b707e66dd5d7bc785d2d "$W/tts/whm/vo
 for l in venv ttsv; do tail -1 "$W/log/$l.log" | grep -qx ok || { echo "PROBLEM: $l install, see $W/log/$l.log"; bad=1; }; done
 "$W/venv/bin/python" -c "import bpy,cv2,PIL,scipy,pyloudnorm,soundfile,imageio_ffmpeg;print('Blender',bpy.app.version_string)" || bad=1
 "$W/ttsv/bin/python" -c "import chatterbox.tts,faster_whisper,perth;assert perth.PerthImplicitWatermarker;print('voice tools ok')" 2>/dev/null || { echo 'PROBLEM: voice tools'; bad=1; }
+# skies, rooms and skin maps for the mosquito scenes: made on this machine, nothing is downloaded
+( cd "$W" && venv/bin/python "$N/hdri.py" && venv/bin/python "$N/mktex.py" && cd "$N" && ../venv/bin/python mkenv.py ) > "$W/log/tex.log" 2>&1; ls "$W/$N"/tex/envb_forest.hdr "$W/$N"/tex/skin_h.png >/dev/null 2>&1 || { echo "PROBLEM: skies or skin maps, see $W/log/tex.log"; bad=1; }
 [ $bad = 0 ] && echo "READY: $W/$N" || { echo "NOT READY"; exit 1; }
