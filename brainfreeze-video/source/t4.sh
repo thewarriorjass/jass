@@ -1,0 +1,3 @@
+#!/bin/bash
+# start a still test in the background and return: t4.sh TAG shot:frame ...
+cd "$(dirname "$0")"; setsid nohup bash t3.sh "$@" > /dev/null 2>&1 &

@@ -1,0 +1,28 @@
+"""Shot 13: the ice shell bursts off. Underneath the brain is warm, pink and perfectly fine."""
+from brain import *
+N=112; CR=float(os.environ.get('CRACK','.42')); BK=float(os.environ.get('BONK','1.86'))
+def shell(mat,k=54,sub=5,seed=5,r1=1.17,r0=1.05):
+    import bmesh
+    r=np.random.default_rng(seed); bm=bmesh.new(); bmesh.ops.create_icosphere(bm,subdivisions=sub,radius=1); V=nrm(np.array([v.co for v in bm.verts])); F=np.array([[v.index for v in f.verts] for f in bm.faces]); bm.free(); S=fib(k)+r.normal(0,.10,(k,3)); S=nrm(S); fc=nrm(V[F].mean(1)); fc=nrm(fc+.05*np.stack([noise(fc*5,q) for q in (1,2,3)],-1)); own=np.argmax(fc@S.T,1); flat=lambda P:np.stack([P[:,0],P[:,1],np.where(P[:,2]<-.55,-.55+(P[:,2]+.55)*.66,P[:,2])],1); bump=.05*fbm(V*3.5,4)+.035*np.abs(noise(V*7)); O=flat(V*AXB*(r1+bump)[:,None]); I=flat(V*AXB*(r0+.3*bump)[:,None]); out=[]
+    for c in range(k):
+        f=F[own==c]
+        if len(f)<4: continue
+        vs,inv=np.unique(f,return_inverse=True); g=inv.reshape(-1,3); n=len(vs); e=np.concatenate([g[:,[0,1]],g[:,[1,2]],g[:,[2,0]]]); s_={tuple(x) for x in e}; bd=np.array([x for x in s_ if (x[1],x[0]) not in s_]); P=np.concatenate([O[vs],I[vs]]); ct=P.mean(0); FF=np.concatenate([g,g[:,::-1]+n,np.stack([bd[:,1],bd[:,0],bd[:,0]+n],1),np.stack([bd[:,1],bd[:,0]+n,bd[:,1]+n],1)]); me=D.meshes.new(f'sh{c}'); fast_mesh(me,P-ct,FF); me.polygons.foreach_set('use_smooth',np.zeros(len(FF),bool)); me.materials.append(mat); o=link(D.objects.new(f'sh{c}',me)); out.append((o,ct,nrm(ct/AXB)))
+    return out
+def build(s):
+    world((.02,.10,.12),1.); s.view_settings.exposure=.12; s.cycles.transparent_max_bounces=14; r=np.random.default_rng(3); br=Brain(mat=mat_brain('brn',pink=((.30,.008,.045),(.95,.14,.22),(1.,.46,.45)))); im=mat_ice('shm',tint=(.62,.90,1.),body=.10,mixc=(.08,.45,1.),es=.07,rs=.55,crack=.55,rough=.03); SH=shell(im); c=cam(29,2.4); bp=backdrop(c,cols=((.0,.10,.16),(.0,.26,.34),(.0,.62,.62),(.45,1.,.80)),z=-40,sc=30); cl=light('AREA',(-4.5,-5,4),900,(1,.78,.66),1.6,look=(0,0,.2)); light('AREA',(5,-1,2.5),760,(.30,.95,.95),1.6,look=(0,0,.2)); light('AREA',(0,5,4),900,(1.,.85,.45),2.,look=(0,0,.5)); light('AREA',(0,-3,-5),260,(.2,.8,1),2.5,look=(0,0,0)); G=glow('POINT',(0,-.6,.2),0,(1,.45,.45),1.)
+    k=len(SH); v=np.array([d*r.uniform(3.2,7.5)+np.array([0,-1.6 if d[1]<0 else .5,1.6]) for _,_,d in SH]); w=r.normal(0,4.2,(k,3)); dl=np.array([.05*np.linalg.norm(d-nrm(np.array([-.3,-1,.4]))) for _,_,d in SH]); ns=1500; d=nrm(r.normal(0,1,(ns,3))); P0=d*AXB*1.15; sv=d*np.exp(r.normal(1.35,.55,ns))[:,None]+[0,-.8,1.2]; sr=np.exp(r.normal(-2.95,.5,ns)).clip(.012,.16); sl=Slush(ns,mat_slush('slb',c=(.03,.36,1.),tint=(.5,.85,1),body=.38,es=.12),'shards',seed=4); w_=r.uniform(3,14,ns); mk=1200; md=nrm(r.normal(0,1,(mk,3)))*np.exp(r.normal(1.3,.6,mk))[:,None]; mr=np.exp(r.normal(-4.1,.45,mk)).clip(.006,.04); sm=emit('snow',(.85,1.,1.),1.6)
+    chm=ico('chunk',mat_ice('chkm',tint=(.62,.90,1.),body=.22,mixc=(.05,.42,1.),es=.12,rs=.8,crack=.6),4); V=nrm(np.array([v.co for v in chm.vertices])); P_=np.sign(V)*np.abs(V)**.42*np.array([.50,.44,.47]); P_=P_+(.05*fbm(P_*3.,3))[:,None]*V; chm.vertices.foreach_set('co',P_.astype(np.float32).ravel()); chm.update(); chk=inst(chm); BP=np.array([-.25,-.95,1.72]); na=260; av=nrm(r.normal(0,1,(na,3))*[1,1,.6]+[0,-.3,.5])*np.exp(r.normal(1.0,.5,na))[:,None]; ar=np.exp(r.normal(-3.2,.45,na)).clip(.012,.10); sb=Slush(na,mat_slush('slk',c=(.03,.36,1.),tint=(.5,.85,1),body=.38,es=.12),'chips',seed=8); aw=r.uniform(4,16,na)
+    def chunk(t):
+        q=t-BK
+        if q<0: return BP+np.array([-3.4,-1.9,4.6])*(-q)*1.6+np.array([0,0,-3.])*q*q
+        return BP+np.array([2.3,-1.5,2.3])*q-np.array([0,0,4.9])*q*q
+    tau=lambda t:(lambda q:.30*(1-math.exp(-q*9))+.36*q)(max(t-CR,0))
+    for f in range(-1,N+2):
+        t=f/FPS; q=max(t-CR,0); T=tau(t); a=kf(t,(0,-.45),(CR,-.25),(N/FPS,.42)); D_=kf(t,(0,5.4),(CR,4.9),(CR+.22,7.0),(N/FPS,5.6)); cp=np.array([math.sin(a)*D_,-math.cos(a)*D_,kf(t,(0,1.6),(CR+.2,2.4),(N/FPS,1.8))]); sh=shk(t,.015+.05*float(ss(CR-.4,CR,t))*(t<CR)+.30*math.exp(-q*6)*(t>=CR)+.16*math.exp(-max(t-BK,0)*7)*(t>=BK),13); key(c,f,cp+sh,np.array([0,0,.08])+sh*.4,roll=kf(t,(0,.10),(CR,-.05),(N/FPS,.10)),up=(0,0,1)); keyv(c.data.dof,'focus_distance',f,D_-1.8); b=1+.10*math.exp(-q*3.2)*math.sin(q*17)*(q>0)+.022*math.sin(t*2*math.pi*1.6)*(q>.8); q5=max(t-BK,0); sq=.24*math.exp(-q5*5.5)*math.cos(q5*24)*(t>=BK); u5=.05*math.sin(t*3)-.20*math.exp(-q5*7)*(t>=BK); key(chk,f,chunk(t),eul=(t*5.,t*3.,t*6.) if t<BK else (BK*5-q5*9,BK*3+q5*7,BK*6-q5*8),scale=1. if t>BK-.6 else .001); key(br.o,f,(0,0,u5),eul=(0,0,.10*math.sin(t*1.7)*(q>0)),scale=(b*(1+.5*sq),b*(1+.5*sq),b*(1+.05*math.exp(-q*3)*math.sin(q*17+1.5))*(1-sq))); keyv(G.data,'energy',f,0)
+        jr=.012*float(ss(CR-.45,CR,t))*(t<CR)
+        for i,(o,ct,d) in enumerate(SH): x=max(T-dl[i]*.45*(1-math.exp(-q*8)),0); p=ct*(1+.018*float(ss(CR-.42,CR-.05,t)))+v[i]*x-np.array([0,0,3.6])*x*x+jr*np.sin(t*np.array([91,83,77])+i); key(o,f,p,eul=tuple(w[i]*x),scale=1.)
+    def upd(f):
+        t=f/FPS; q=max(t-CR,0); T=tau(t); dT=(tau(t+.5/FPS)-tau(t-.5/FPS)); br.set(fz=.80*math.exp(-q*6)*np.ones(len(br.V)),hot=.0*br.fold+.16*math.exp(-q*3)*(q>0)); s.frame_set(f); cp=np.array(c.location); P=P0+sv*T-np.array([0,0,3.])*T*T; dn=np.linalg.norm(P-cp,axis=1); sl.set(P,sr*(q>0)*np.clip((dn-1.2)/.8,0,1)+1e-5,spin=w_*T*3,vel=sv*dT); qk=max(t-BK,0); PA=BP+np.array([0,-.1,-.25])+av*qk-np.array([0,0,4.])*qk*qk; sb.set(PA,ar*(qk>0)*(np.linalg.norm(PA-cp,axis=1)>1.)+1e-5,spin=aw*qk,vel=av); P=md*AXB*.2+md*T*1.2; points('mist',P,mr*(q>0)*(np.linalg.norm(P-cp,axis=1)>.9)+1e-5,sm,vel=md*dT*1.2)
+    return upd
+if __name__=='__main__': run('q9',build)

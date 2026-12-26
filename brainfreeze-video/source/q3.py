@@ -1,0 +1,22 @@
+"""Shot 3: out of the straw, past the teeth, over the tongue... and smack, into the roof of the mouth."""
+from mouth import *
+N=80; SM=float(os.environ.get('SM','.80'))
+HP=np.array([.35,.55]); HZ_=float(pz(np.array([HP[0]]),np.array([HP[1]]))[0])
+def uvula():
+    u=np.linspace(0,1,40); C=np.stack([0*u,-5.55-.15*u,2.5-2.2*u],1); R=.62*np.exp(-u*3.2)+.30+.16*np.exp(-((u-.86)/.14)**2); R[-1]=.05; R[-2]=.20; R[-3]=.31; o=strands('uvu',C[None],R[None],mat_wet('uvm',bs=8.),nseg=40); me=D.meshes['uvu']; colattr(me,np.tile([.84,.17,.18],(len(me.vertices),1))); return o
+def build(s):
+    env('sunset',1.2,rot=2.0,sat=1.5,ex=.12); s.cycles.transmission_bounces=4; s.cycles.max_bounces=5; p=Palate(n=400); teeth(); cavity(); lips(); tg=Tongue(nx=240,ny=340); tg.o.location=(0,.4,-2.85); teeth(z=-2.1,sg=-1,name='tl',h=.8); uvula(); lamp(1.0,1.15); glow('POINT',(0,-5.,-.6),60,(1,.30,.25),.6); L=glow('POINT',(0,0,0),20,(.55,.80,1),.5)
+    r=np.random.default_rng(12); h=Ice(light_=6.,mat=mat_ice('youm',tint=(.72,.94,1.),body=.16,mixc=(.30,.78,1.),es=.14,rs=1.2,crack=.7)); n=1500; sl=Slush(n,mat_slush(body=.55,es=.26),seed=6); u0=r.uniform(-.55,.42,n)+.06; off=r.normal(0,1,(n,3))*[.85,.6,.62]; sz=np.exp(r.normal(-2.65,.42,n)).clip(.03,.16); ln=np.stack([r.normal(HP[0],1.6,n),r.normal(HP[1]-.2,2.0,n)],1); st=r.random(n)<.50; w=r.uniform(3,12,n); hv=np.stack([r.normal(0,2.6,n),r.normal(0,2.6,n),-r.uniform(.5,4.5,n)],1); m=700; mv=nrm(r.normal(0,1,(m,3))*[1,1,.35])*r.uniform(1.5,8,m)[:,None]; mv[:,2]=-np.abs(mv[:,2])*.8-.3; mr=np.exp(r.normal(-3.3,.5,m)).clip(.012,.12); dm=glassy('dw',(.50,.80,1),body=.25,mixc=(.12,.50,1)); c=cam(18,2.6)
+    P0=np.array([[.0,7.6,-.55],[.0,5.2,-.75],[.05,2.4,-.95],[.15,.3,-.45],[.28,.20,.9],[HP[0],HP[1],HZ_-.30]]); from scipy.interpolate import CubicSpline; K=np.array([-.12,.12,.36,.56,.70,.80])/.80; cs=CubicSpline(K,P0)
+    def pos(t): x=t/SM; return cs(min(max(x,-.15),1.))
+    for f in range(-1,N+2):
+        t=f/FPS; q=max(t-SM,0); p_=pos(t)+np.array([0,0,-.10*math.exp(-q*9)*math.sin(q*34)-.02*math.sin(t*9)*(q>.3)]); x=t/SM; sq=1-.0*q
+        cp=np.array([kf(t,(0,.55),(SM*.55,.25),(SM,-.15),(SM+.45,.85),(SM+.95,1.42),(N/FPS,1.38)),kf(t,(0,9.0),(SM*.45,5.1),(SM*.80,2.3),(SM,1.75),(SM+.25,1.72),(SM+.70,1.15),(SM+1.15,.35),(N/FPS,.02)),kf(t,(0,-.42),(SM*.22,-.66),(SM*.42,-1.22),(SM*.52,-1.31),(SM*.68,-1.30),(SM*.85,-1.14),(SM,-1.12),(SM+.12,-1.30),(SM+.60,-1.02),(N/FPS,-.62))]); lk=pos(t+.10)*(1-.0) if t<SM else p_; lk=lerp(lk,np.array([.05,-5.,-.1]),.45*float(ss(SM*.78,SM*.15,t))); sh=shk(t,.02+.38*math.exp(-q*7)*(t>=SM),12); key(c,f,cp+sh,lk+sh*.4,roll=kf(t,(0,-.25),(SM*.6,.12),(SM,-.10),(SM+.5,.10),(N/FPS,.42)),up=(0,-.35*float(ss(SM*.5,SM,t)),1)); keyv(c.data.dof,'focus_distance',f,float(np.linalg.norm(cp-p_))-.15); keyv(c.data,'lens',f,kf(t,(0,14),(SM,17),(SM+.4,22),(N/FPS,25)))
+        sp=6*min(t,SM)+.25*q; h.put(f,p_,kf(t,(0,.50),(SM,.50),(SM+.2,.56)),eul=(.3+sp*1.2,.4+sp*.9,.2+sp),cam=cp); key(L,f,cp+np.array([.4,-.2,.5])); keyv(L.data,'energy',f,22+260*math.exp(-q*9)*(t>=SM))
+    fr0=fbm(np.stack([p.X,p.Y,0*p.X],-1)*2.6,4)
+    def upd(f):
+        t=f/FPS; q=max(t-SM,0); d=np.hypot(p.X-HP[0],p.Y-HP[1]); p.set(.40*np.exp(-(d/.55)**2)*math.exp(-q*3)*(q>0)*1.+.24*math.exp(-q*6)*np.sin(d*5-q*36)*np.exp(-d*.55)*(q>0)); fr=.92*ss(1.0,.55,d/(.25+1.9*(1-math.exp(-q*2.2)))+.42*fr0)*(q>0); p.col(np.asarray(fr),(.55,.85,1.))
+        x=np.clip((t/SM-u0*1.),-.15,1.); hit=(t/SM-u0-1); B=cs(x); A=B+off*np.clip(1.15-x*.35,0,1)[:,None]; tl=np.maximum(hit,0)*SM; G=ln.copy(); zc=pz(G[:,0],G[:,1])-.05; land=np.stack([G[:,0],G[:,1],zc],1); k=np.clip(tl/.05,0,1)[:,None]; S=A*(1-k)+land*k; S[:,2]=np.minimum(S[:,2],pz(S[:,0],S[:,1])-.03); fl=land+hv*tl[:,None]-np.array([0,0,7.])*(tl*tl)[:,None]; S=np.where((st)[:,None]|(tl<=0)[:,None],S,fl); vis=(t/SM-u0>-.15)&(S[:,2]>-1.9); s.frame_set(f); cp=np.array(D.objects['cam'].location); hx=np.array(h.o.location)-cp; hl=np.linalg.norm(hx); al=np.clip((S-cp)@hx/hl/hl,0,1.0); vis&=(np.linalg.norm(S-cp-al[:,None]*hx,axis=1)>.50)|(al>=.99); vis&=np.linalg.norm(S-cp,axis=1)>1.35; vis&=np.linalg.norm(S-np.array(h.o.location),axis=1)>(.62 if t<SM+.04 else .92); sl.set(S,sz*vis+1e-4,spin=w*np.minimum(t,SM+.03))
+        P=np.array([HP[0],HP[1],HZ_-.25])+mv*q-np.array([0,0,5.5])*q*q; vis=(q>0)&(P[:,2]>-2.)&(np.linalg.norm(P-cp,axis=1)>.4); points('sp',P,mr*vis+1e-5,dm,vel=(mv-np.array([0,0,11.])*q)/FPS*(q>0))
+    return upd
+if __name__=='__main__': run('q3',build)

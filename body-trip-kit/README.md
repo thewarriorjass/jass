@@ -1,6 +1,6 @@
 # Body Trip: series style guide and starter kit
 
-Everything needed to make the next episode look, sound and feel exactly like the last one. **Reference episode: `mosquito-video/inside_a_mosquito.mp4` (#5), then `pimple-video/inside_a_pimple_v2.mp4` (#4) and `sneeze-video/inside_a_sneeze_realistic.mp4` (#3).** Match them, then beat them.
+Everything needed to make the next episode look, sound and feel exactly like the last one. **Reference episode: `brainfreeze-video/inside_a_brain_freeze.mp4` (#6), then `mosquito-video/inside_a_mosquito.mp4` (#5), `pimple-video/inside_a_pimple_v2.mp4` (#4) and `sneeze-video/inside_a_sneeze_realistic.mp4` (#3).** Match them, then beat them.
 
 | # | Episode | Folder |
 |---|---|---|
@@ -8,7 +8,8 @@ Everything needed to make the next episode look, sound and feel exactly like the
 | 3 | Inside a Sneeze | `sneeze-video/` |
 | 4 | Inside a Pimple | `pimple-video/` |
 | 5 | Inside a Mosquito | `mosquito-video/` |
-| 6 | Inside a Brain Freeze (promised at the end of #5: "Next trip: inside a brain freeze! Subscribe, before you freeze too!" The last picture is a pink brain icing over in front of deep blue, then frost closing over the lens.) | `brainfreeze-video/` |
+| 6 | Inside a Brain Freeze | `brainfreeze-video/` |
+| 7 | Inside a Fart (promised at the end of #6: "Next trip: inside a fart! Subscribe, before it gets out!" The last picture is a hot pink tunnel with a wobbling green gas bubble that swells and pops into blue ice.) | `fart-video/` |
 
 ## Start here
 
@@ -16,9 +17,9 @@ Everything needed to make the next episode look, sound and feel exactly like the
 bash body-trip-kit/setup.sh <work folder> pz
 ```
 
-It builds a Blender (Python) environment, a voice environment, the narrator voice model and a speech checker, and puts a working copy of the mosquito project (older episodes fill the gaps) in `<work folder>/pz/`, ready to adapt. It prints `READY` when everything is verified. Run it first, in the background, and write the script while it works.
+It builds a Blender (Python) environment, a voice environment, the narrator voice model and a speech checker, and puts a working copy of the brain freeze project (older episodes fill the gaps) in `<work folder>/pz/`, ready to adapt. It prints `READY` when everything is verified. Run it first, in the background, and write the script while it works.
 
-Before writing anything, look at the reference: make a contact sheet of the finished video (about 36 frames), look at `mosquito-video/stills/`, and read `README.md`, `tl.py`, `comp5.py`, `snd5.py`, `w2.py` and two or three `p*.py` scenes in `mosquito-video/source/`.
+Before writing anything, look at the reference: make a contact sheet of the finished video (about 36 frames), look at `brainfreeze-video/stills/`, and read `README.md`, `tl.py`, `shots.json`, `comp6_shots.py`, `snd6_parts.py`, `w2.py` and two or three `q*.py` scenes in `brainfreeze-video/source/`.
 
 ## The format (do not change)
 
@@ -26,7 +27,7 @@ Before writing anything, look at the reference: make a contact sheet of the fini
 - **You are the character.** Second person, present tense. A tiny hero object travels through the body ("You're a speck of pollen, and you just flew up the wrong nose!"). It gets a yellow "YOU" label with an arrow in the first two seconds and stays on screen in most shots.
 - About 17 shots in 32 seconds, average under 2 seconds. Something hits, bursts, slams, snaps or zooms every 1 to 2 seconds. The camera never rests, except for one deliberate breath-hold just before the biggest moment.
 - Story shape: hook in the first line, a fast chain of cause and effect, a pressure build-up, a held breath, one huge explosion, a slow-motion payoff with a number, a "never do this" warning, a true story, then the teaser for the next trip plus subscribe. The last frames flash into the first ones so the video loops.
-- Red pill badge at the top for the first seconds: `BODY TRIP #6` (change the number in `hud.py`).
+- Red pill badge at the top for the first seconds: `BODY TRIP #7` (change the number in `hud.py`).
 - Realistic macro photography look, wet, glossy, saturated. Believable, not gory. No cartoon faces, eyes or outlines on anything. No real people; faces are sculpted and wear mirrored sunglasses.
 - Simple words. Short sentences. A 10-year-old should follow it with the sound off.
 
@@ -106,8 +107,18 @@ Before writing anything, look at the reference: make a contact sheet of the fini
 - (#5) Thin wavy strands need at least 8 points per wave, or they show corners at full size.
 - (#5) Pose the thumbnail as its own picture (`pw.py`) instead of taking a frame from the video.
 
-## Where #6 can beat #5
+- (#6) `snd6.py` and `comp6.py` are built from a parts file plus the shared code (`snd6_parts.py` + `mk_snd6.py`, `comp6_shots.py` + `mk_comp6.py`). Edit the parts file, run the `mk_` script: the new episode's code stays short and separate from the shared effects.
+- (#6) `cs6.py out.jpg 8 7.0 19.8 ...` shows finished frames (colour, words, captions) at any film times, straight from the drafts. The quickest way to find a caption that hides the straw or a word that covers a mouth.
+- (#6) When a face is the payoff (the frozen scream), take the giant words off after 0.8 seconds so people can enjoy the face.
+- (#6) A hero in clear ice disappears against anything busy. Mixing in a pale blue body colour, a little of its own light, and inner cracks keeps it readable; keep the slush around it a darker, stronger blue.
+- (#6) Captions per shot: one function (`CAPY` in `comp6_shots.py`) moves them up, down or lower when something important sits behind the normal place.
+- (#6) A scream needs a dropped jaw and a deep mouth, not only a bigger opening (`head2.py`). Shallow mouths look painted on.
+- (#6) Check that the camera never goes behind or under a big object: shoot a ray from the camera to the hero for every frame (one second of work) before drafting. One shot was completely black because the camera sat under the tongue.
+- (#6) Electric sparks: broken lines that split sideways. Smooth curves look like string.
+- (#6) Never compute a big sculpted mesh while two voice recorders are running: the memory runs out and one of them is killed.
 
-- Two or three seamless moves instead of one (in #5 the camera is sucked into the needle and comes out in the straw).
-- A real room or street that you travel through before going into the body (a hand with a slushy, a mouth, a straw).
-- `gyri.py` and `p18.py` already contain the brain, the ice crystals and the frost for the lens.
+## Where #7 can beat #6
+
+- The teaser of #6 already holds the look: hot pink tunnel, green wobbling bubble, ice burst (`q13.py`).
+- One long unbroken ride of 4 to 5 seconds through three places without a cut.
+- A second person in the same shot (somebody in an elevator who notices).
