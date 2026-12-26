@@ -18,13 +18,20 @@ def CAPY(t): return 350 if t >= T('next') else 1600 if t >= T('sip') else 330 if
 def hp(d, f, dflt=(540, 960, 120, 5)): X = TR.get(d); return X[int(np.clip(f, 0, len(X) - 1))] if X else dflt
 
 
+def plug(a):
+    """the far end of the vessel is open: fill the little black gap in the middle with glowing red"""
+    h, w = a.shape[:2]; m = np.zeros((h, w), np.float32); y0, y1, x0, x1 = int(h * .36), int(h * .64), int(w * .30), int(w * .70); m[y0:y1, x0:x1] = (a[y0:y1, x0:x1].max(-1) < .09)
+    if m.sum() < 4: return a
+    m = np.clip(cv2.GaussianBlur(cv2.dilate(m, np.ones((5, 5), np.uint8)), (0, 0), 2.) * 1.3, 0, 1)[..., None]; return a * (1 - m) + np.array([.93, .16, .17], np.float32) * m
+
+
 GR = {'open': dict(sat=1.18, con=.34), 'suck': dict(sat=1.18, con=.34), 'mouth': dict(sat=1.16, con=.34), 'web': dict(sat=1.14, con=.34), 'shut': dict(sat=1.16, con=.36), 'blow': dict(sat=1.16, con=.36), 'nerve': dict(sat=1.20, con=.38), 'race': dict(sat=1.16, con=.34), 'brain': dict(sat=1.18, con=.36), 'head': dict(sat=1.18, con=.36),
       'wait': dict(sat=1.18, con=.38), 'freeze': dict(sat=1.26, con=.46), 'fine': dict(sat=1.18, con=.36), 'tongue': dict(sat=1.18, con=.36), 'melt': dict(sat=1.18, con=.34), 'cups': dict(sat=1.18, con=.36), 'sip': dict(sat=1.16, con=.34), 'next': dict(sat=1.20, con=.38)}
 
 
 def frame(i, ui=True):
     n, d, f, k, K = shot(i); t = i / FPS; q = k / FPS; end = K - 1 - k; L_ = K / FPS
-    img = src(d, f).copy(); z, dx, dy, r = 1.04, 0., 0., 0.; ub = 0.; cx, cy = 540, 940; fl = 0.; flc = (1, 1, 1); ca = 0.; top = .26; wp = (0, 0); X = hp(d, f); fro = 0.
+    img = plug(src(d, f).copy()) if d == 'q5' else src(d, f).copy(); z, dx, dy, r = 1.04, 0., 0., 0.; ub = 0.; cx, cy = 540, 940; fl = 0.; flc = (1, 1, 1); ca = 0.; top = .26; wp = (0, 0); X = hp(d, f); fro = 0.
 
     def hit(t0, a, dd=8.):
         nonlocal dx, dy, r; x = shake(t, t0, a, dd); dx += x[0]; dy += x[1]; r += x[2]
@@ -40,7 +47,7 @@ def frame(i, ui=True):
     elif n == 'mouth':
         a = aft('smack'); fl = .14 * np.exp(-k / 2.) + .24 * dec('smack', 15); img *= 1 - .24 * float(ss(12, 5, k)); flc = (1, .84, .68) if a < 0 else (.8, .95, 1); ub = .30 * np.exp(-k / 4) + .06 * (a < 0) + .16 * dec('smack', 7) + out(.30, 6); hit(HIT['smack'], 115, 5.5); z = 1.04 + .17 * dec('smack', 6.5); buzz_(4 * (a < 0)); ca = 2 + 10 * dec('smack', 6) + out(5); cx, cy = np.clip(X[0], 300, 780), np.clip(X[1], 500, 1400)
     elif n == 'web':
-        a = aft('cold'); fl = .16 * np.exp(-k / 2); flc = (1, .3, .3); ub = .32 * np.exp(-k / 3.5) + out(.24); z = 1.05 + .05 * dec('cold', 6); buzz_(1 + 7 * float(ss(0, .4, a))); ca = 2.5 + 3 * dec('cold', 4); fro = .20 * float(ss(.1, 1.1, a)); hit(HIT['cold'], 26, 7)
+        a = aft('cold'); fl = .16 * np.exp(-k / 2); img *= 1 + np.array([.34, .60, .75], np.float32) * float(ss(10, 6, k)); flc = (1, .3, .3); ub = .32 * np.exp(-k / 3.5) + out(.24); z = 1.05 + .05 * dec('cold', 6); buzz_(1 + 7 * float(ss(0, .4, a))); ca = 2.5 + 3 * dec('cold', 4); fro = .20 * float(ss(.1, 1.1, a)); hit(HIT['cold'], 26, 7)
     elif n == 'shut': ub = .16 * np.exp(-k / 2) + .05 * (not on('slam')) + .12 * dec('slam', 7); hit(HIT['slam'], 110, 5.5); z = 1.04 + .16 * dec('slam', 6.5); fl = .16 * dec('slam', 16); flc = (.6, .85, 1); ca = 2 + 9 * dec('slam', 6); fro = .20 + .10 * float(ss(0, .3, aft('slam'))) * on('slam')
     elif n == 'blow':
         a = aft('blow'); u = float(ss(-1.4, 0, a)); z = 1.05 + .08 * u * (a < 0) + .18 * dec('blow', 6); buzz_(2 + 13 * u * (a < 0) + 6 * dec('blow', 2)); hit(HIT['blow'], 120, 5); ub = .10 * np.exp(-k / 2) + (.10 + .24 * np.exp(-a * 5) if a >= 0 else 0) + out(.22); fl = 0.; flc = (1, .55, .35); ca = 2 + 11 * dec('blow', 4); fro = .30 * float(ss(-.1, -.8, a))
@@ -55,8 +62,8 @@ def frame(i, ui=True):
     elif n == 'wait':
         z = 1.04 + .05 * q; ca = 1; fro = .10 + .22 * float(ss(0, L_, q)); ub = .10 * np.exp(-k / 2)
         if t >= HUSH: z += .06 * float(ss(HUSH, HIT['frz'], t))
-    elif n == 'freeze': a = aft('frz'); hit(HIT['frz'], 150, 3.6); buzz_((10 + 14 * np.exp(-max(a, 0) * 1.4)) * (a >= 0)); fl = 1.15 * dec('frz', 13); flc = (.86, .96, 1); ub = (.07 + .34 * np.exp(-a * 5)) if a >= 0 else .04; z = 1.07 + .20 * dec('frz', 5); ca = 3 + 14 * dec('frz', 2.6); cx, cy = 540, 760; fl += out(.35, 3); fro = .16 * float(ss(.15, .6, a))
-    elif n == 'fine': a = aft('crack'); fl = .36 * np.exp(-k / 1.7) + .20 * dec('crack', 14); flc = (.86, .97, 1); hit(HIT['crack'], 96, 6); buzz_(1 + 8 * float(ss(-.35, 0, a)) * (a < 0)); z = 1.04 + .14 * dec('crack', 7); ub = .12 * dec('crack', 7) + out(.22); ca = 1.5 + 8 * dec('crack', 6) + 5 * dec('bonk', 7); hit(HIT['bonk'], 64, 7); z += .09 * dec('bonk', 7.5); ub += .10 * dec('bonk', 8)
+    elif n == 'freeze': a = aft('frz'); hit(HIT['frz'], 150, 3.6); buzz_((4 + 20 * np.exp(-max(a, 0) * 2.4)) * (a >= 0)); fl = 1.15 * dec('frz', 13); flc = (.86, .96, 1); ub = (.018 + .34 * np.exp(-a * 5.5)) if a >= 0 else .04; z = 1.07 + .20 * dec('frz', 5); ca = 3 + 14 * dec('frz', 2.6); cx, cy = 540, 760; fl += out(.12, 3); fro = .16 * float(ss(.15, .6, a))
+    elif n == 'fine': a = aft('crack'); fl = .14 * np.exp(-k / 1.7) + .13 * dec('crack', 14); flc = (.86, .97, 1); hit(HIT['crack'], 96, 6); buzz_(1 + 8 * float(ss(-.35, 0, a)) * (a < 0)); z = 1.04 + .14 * dec('crack', 7); ub = .12 * dec('crack', 7) + out(.22); ca = 1.5 + 8 * dec('crack', 6) + 5 * dec('bonk', 7); hit(HIT['bonk'], 64, 7); z += .09 * dec('bonk', 7.5); ub += .10 * dec('bonk', 8)
     elif n == 'tongue': a = aft('up'); wp = (0, inn(900)); hit(HIT['up'], 96, 6); buzz_(1.5 + 6 * float(ss(-.5, 0, a)) * (a < 0)); z = 1.05 + .13 * dec('up', 6.5); ub = .12 * dec('up', 7) + out(.20); fl = .14 * dec('up', 14); flc = (1, .8, .5); ca = 2 + 8 * dec('up', 6); cx, cy = np.clip(X[0], 300, 780), np.clip(X[1], 500, 1400)
     elif n == 'melt': fl = .20 * np.exp(-k / 2); flc = (1, .85, .55); z = 1.04 + .04 * q; ca = .8; ub = out(.26)
     elif n == 'cups': a = aft('gulp'); wp = (inn(900), 0); buzz_(1 + 6 * float(ss(.1, .3, q)) * (a < 0)); hit(HIT['gulp'], 92, 6); z = 1.04 + .12 * dec('gulp', 7); fl = .28 * dec('gulp', 15); flc = (.75, .93, 1); ca = 1.5 + 8 * dec('gulp', 6); ub = .10 * dec('gulp', 7) + out(.18)
@@ -123,9 +130,9 @@ def overlay(img, i, t, n, k, K, q):
     if n == 'nerve': tag(img, 'GIANT NERVE', 560, 800, 640, 1250, q, .18, HIT['zap'] - T('nerve') - .05, YEL, 120); t < min(EV.get('pain', [99]) or [99]) - .02 and word(img, 'ZAP!', 340, 620, 1520, t, HIT['zap'], 99, -8, YEL, jit('zap', 16) + 3, i, .10)
     if n == 'brain':
         A, B = hp('q7', shot(i)[2]), hp('q7b', shot(i)[2]); tag(img, 'MOUTH', A[0], A[1], np.clip(A[0] + 60, 200, 860), A[1] + 420, t - HIT['arr'], .16, HIT['wrong'] - HIT['arr'] - .10, GRN, 118, 4)
-        tag(img, 'FOREHEAD', B[0], B[1], np.clip(B[0] - 20, 330, 860), B[1] - 330, t - HIT['wrong'], .02, 9, RED, 118, -4); word(img, 'WRONG SPOT!', 170, 540, 1590, t, HIT['wrong'] + .02, 99, -4, RED, jit('wrong') + 2, i)
+        tag(img, 'FOREHEAD', B[0], B[1], np.clip(B[0] - 20, 330, 860), max(B[1] - 235, 735), t - HIT['wrong'], .02, 9, (255, 255, 255), 118, -4); word(img, 'WRONG SPOT!', 170, 540, 1590, t, HIT['wrong'] + .02, 99, -4, RED, jit('wrong') + 2, i)
     if n == 'head':          # one OW! per yell, beside the mouth
-        for (ox, oy, or_, oc, os_), tk in zip(((835, 1245, -9, YEL, 200), (850, 1500, 7, (255, 140, 30), 225), (800, 1745, -6, RED, 255)), (.03, .47, .92)): word(img, 'OW!', os_, ox, oy, t, T('head') + tk, 99, or_, oc, 5 + 14 * np.exp(-max(t - T('head') - tk, 0) * 6), i, .09)
+        for (ox, oy, or_, oc, os_), tk in zip(((840, 1205, -9, YEL, 195), (855, 1430, 7, (255, 140, 30), 210), (850, 1672, -6, RED, 230)), (.03, .47, .92)): word(img, 'OW!', os_, ox, oy, t, T('head') + tk, 99, or_, oc, 5 + 14 * np.exp(-max(t - T('head') - tk, 0) * 6), i, .09)
     if n == 'wait':          # the countdown sits inside the dark lens of the sunglasses
         W3 = [EV.get('n3', T('wait') + .02), EV.get('n2', T('wait') + .37), EV.get('n1', T('wait') + .75), 99]
         for j_, dg in enumerate('321'):

@@ -22,6 +22,8 @@ for o in VO:
     if hall:
         for c in (0,1): q=fftconvolve(y,HALL[c])[:L]*hall; w[c,:len(q)]+=q
     i=int(o['t']*SR); a=max(0,-i); i=max(0,i); w=w[:,a:a+N-i]; V[i:i+w.shape[1]]+=w.T; k=min(N-i,len(y)); act[i:i+k]=np.maximum(act[i:i+k],(np.abs(y[:k])>.012).astype(float)); parts.append((o['id'],i,i+k))
+for n_,i_,j_ in parts:          # the last word of line d (mouth) trails off: lift it a little
+    if n_[0]=='d': k_=j_-int(.56*SR); g_=np.ones(N); g_[k_:j_+int(.1*SR)]=10**(4.5/20); g_=uniform_filter1d(g_,int(.05*SR)); V*=g_[:,None]
 fx=sf.read('aud/fx.wav')[0][:N]; mu=sf.read('aud/mu.wav')[0][:N]
 a=uniform_filter1d(maximum_filter1d(act,int(.22*SR)),int(.10*SR))
 def presence(x,db): b=sosfiltfilt(butter(2,[900,4500],'band',fs=SR,output='sos'),x,axis=0); return x-b*(a*(1-10**(db/20)))[:,None]

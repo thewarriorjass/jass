@@ -26,7 +26,7 @@ def build(s):
         for d_,a in ((0,1.5),(9.,.8),(18,.8),(27,.8)): x=h-d_+(q*VE*.8 if t>ARR else 0); G+=a*np.exp(-np.abs(sp[None]-x-ph[:,None]*.6)/np.where(sp[None]<x,1.7,.35))
         fattr(nme,np.repeat(np.clip(G+.05,0,1.6),10,1),'Glo'); G2=np.exp(-((s2[None]-((t*70+np.arange(nc)*11)%(L*1.1))[:,None])/2.)**2)*.7; fattr(ome,np.repeat(G2,10,1),'Glo')
         a1=float(ss(ARR,ARR+.05,t))*(1-float(ss(WR-.10,WR,t))); a2=float(ss(WR-.02,WR+.05,t)); hot=d1*a1*(.85+.15*math.sin(t*22))+d2*a2*(.9+.1*math.sin(t*15)); wv=np.exp(-((np.linalg.norm(br.B-np.array([0,-.4,-.75]),axis=1)-q*5.)/.28)**2)*.55*math.exp(-q*1.6)*(q>0)*br.fold; wa=float(ss(WR-.42,WR,t))*(t<WR); u=lerp(SPOT1,SPOT2,wa); hot=hot+br.spot(u/np.linalg.norm(u/AXB)*1.0,.30)*(wa>0)*1.; br.set(hot=hot+wv)
-        rz=np.random.default_rng(f//2); on=t<ARR+.1; a=np.array([TR.at(max(h-rz.uniform(-1.5,1.),0.1)) for _ in range(7)]); b=a+rz.normal(0,1,(7,3))*1.5; bolts('bol',a,b,lm,f//2,w=.013 if on else 1e-4)
+        rz=np.random.default_rng(f//2); on=t<ARR-.40; a=np.array([TR.at(max(h-rz.uniform(-1.5,1.),0.1)) for _ in range(7)]); b=a+rz.normal(0,1,(7,3))*1.5; bolts('bol',a,b,lm,f//2,w=.013 if on else 1e-4)
         on=t>ARR; i0=rz.choice(len(br.V),7); i0=np.where(br.V[i0,1]<.2,i0,i0); a=br.B[i0]*1.06*SC; b=nrm(br.V[i0]+rz.normal(0,.35,(7,3)))*AXB*1.14*SC; bolts('bo2',a,b,lm2,f//2+5,w=.036 if on else 1e-4)
         s.frame_set(f); cp=np.array(c.location); points('mot',kP,kr*(np.linalg.norm(kP-cp,axis=1)>1.)*(t<ARR+.2)+1e-5,mo)
     return upd

@@ -13,6 +13,6 @@ def arrow(a,x0,y0,x1,y1,w=26,col=(1.,.84,.04)):
     o=np.clip(cv2.GaussianBlur(cv2.dilate(m,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(25,25))),(0,0),1.2),0,1)[...,None]; m=m[...,None]; return (a*(1-o))*(1-m)+np.array(col,np.float32)*m
 V,Wd,O=sys.argv[1:4]; YEL=(255,214,10)
 TX=tuple(os.environ.get('TX',"IT'S NOT|YOUR *BRAIN!*").split('|'))
-v=shade(pop(rd(V,(1080,1920)),1.20,.40),540,330,820,360,.34); hud.paste(v,hud.text(TX,240,stroke=.095,lead=1.08),540,330,1,1,-4); save(v,f'{O}/thumbnail_vertical.jpg',(1080,1920))
-w=shade(pop(rd(Wd,(1920,1080)),1.20,.40),560,520,760,560,.30); hud.paste(w,hud.text(TX,int(os.environ.get('WS','250')),stroke=.095,lead=1.10),int(os.environ.get('WX','590')),int(os.environ.get('WYT','520')),1,1,-4); save(w,f'{O}/thumbnail_wide.jpg',(1280,720),94)
+v=shade(pop(rd(V,(1080,1920)),1.20,.40),540,330,820,360,.34); hud.paste(v,hud.text(TX,218,stroke=.095,lead=1.08),540,300,1,1,-4); save(v,f'{O}/thumbnail_vertical.jpg',(1080,1920))
+w=shade(pop(rd(Wd,(1920,1080)),1.20,.40),560,520,760,560,.30); hud.paste(w,hud.text(TX,int(os.environ.get('WS','232')),stroke=.095,lead=1.10),int(os.environ.get('WX','560')),int(os.environ.get('WYT','520')),1,1,-4); save(w,f'{O}/thumbnail_wide.jpg',(1280,720),94)
 s=np.zeros((960,1900,3),np.float32); s[:,:540]=cv2.resize(v,(540,960),interpolation=cv2.INTER_AREA); s[:720,560:1840]=cv2.resize(w,(1280,720),interpolation=cv2.INTER_AREA); s[740:835,560:728]=cv2.resize(w,(168,95),interpolation=cv2.INTER_AREA); s[740:953,760:880]=cv2.resize(v,(120,213),interpolation=cv2.INTER_AREA); save(s,HERE+'/../z.jpg',(1900,960))

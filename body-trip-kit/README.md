@@ -115,6 +115,11 @@ Before writing anything, look at the reference: make a contact sheet of the fini
 - (#6) A scream needs a dropped jaw and a deep mouth, not only a bigger opening (`head2.py`). Shallow mouths look painted on.
 - (#6) Check that the camera never goes behind or under a big object: shoot a ray from the camera to the hero for every frame (one second of work) before drafting. One shot was completely black because the camera sat under the tongue.
 - (#6) Electric sparks: broken lines that split sideways. Smooth curves look like string.
+- (#6) At the biggest moment, let shake and zoom blur die within half a second. The first finished version blurred the frozen face the whole time; sharp, it hits much harder.
+- (#6) Look at the finished film once as a contact sheet (every 10th frame) and fix only the frames that need it: link the good frames into a new folder and re-run `render_all6.py`, which fills in the missing ones in a minute.
+- (#6) Sparks that pass right in front of the camera turn into pale smears. Switch them off when the camera overtakes them.
+- (#6) A cut plus a white flash plus an explosion within half a second is already three flashes. Keep the flashes at such a cut small (`flash.py`, aim for 2.5 or less).
+- (#6) Let the speech checker listen to the finished mix, not only to the takes. A word that trails off at the end of a line can get lost ("mouth" was heard as "mound"); lift that word a little in `mix2.py`.
 - (#6) Never compute a big sculpted mesh while two voice recorders are running: the memory runs out and one of them is killed.
 
 ## Where #7 can beat #6
