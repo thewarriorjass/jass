@@ -149,6 +149,9 @@ Before writing anything, look at the reference: make a contact sheet of the fini
 - (#8) Record one round of every line, build the whole film with it, and record second takes while the pictures are being drafted (`jloop.sh` judges them as they arrive). Five of them were livelier and went in without changing a single cut.
 - (#8) Finished frames come out of Blender almost unpacked. `repng.py fin` repacks them in the background without loss, to a third of the size.
 - (#8) Raise the camera picture (`shift_y`) when a giant word would cover the hero, before the final render.
+- (#8) Run the speech checker on the finished mix and read it as an automatic subtitle: a whispered one-syllable "boop" came back as a swear word. Tiny one-word lines are safer as a made sound (see `BOOPV` in `snd8_parts.py`) with the word on screen.
+- (#8) Arms and other tubes that bend to straight up: call `strands(..., carry=True)`, otherwise the tube flips and shows a gap at the elbow. Look at every joint at full size before the final frames.
+- (#8) After a late fix, set only the changed frames aside and run `render_all8.py` again: it skips frames that exist, so a new film takes about ten minutes.
 
 ## Where #9 can beat #8
 

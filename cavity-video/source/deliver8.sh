@@ -2,7 +2,8 @@
 # deliver8.sh <video> : checks on the finished file, stills, then copy to the repo folder
 cd "$(dirname "$0")" || exit 1; source ../venv/bin/activate; V=$1; R=/home/user/jass/cavity-video; mkdir -p $R/stills
 FF=$(python -c "import imageio_ffmpeg as f;print(f.get_ffmpeg_exe())")
-k=1; while read t n; do "$FF" -y -loglevel error -ss $t -i "$V" -frames:v 1 -q:v 2 "$R/stills/$(printf %02d $k)_$n.jpg"; k=$((k+1)); done <<'S'1.6 sold
+k=1; while read t n; do "$FF" -y -nostdin -loglevel error -ss $t -i "$V" -frames:v 1 -q:v 2 "$R/stills/$(printf %02d $k)_$n.jpg"; k=$((k+1)); done <<'S'
+1.6 sold
 6.9 grandma
 8.8 crunch
 12.3 the_daily_plaque
