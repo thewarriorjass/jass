@@ -70,6 +70,9 @@ def frame(i, ui=True):
     G_ = dict(GR.get(n, dict(sat=1.15, con=.32)))
     if n == 'ride' and DFL: w_ = float(ss(-.35, -.05, aft('go')) * ss(.35, -.05, aft('chk'))); img = img * (1 - w_ + w_ * DFL['g'][min(f, len(DFL['g']) - 1)] ** .4545); G_['sat'] -= .05 * w_; G_['con'] -= .08 * w_
     img = grade(img, **G_)
+    if n == 'ride':   # flash safety: no swings of pure red while the folds rush past
+        w_ = float(ss(-.45, -.15, aft('go')) * ss(.45, .10, aft('chk')))
+        if w_ > 0: L = np.clip(img, 0, 1); L = np.where(L <= .04045, L / 12.92, ((L + .055) / 1.055) ** 2.4); e_ = np.maximum(0, L[..., 0] - L[..., 1] - L[..., 2]); d_ = (e_ - .36 * (1 - np.exp(-e_ / .36))) * w_; L = np.clip(L + d_[..., None] * np.array([-.30, -.02, .72], np.float32), 0, 1); img = np.where(L <= .0031308, L * 12.92, 1.055 * np.maximum(L, 1e-9) ** (1 / 2.4) - .055).astype(np.float32)
     if n == 'pip': u = float(ss(0, .25, q)); L = img.mean(-1, keepdims=True); img = lerp(img, (L + (img - L) * .62) * .80, u); img = vig(img, (0, 0, .02), .62 * u, .42)
     if n == 'hold': img = vig(img, (.95, .03, .02), (.10 + .12 * sum(t >= x for x in HCUT)) * (.72 + .28 * np.sin(t * 13)), .46)
     # light drawn into the scene
@@ -99,7 +102,7 @@ def frame(i, ui=True):
     if n == 'fact':
         L2 = []
         for j, p_ in enumerate(TOOTS):
-            a = t - p_; F_ = hp('g2_' + ('teen', 'curl', 'boss', 'gran', 'gran')[j % 5], f, (540, 900, 150, 10)); b_ = 1 + 1.3 * (j == 4)
+            a = t - p_ - .47 * (j == 4); F_ = hp('g2_' + ('teen', 'curl', 'boss', 'gran', 'gran')[j % 5], f, (540, 900, 150, 10)); b_ = 1 + 1.3 * (j == 4)
             if 0 < a < 1.6: L2.append((F_[0] + (-60 if F_[0] < 540 else 60) * a, min(F_[1] + 620, 1640) - 90 * a, (70 + 260 * (1 - np.exp(-a * 3))) * b_, .92 * np.exp(-a * 1.7) * min(1, a * 14)))
         if L2: img = puffs(img, t, L2, seed=3)
     if n == 'flap':
@@ -134,7 +137,7 @@ def overlay(img, i, t, n, k, K, q):
         you(img, X[0], X[1], X[2], q, .10, HIT['tiny'] - .05, -1, 1, by_=1345 - 760 * float(ss(w0('fart', .8) - .06, w0('fart', .8) + .10, t))); fw = w0('fart', .8); word(img, 'FART', 390, 540, 1560, t, fw, HIT['tiny'] + .02, -7, GRN, 14 * np.exp(-max(t - fw, 0) * 5) + 2, i, .10); word(img, 'poot.', 105, 760, 1500, t, HIT['tiny'] + .03, w0('sorry', 9) - .03, 6, WHT, 2, i, .06); word(img, 'SORRY.', 190, 540, 1590, t, w0('sorry', 99), 99, 0, WHT, 0, i, .10)
     if n == 'lift':
         for j, (nm, s_, c_) in enumerate((('teen', 'HIM?', YEL), ('boss', 'HIM?', (255, 150, 40)), ('curl', 'HER?', PNK), ('gran', 'GRANDMA?', GRN))):
-            p0, p1 = PUSH[j] + .02, PUSH[j + 1] - .14
+            p0, p1 = PUSH[j] - .04, PUSH[j + 1] - .05
             word(img, s_, 330 if j < 3 else 235, 540, 1540, t, p0, p1, (-7, 7, -7, 5)[j], c_, 3, i, .08)
     if n == 'beans': word(img, 'BEANS', 380, 540, 1530, t, w0('beans', HIT['bland']), 99, -6, RED, 14 * np.exp(-max(t - w0('beans', HIT['bland']), 0) * 5), i, .10)
     if n == 'bugs': word(img, 'BUUURP!', 285, 560, 1560, t, HIT['burp'], HIT['burp'] + 1.15, -7, GRN, jit('burp', 16) + 3, i, .10)

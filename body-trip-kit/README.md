@@ -136,6 +136,8 @@ Before writing anything, look at the reference: make a contact sheet of the fini
 - (#7) Around a big blast, cut straight to the moment it happens. Two dark frames between a bright cut and a bright cloud count as an extra flash.
 - (#7) In a wide shot with faces, captions go on the ceiling, not on the back row (`CAPY` in `comp7_shots.py`).
 - (#7) Keep something awkward abstract: the "exit" is a yellow balloon neck, not body parts. It is funnier and it can stay up on every platform.
+- (#7) A fast ride through a red tunnel failed the red-flash check: the wall jumped between pure red, orange and pink. `deflick.py` steadies the brightness, and one line in `comp7_shots.py` ("flash safety") turns the extra red into hot magenta while the camera is fast. That took red from 3.5 to 1.5 per second and stays vivid; plain desaturating made the shot dusty. Check single stretches early with `segflash.sh`.
+- (#7) `thumb7.py` was used with `VS=236 VY=268 WS=272 WX=470 WYT=470 GW=216 GV=203`, on pictures from `thq7b.sh tf 1.5 20`. Leave every pair of glasses uncovered: the faces are the joke.
 
 ## Where #8 can beat #7
 

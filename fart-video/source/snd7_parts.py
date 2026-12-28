@@ -28,7 +28,7 @@ fx.add(rumble(max(.3, E_('beans') - av + .1)), av, .40)
 q = ST['bugs']; h = HIT['burp']; fx.add(boom(.8, 90, 36), q, .5); fx.add(squelch(.3), q, .4, 0, WET)
 for k, t0 in enumerate(np.arange(q + .12, h - .35, .155)): fx.add(chomp(), t0, .42, (-1) ** k * .45, ROOM); fx.add(wet(.05, 500, 1500), t0 + .06, .14, (-1) ** k * -.4, ROOM)
 fx.add(norm(sweep(.42, 120, 330, .8, (1, 2, 3))) * np.linspace(.2, 1, int(.42 * SR)), h - .42, .20); fx.add(gurgle(.45), h - .45, .4, 0, WET)
-bu = lips(.95, [(0, 92), (.12, 128), (.55, 104), (1, 62)], (13, 18), .28, .3, .10, (420, 900, 1900)); hit(h, .85); fx.add(bu, h, 1.05, 0, ROOM); fx.add(bu * .8, h + .012, .4, -.4, HALL); bubbles(h + .1, E_('bugs'), 34, .10, .26)
+bu = lips(.66, [(0, 92), (.12, 128), (.55, 104), (1, 62)], (13, 18), .28, .3, .10, (420, 900, 1900)); hit(h, .85); fx.add(bu, h, 1.05, 0, ROOM); fx.add(bu * .8, h + .012, .4, -.4, HALL); bubbles(h + .1, E_('bugs'), 34, .10, .26)
 fx.add(whoosh(.35, 300, 5000, .85), ST['evil'] - .3, .3)
 # ================= 5 ninety-nine nice ones and an evil one
 q = ST['evil']; h = HIT['evil']; bubbles(q, h - .2, 26, .06, .16)
@@ -82,7 +82,7 @@ for j, dt in enumerate((0, .26, .52)): fx.add(whoosh(.16, 500, 4200, .8), h + dt
 fx.add(whoosh(.25, 400, 6000, .9), HIT['oops'] - .42, .28); fx.add(small(.30), HIT['oops'] + .02, .70, .1, ROOM); fx.add(ding(2093, .7), HIT['oops'] + .10, .14, .3, HALL)
 # ================= 17 everybody does it: toots in tune with the lift music
 for j, (p_, f_) in enumerate(zip(TOOTS[:4], (130.8, 164.8, 196.0, 261.6))): fx.add(lips(.24, [(0, f_), (.2, f_), (1, f_)], (60, 70), .22, .6, .02, (300, 700, 1300)), p_, .60, (-.4, .4, -.3, .3)[j], ROOM)
-p_ = TOOTS[4]; b_ = lips(.75, [(0, 140), (.1, 104), (.6, 92), (1, 131)], (19, 26), .35, .35, .10); fx.add(b_, p_, .95, .15, ROOM); fx.add(boom(.7, 110, 36), p_, .6); fx.add(metal(.3), p_ + .05, .06, 0, ROOM)
+p_ = TOOTS[4] + .47; b_ = lips(.58, [(0, 140), (.1, 104), (.6, 92), (1, 131)], (19, 26), .35, .35, .10); fx.add(b_, p_, .95, .15, ROOM); fx.add(boom(.7, 110, 36), p_, .6); fx.add(metal(.3), p_ + .05, .06, 0, ROOM)
 h = HIT['dshut']; fx.add(lift_ding(), h - .15, .34, 0, HALL, .25); fx.add(doors_(.6), h, .36, 0, ROOM); fx.add(thump(110, 58, .12, 6), h + .55, .6, 0, ROOM)
 # ================= 18 next trip
 q = ST['next']; fx.add(whoosh(.35, 300, 5000, .85), q - .28, .3); c_ = w0('cav', q + 1.4); hit(c_, .8); d = max(.4, E_('next') - c_ - .6); t = T(d); fx.add(norm(bp(np.sign(np.sin(2 * np.pi * np.cumsum(np.interp(t, [0, .25, d], [500, 3300, 3700]) * (1 + .01 * np.sin(2 * np.pi * 31 * t))) / SR)), 900, 9000)) * np.minimum(1, t / .3) * np.minimum(1, (d - t) / .2), c_ + .05, .035, .3, ROOM)

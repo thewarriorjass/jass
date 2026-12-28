@@ -2,7 +2,7 @@
 import sys,os,numpy as np,cv2
 HERE=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,HERE)
 import hud
-rd=lambda p,s:cv2.resize(cv2.imread(p)[...,::-1].astype(np.float32)/255,s,interpolation=cv2.INTER_LANCZOS4)
+rd=lambda p,s:np.clip(cv2.resize(cv2.imread(p)[...,::-1].astype(np.float32)/255,s,interpolation=cv2.INTER_LANCZOS4),0,1)**float(os.environ.get("GAM",".84"))
 def pop(a,sat=1.34,con=.52):
     a=np.clip(a+.55*(a-cv2.GaussianBlur(a,(0,0),2.2)),0,1); L=(a*np.array([.3,.59,.11],np.float32)).sum(-1,keepdims=True); a=np.clip(L+(a-L)*sat,0,1); a=a*(1-con)+a*a*(3-2*a)*con; b=cv2.GaussianBlur(np.clip(a-.75,0,1),(0,0),18); return np.clip(a+b*.4,0,1)
 def shade(a,cx,cy,sx,sy,k): h,w=a.shape[:2]; y,x=np.mgrid[0:h,0:w].astype(np.float32); return a*(1-k*np.exp(-(((x-cx)/sx)**2+((y-cy)/sy)**2)))[...,None]
