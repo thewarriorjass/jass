@@ -28,6 +28,8 @@ fx=sf.read('aud/fx.wav')[0][:N]; mu=sf.read('aud/mu.wav')[0][:N]
 a=uniform_filter1d(maximum_filter1d(act,int(.22*SR)),int(.10*SR))
 def presence(x,db): b=sosfiltfilt(butter(2,[900,4500],'band',fs=SR,output='sos'),x,axis=0); return x-b*(a*(1-10**(db/20)))[:,None]
 V*=10**((-15.5-m.integrated_loudness(V))/20)
+for l,w,db in json.load(open('lift.json')) if os.path.exists('lift.json') else []:      # single words that got lost: [line, word, dB]
+    for _,a_,b_ in [q for n,W in json.load(open('words.json')) if n==l for q in W if q[0].lower().strip('.,!?')==w]: t_=np.arange(N)/SR; V*=(1+(10**(db/20)-1)*np.clip(np.minimum((t_-a_+.05)/.05,(b_+.12-t_)/.10),0,1))[:,None]
 MU=presence(mu,-7)*(10**((-4.5*a)/20))[:,None]*.66; FX=presence(fx,-9)*(10**((-6.*a)/20))[:,None]*.62
 x=V+MU+FX
 def tp(y): return np.abs(resample_poly(y,4,1,axis=0)).max()

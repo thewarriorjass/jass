@@ -7,3 +7,4 @@ e=s.index("def you(img, x, y, R"); f=s.index("def overlay(img, i, t, n, k, K, q)
 lv,fr,ov=open('comp8_shots.py').read().split('#=====\n')
 open('comp8.py','w').write(head+lv+mid+"# ------------------------------------------------------------------ the shots\nEV = json.load(open(f'{HERE}/events.json')) if os.path.exists(f'{HERE}/events.json') else {}\n"+fr+lab+ov+main)
 s=open('comp8.py').read(); a=s.count('t > DUR - .12'); s=s.replace('if t < t0 or t > DUR - .12: return',"if t < t0 or t > T('loop') - .02: return"); open('comp8.py','w').write(s)
+s=open('comp8.py').read(); s=s.replace("/fin/{d}/[0-9]*.png')) or sorted(","/fin/{d}/[0-9]*.png')) + sorted("); open('comp8.py','w').write(s)      # drafts fill the gaps while the final frames are still coming in

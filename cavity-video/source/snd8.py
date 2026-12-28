@@ -131,7 +131,7 @@ for k, t0 in enumerate(np.arange(h, E_('eat') - .06, .118)): fx.add(chomp(), t0,
 q = ST['poop']; cutw('poop', .24); h = H_['plop']; fx.add(gurgle(.7), q + .15, .30, 0, WET); fx.add(creak(max(.25, h - q - .5), 60, 200), q + .4, .20, 0, ROOM); fx.add(rubber(.40, 180, 520), h - .46, .14, 0, ROOM); t = T(.3); plop = norm(np.sin(2 * np.pi * np.cumsum(np.interp(t, [0, .07, .3], [210, 640, 1150])) / SR) * np.exp(-t * 17)); fx.add(plop, h, .85, 0, HALL, .35); fx.add(wet(.22, 300, 1400), h + .02, .40, 0, HALL); fx.add(bubble(), h + .28, .35, .2, HALL)
 fx.add(sizzle(1.), w0('acid', h + .6), .20, 0, ROOM); fx.add(boom(.8, 100, 34), w0('acid', h + .6), .55); fx.add(rubber(.10, 900, 1300), w0('excuse', h + 1.4) - .05, .05, .3, ROOM)
 # ================= 7 acid eats the tooth
-q = ST['melt']; cutw('melt'); h = H_['melt']; bubbles(q, E_('melt'), 60, .08, .24); hit(h, .8); fx.add(sizzle(E_('melt') - h + .1), h, .46, 0, ROOM); fx.add(creak(.8, 40, 130), h + .15, .34, -.2, WET); fx.add(rumble(E_('melt') - h), h, .35); fx.add(wind(.6, 300, 3800, .5), E_('melt') - .58, .30)
+q = ST['melt']; cutw('melt'); h = H_['melt']; bubbles(q, E_('melt'), 60, .08, .24); hit(h, .8); fx.add(sizzle(E_('melt') - h + .1), h, .34, 0, ROOM); fx.add(creak(.8, 40, 130), h + .15, .34, -.2, WET); fx.add(rumble(E_('melt') - h), h, .35); fx.add(wind(.6, 300, 3800, .5), E_('melt') - .45, .20)
 # ================= 8 she feels nothing: munch munch, bird song
 q = ST['feel']; cutw('feel', .22)
 for t0 in np.arange(q + .08, E_('feel') - .1, .42): fx.add(chomp(), t0, .24, 0, ROOM); fx.add(crack(.1, 6000), t0 + .02, .10, 0, ROOM)

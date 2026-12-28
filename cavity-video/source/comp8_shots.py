@@ -7,7 +7,7 @@ def level(t):
 KICK = ('melt', 'bed', 'pool', 'disco', 'see', 'boop', 'b2')
 def draw_tank(img, t, i):
     a0, a1 = HIT['melt'] + .06, T('evict') - .01
-    if not a0 <= t < a1 or T('scream') <= t < T('d1') or HUSH <= t < HIT['boop'] - .02 or T('feel') <= t < T('dig'): return
+    if not a0 <= t < a1 or T('scream') <= t < T('d1') or HUSH <= t < T('scream') or T('feel') <= t < T('dig'): return
     s = t - a0; v = level(t); hot = float(ss(HIT['down'], HIT['see'] + .2, t)) * (t < T('scream')); q = rng(i, 3); k = max([np.exp(-(t - HIT[x]) * 8) for x in KICK if t >= HIT[x]] + [np.exp(-(t - T('dig')) * 6) * (t >= T('dig'))], default=0.); z = t > HIT['boop'] and t < T('scream'); fx_ = float(ss(HIT['b2'] - .02, HIT['b2'] + .30, t)) if t >= T('d2') else 0.
     g = tank(v, t, k + .8 * z, hot, fx_); sc = 1.28 * hud.pop(s, .2, .3) * (1 + .22 * k); j = 3 * hot + 9 * k + 26 * z; hud.paste(img, g, 165 + q.normal(0, j), (1190 if t < T('d1') else 1250) + q.normal(0, j), sc, 1., q.normal(0, hot * 1. + 2 * k + 5 * z) - 5)
 
@@ -18,6 +18,7 @@ def CAPY(t): return CAPS_Y.get(shot(min(int(t * FPS + 1e-6), NF - 1))[0], 330)
 def hp(d, f, dflt=(540, 960, 160, 5)): X = TR.get(d); return X[int(np.clip(f, 0, len(X) - 1))] if X and X[int(np.clip(f, 0, len(X) - 1))] else dflt
 GR = {'open': dict(sat=1.16, con=.30), 'big': dict(sat=1.16, con=.30), 'eat': dict(sat=1.16, con=.32), 'poop': dict(sat=1.16, con=.32), 'melt': dict(sat=1.16, con=.32), 'dig': dict(sat=1.18, con=.34), 'house': dict(sat=1.18, con=.34), 'nerve': dict(sat=1.12, con=.32), 'boop': dict(sat=1.10, con=.32), 'scream': dict(sat=1.12, con=.32), 'city': dict(sat=1.20, con=.34)}
 
+HIL = dict(open=2.3, big=2.2, loop=2.3, evict=1.35, eat=1.3, poop=1.3, melt=1.7, d1=1.35, d2=1.35, d3=1.35, brush=1.5, drill=1.5)
 
 def frame(i, ui=True):
     n, d, f, k, K = shot(i); t = i / FPS; q = k / FPS; end = K - 1 - k; L_ = K / FPS
@@ -46,8 +47,8 @@ def frame(i, ui=True):
     elif n == 'boop':
         a = aft('boop')
         if a < 0: z = 1.04 + .05 * q / max(.1, HIT['boop'] - T('boop')); ub = .05 * np.exp(-k / 2); ca = .4
-        else: z = 1.09 + .22 * dec('boop', 5); hit(HIT['boop'] + .001, 150, 3.); buzz_(24); ub = .10 + .20 * dec('boop', 5) + out_(end, .5, 4); ca = 9; fl = .12 * dec('boop', 7); flc = (1, .9, .45)
-    elif n == 'scream': a = aft('scr'); z = 1.08 + .14 * dec('scr', 5); hit(HIT['scr'], 150, 2.6); buzz_(20 * float(ss(-.01, .05, a)) * np.exp(-max(a, 0) * .25)); ub = .10 * np.exp(-k / 2) + .05 * (a > 0) + .22 * dec('scr', 6) + out_(end, .12, 3); ca = 2 + 9 * dec('scr', 1.6) * (a > 0) + 2 * (a > 0); cy = 1050
+        else: z = 1.09 + .12 * dec('boop', 6); hit(HIT['boop'] + .001, 64, 5.); buzz_(9); ub = .02 + .10 * dec('boop', 9) + out_(end, .30, 3); ca = 9; fl = .0; flc = (1, .9, .45)
+    elif n == 'scream': a = aft('scr'); z = 1.08 + .14 * dec('scr', 5); hit(HIT['scr'], 70, 4.); buzz_(9 * float(ss(-.01, .05, a)) * np.exp(-max(a, 0) * .25)); ub = .10 * np.exp(-k / 2) + .05 * (a > 0) + .22 * dec('scr', 6) + out_(end, .12, 3); ca = 2 + 9 * dec('scr', 1.6) * (a > 0) + 2 * (a > 0); cy = 1050
     elif n == 'lord': a, b = aft('rise'), aft('say'); z = 1.04 + .10 * dec('rise', 5); hit(HIT['rise'] + .1, 80, 4.5); buzz_(.6 + 4 * dec('rise', 2)); ub = .10 * np.exp(-k / 2.5) + .12 * dec('rise', 6) + out_(end, .30); ca = 1 + 5 * dec('rise', 4)
     elif n == 'drill': a = aft('touch'); z = 1.06 + .16 * dec('touch', 6); hit(HIT['touch'], 120, 4.5); buzz_(6 + 8 * (a > 0)); ub = .24 * np.exp(-k / 2.5) + .045 + .14 * dec('touch', 6) + out_(end, .30); ca = 3 + 7 * dec('touch', 4); hit(w0('run', 99), 60, 6)
     elif n in ('d1', 'd2', 'd3'): h = 'b' + n[1]; a = aft(h); z = 1.05 + .14 * dec(h, 7); hit(HIT[h], 84 if n == 'd1' else 52, 7); buzz_((9 if n == 'd1' else 2) * (a > 0)); ub = .22 * np.exp(-k / 2.5) + .10 * dec(h, 8) + out_(end, .22, 3); ca = 1.5 + 6 * dec(h, 6); fl = (.16 if n == 'd3' else .06) * dec(h, 9); flc = (.35, .65, 1)
@@ -55,24 +56,26 @@ def frame(i, ui=True):
     elif n == 'city':
         ub = .30 * np.exp(-k / 5) + .03 + out_(end, .26); z = 1.05; buzz_(1.5); ca = 2
         for e in ('n2', 'pick'): g_ = t - w0(e, 99); z += .10 * np.exp(-max(g_, 0) * 7) * (g_ >= 0); hit(w0(e, 99), 56, 7)
-    elif n == 'brush': a = aft('wave'); z = 1.06 + .14 * dec('wave', 5); hit(HIT['wave'], 110, 4); buzz_(6 + 8 * (a > 0)); ub = .24 * np.exp(-k / 2.5) + .03 + .14 * dec('wave', 5) + out_(end, .34); ca = 2.5 + 6 * dec('wave', 4)
+    elif n == 'brush': a = aft('wave'); z = 1.06 + .14 * dec('wave', 5); hit(HIT['wave'], 55, 5.); buzz_(6 + 8 * (a > 0)); ub = .24 * np.exp(-k / 2.5) + .03 + .14 * dec('wave', 5) + out_(end, .34); ca = 2.5 + 6 * dec('wave', 4)
     elif n == 'gold': a = aft('ting'); z = 1.04 + .10 * dec('ting', 7); hit(HIT['ting'], 30, 8); buzz_(.6); ub = .22 * np.exp(-k / 2.5) + .10 * dec('ting', 8) + out_(end, .24); ca = 1 + 4 * dec('ting', 6)
     elif n == 'snore': u = float(ss(-.05, .6, aft('dive'))); z = 1.04; ub = .16 * np.exp(-k / 2.5) + .28 * u; buzz_(.6 + 4 * u); ca = 1 + 5 * u; cy = 1100
     elif n == 'loop': ub = .34 * (1 - k / K); z = 1.04 + .06 * (1 - k / K); ca = 4 * (1 - k / K) + 4
-    if n in ('open', 'big', 'loop'): img = img * .90
+    g_ = HIL.get(n, 0)      # brings the soft shapes in white teeth back: a steeper curve for the bright tones only
+    if g_: L = (img * np.array([.30, .59, .11], np.float32)).sum(-1, keepdims=True); u_ = np.clip((L - .55) / .45, 0, 1); img = img * ((np.minimum(L, .55) + .45 * .93 * u_ ** g_) / np.maximum(L, 1e-3))
     img = grade(img, **GR.get(n, dict(sat=1.14, con=.32)))
+    if n == 'boop' and t >= HIT['boop']: L = img.max(-1, keepdims=True); img = img * (.80 * L / (L + .28) * 1.28 / np.maximum(L, 1e-3))
     if n == 'boop':
         if t < HIT['boop']: u = float(ss(0, .2, q)); L = img.mean(-1, keepdims=True); img = lerp(img, (L + (img - L) * .80) * .86, u); img = vig(img, (0, 0, .02), .62 * u, .42)
-        else: lines(img, i, 60, (1, .95, .7), .55, 540, 1000, 260)
+        else: lines(img, 7, 60, (1, .95, .7), .22, 540, 1000, 260)
     if n == 'nerve': img = vig(img, (.05, 0, .06), .35, .46)
     if n == 'candy' and on('bite'): lines(img, i, 44, (1, .8, .85), .45 * dec('bite', 3.4), 540, 1010, 330)
     if n == 'open' and on('sold'): lines(img, i, 44, (1, .95, .7), .42 * dec('sold', 3.4), 540, 760, 360)
-    if n == 'scream' and on('scr'): lines(img, i, 60, (1, .92, .80), .40 * float(np.exp(-max(aft('scr'), 0) * .5)), 540, 1040, 420)
+    if n == 'scream' and on('scr'): lines(img, i // 6, 60, (1, .92, .80), .22 * float(np.exp(-max(aft('scr'), 0) * .5)), 540, 1040, 420)
     if n == 'house' and aft('down') > 0: lines(img, i, 40, (1, .7, .75), .36 * float(ss(0, .2, aft('down')) * ss(1.1, .6, aft('down'))), 540, 960, 380)
     if n == 'drill': lines(img, i, 44, (.9, .97, 1), .16 + .34 * dec('touch', 3), 540, 900, 380)
     if n == 'lord' and on('rise'): lines(img, i, 40, (1, 1, 1), .34 * dec('rise', 3), 540, 900, 420)
     if n == 'd3' and on('b3'): img = img + (np.exp(-(((XX - 610) / 520) ** 2 + ((YY - 900) / 640) ** 2)) * .30 * float(np.exp(-aft('b3') * 1.2)))[..., None] * np.array([.10, .35, 1.], np.float32)
-    if n == 'scream' and on('scr'): img = vig(img, (.95, .05, .02), .20 + .06 * np.sin(t * 13), .5)
+    if n == 'scream' and on('scr'): img = vig(img, (.95, .05, .02), .20, .5)
     if ub > .004: img = zoomblur(img, float(ub), cx, cy)
     z = max(z, 1.02 + 1.2 * (abs(dx) / W) + 1.2 * (abs(dy) / H) + abs(r) * .03)
     img = warp(img, z, dx, dy, r); img = chroma(img, float(ca))
