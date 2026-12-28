@@ -1,6 +1,6 @@
 # Body Trip: series style guide and starter kit
 
-Everything needed to make the next episode look, sound and feel exactly like the last one. **Reference episode: `fart-video/inside_a_fart.mp4` (#7, the funny one), then `brainfreeze-video/inside_a_brain_freeze.mp4` (#6), `mosquito-video/inside_a_mosquito.mp4` (#5), `pimple-video/inside_a_pimple_v2.mp4` (#4) and `sneeze-video/inside_a_sneeze_realistic.mp4` (#3).** Match them, then beat them.
+Everything needed to make the next episode look, sound and feel exactly like the last one. **Reference episode: `cavity-video/inside_a_cavity.mp4` (#8), then `fart-video/inside_a_fart.mp4` (#7, the first funny one), `brainfreeze-video/inside_a_brain_freeze.mp4` (#6), `mosquito-video/inside_a_mosquito.mp4` (#5), `pimple-video/inside_a_pimple_v2.mp4` (#4) and `sneeze-video/inside_a_sneeze_realistic.mp4` (#3).** Match them, then beat them.
 
 | # | Episode | Folder |
 |---|---|---|
@@ -10,7 +10,8 @@ Everything needed to make the next episode look, sound and feel exactly like the
 | 5 | Inside a Mosquito | `mosquito-video/` |
 | 6 | Inside a Brain Freeze | `brainfreeze-video/` |
 | 7 | Inside a Fart | `fart-video/` |
-| 8 | Inside a Cavity (promised at the end of #7: "Next trip: inside... a cavity." The last picture is a big white tooth with a dark brown hole; the camera dives in, then green gas covers the lens and the video loops.) | `cavity-video/` |
+| 8 | Inside a Cavity | `cavity-video/` |
+| 9 | Inside a Snore (promised at the end of #8: "Next trip: inside... a snore. Subscribe, or Grandma moves in!" The last picture is Grandma asleep in a night cap with her mouth wide open; the camera dives in and the video loops.) | `snore-video/` |
 
 ## Start here
 
@@ -28,7 +29,7 @@ Before writing anything, look at the reference: make a contact sheet of the fini
 - **You are the character.** Second person, present tense. A tiny hero object travels through the body ("You're a speck of pollen, and you just flew up the wrong nose!"). It gets a yellow "YOU" label with an arrow in the first two seconds and stays on screen in most shots.
 - About 17 shots in 32 seconds, average under 2 seconds. Something hits, bursts, slams, snaps or zooms every 1 to 2 seconds. The camera never rests, except for one deliberate breath-hold just before the biggest moment.
 - Story shape: hook in the first line, a fast chain of cause and effect, a pressure build-up, a held breath, one huge explosion, a slow-motion payoff with a number, a "never do this" warning, a true story, then the teaser for the next trip plus subscribe. The last frames flash into the first ones so the video loops.
-- Red pill badge at the top for the first seconds: `BODY TRIP #8` (change the number in `hud.py`).
+- Red pill badge at the top for the first seconds: `BODY TRIP #9` (change the number in `hud.py`).
 - Realistic macro photography look, wet, glossy, saturated. Believable, not gory. No cartoon faces, eyes or outlines on anything. No real people; faces are sculpted and wear mirrored sunglasses.
 - Simple words. Short sentences. A 10-year-old should follow it with the sound off.
 
@@ -123,7 +124,7 @@ Before writing anything, look at the reference: make a contact sheet of the fini
 - (#6) Let the speech checker listen to the finished mix, not only to the takes. A word that trails off at the end of a line can get lost ("mouth" was heard as "mound"); lift that word a little in `mix2.py`.
 - (#6) Never compute a big sculpted mesh while two voice recorders are running: the memory runs out and one of them is killed.
 - (#7) Funny comes from contrast, not from jokes: a dead serious narrator, a silly subject, and a pause before the punch line. Set every pause by hand (`gaps` in `mkchoice7.py`). "You are a fart. ... I'm so sorry." works only with the gap.
-- (#7) Voice acting: record short mood clips first (deadpan, sly, happy, panic, guard, disgust, warm, straining, evil; `mood7.py`), pick the best clip per mood, and let the narrator hear it right before he speaks a line of that mood. The nine best clips are ready in `voice/moods/`, and `setup.sh` puts them in place. Same voice, far more range than one setting for everything. Two different wordings per line give the judge something real to choose from.
+- (#7) Voice acting: record short mood clips first (deadpan, sly, happy, panic, guard, disgust, warm, straining, evil; `mood7.py`; #8 added a house seller and a whisper), pick the best clip per mood, and let the narrator hear it right before he speaks a line of that mood. The eleven best clips are ready in `voice/moods/`, and `setup.sh` puts them in place. Same voice, far more range than one setting for everything. Two different wordings per line give the judge something real to choose from.
 - (#7) Check the start of every line: "Gut bugs" was heard as "Cut buds". Adding a soft word in front ("Your gut bugs") fixed it.
 - (#7) Other characters: move pitch and throat size with Praat (`character()` in `pickvo7.py`), plus a small-speaker filter for the elevator voice. One short line each is enough.
 - (#7) One recorder alone makes a take in 20 seconds; two recorders, a judge and a render together make everything four times slower. Record, then judge, then render.
@@ -138,11 +139,22 @@ Before writing anything, look at the reference: make a contact sheet of the fini
 - (#7) Keep something awkward abstract: the "exit" is a yellow balloon neck, not body parts. It is funnier and it can stay up on every platform.
 - (#7) A fast ride through a red tunnel failed the red-flash check: the wall jumped between pure red, orange and pink. `deflick.py` steadies the brightness, and one line in `comp7_shots.py` ("flash safety") turns the extra red into hot magenta while the camera is fast. That took red from 3.5 to 1.5 per second and stays vivid; plain desaturating made the shot dusty. Check single stretches early with `segflash.sh`.
 - (#7) `thumb7.py` was used with `VS=236 VY=268 WS=272 WX=470 WYT=470 GW=216 GV=203`, on pictures from `thq7b.sh tf 1.5 20`. Leave every pair of glasses uncovered: the faces are the joke.
+- (#8) Give the subject one silly human idea and follow it to the end. Here a cavity is a house: for sale, sold, building work, party, landlord, evicted, next house. Every science fact then has a place in the story and nothing needs a separate explanation.
+- (#8) A cast needs colours, not faces. Seven fuzzy germs differ only in colour, hat and glasses (`germ.py`), and everybody can tell them apart on a phone. Check the actor against the wall: a pink arm in front of a pink wall was invisible, so the blue germ got the job.
+- (#8) Cut the subject open like a dollhouse (`c5.py`). One picture shows the rooms, the layers and the nerve, and it is also the thumbnail.
+- (#8) One prop per joke, readable in half a second: a sugar cube as a toilet, a newspaper with Grandma on the front page, a SOLD sticker, an EVICTED sign, a suitcase.
+- (#8) The same person four times (grin, scream, gold tooth, asleep) is funnier than four people. `gran8.py` keeps one Grandma with real curved teeth and four mouths.
+- (#8) A dive or fly-out needs a complete object. The cut tooth got roots, nerves, bone and gums because the camera pulls back to show all of it.
+- (#8) Whisper's word times drift by up to 0.4 seconds in lines with long pauses. `pickvo8.py` finds the real pauses in the sound and moves the words to them; after that captions and hits fit without any work by hand.
+- (#8) Record one round of every line, build the whole film with it, and record second takes while the pictures are being drafted (`jloop.sh` judges them as they arrive). Five of them were livelier and went in without changing a single cut.
+- (#8) Finished frames come out of Blender almost unpacked. `repng.py fin` repacks them in the background without loss, to a third of the size.
+- (#8) Raise the camera picture (`shift_y`) when a giant word would cover the hero, before the final render.
 
-## Where #8 can beat #7
+## Where #9 can beat #8
 
-- The teaser of #7 already holds the look: big white teeth, a dark brown hole, a dive into it (`g9.py`).
-- Bring one of the elevator people back as a running joke (Grandma and her teeth are waiting).
-- Teeth can be extremely glossy and wet: a photoreal, very clean start that gets darker and hotter the deeper we go, down to the nerve.
-- Sound is the star here: the drill, the ice water, the nerve that screams.
-- The bacteria from `g4.py` can move in as a building crew. Give them one line of dialogue.
+- Grandma is already asleep with her mouth open (`c2.py`, frames 500 and up, `gran8.py`): start inside that mouth.
+- You could be a breath of air. The soft palate and the uvula are the drum kit; let the snore be the music and everything shake to it.
+- Sound is the star: one snore that grows from a purr to a chainsaw to an earthquake, seen from inside.
+- The people who have to listen are the comedy: a husband, a dog, the neighbours, a car alarm.
+- Take care with the health part: loud snoring with pauses in breathing can be sleep apnea. Say "see a doctor" kindly, and check the facts with sources first.
+- The germs from `germ.py` still live in that mouth. They would like to sleep too.

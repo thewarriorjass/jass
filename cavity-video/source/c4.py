@@ -1,0 +1,25 @@
+"""Shot: the acid puddle bubbles, the shiny white enamel melts and a hole opens; the camera falls in."""
+from c3 import *
+N=130; OPEN=E_('OPEN','.55')
+def build(s):
+    from mosq import env
+    env('interior',.30,rot=1.2,sat=1.3,ex=.05); s.cycles.max_bounces=6; s.cycles.transmission_bounces=4; m=mat_enamel(); r=np.random.default_rng(4); n=460; ext=7.; u=np.linspace(-1,1,n); u=np.sign(u)*np.abs(u)**1.7*ext; X,Y=np.meshgrid(u,u,indexing='ij'); R=np.hypot(X,Y); A=np.arctan2(Y,X); Q=np.stack([X,Y,0*X],-1); i=np.arange(n-1)[:,None]; j=np.arange(n-1)[None]; a=i*n+j; F=np.stack([a,a+n,a+n+1,a+1],-1).reshape(-1,4); F=np.concatenate([F[:,[0,1,2]],F[:,[0,2,3]]]); me=D.meshes.new('en'); n1=fbm(Q*.5,4); n2=fbm(Q*2.2,4); n3=noise(Q*6); edge=.34*np.sin(A*3+1)*.3+.20*n2+.10*np.sin(A*7+2)*.5; fast_mesh(me,np.stack([X,Y,.22*n1],-1).reshape(-1,3),F); me.materials.append(m); link(D.objects.new('en',me)); colattr(me,np.full((n*n,3),.9))
+    XB,YB_,Fb=grid(100,60,-34,34,-6,30); b=D.meshes.new('back'); fast_mesh(b,np.stack([XB,0*XB+14-.012*XB*XB,YB_],-1).reshape(-1,3),Fb); b.materials.append(mat_wet('backm',bs=2.,sss=.2,es=.12,vl=.2,spk=((.88,.78,.80),(1,.97,.97)))); link(D.objects.new('back',b)); colattr(b,(np.array([.86,.03,.26])*(1+.3*fbm(np.stack([XB,YB_,0*XB],-1)*.3,3))[...,None]).reshape(-1,3))
+    ac=mat_acid(); am=D.meshes.new('ac'); k=200; v=np.linspace(-1,1,k); Xa,Ya=np.meshgrid(v*4.2,v*4.2,indexing='ij'); Ra=np.hypot(Xa,Ya); Aa=np.arctan2(Ya,Xa); i=np.arange(k-1)[:,None]; j=np.arange(k-1)[None]; a=i*k+j; Fa=np.stack([a,a+k,a+k+1,a+1],-1).reshape(-1,4); Fa=np.concatenate([Fa[:,[0,1,2]],Fa[:,[0,2,3]]]); Qa=np.stack([Xa,Ya,0*Xa],-1); fast_mesh(am,np.stack([Xa,Ya,0*Xa],-1).reshape(-1,3),Fa); am.materials.append(ac); link(D.objects.new('ac',am)); na=fbm(Qa*.9,3)
+    bm=ico('bub',glassy('bubm',(.85,1.,.5),rough=.0,ior=1.12,body=.22,mixc=(.6,1.,.1)),4); nb=64; B=[inst(bm,'b') for _ in range(nb)]; ba=r.uniform(0,6.28,nb); bq=np.sqrt(r.uniform(.0,1,nb)); bt=r.uniform(0,1,nb); bs=np.exp(r.normal(-1.75,.5,nb)).clip(.07,.5); bl=r.uniform(.35,.8,nb)
+    light('AREA',(-6,-6,8),520,(1,.94,.84),1.5,look=(0,0,0)); light('AREA',(7,3,5),420,(.95,.35,.65),2.5,look=(0,0,0)); light('AREA',(2,8,6),320,(.45,.70,1),2.5,look=(0,0,0)); al=glow('POINT',(0,0,.6),40,(.6,1.,.05),.5); dl=glow('POINT',(0,0,-3.),0,(1.,.35,.05),.6); c=cam(28,2.2)
+    zc=lambda x,y: .22*float(fbm(np.array([[x,y,0.]])*.5,4)[0]); HRr=lambda t: 2.15*float(ss(OPEN-.15,OPEN+1.5,t))**.8; DP=lambda t: 5.2*float(ss(OPEN,OPEN+1.7,t))**1.2
+    G=[Germ('you'),Germ('pink',shape='cat',frame=(.95,.95,.95),hatc=(.95,.95,.97),nf=300)]
+    for f in range(-1,N+2):
+        t=f/FPS; a_=kf(t,(0,-.5),(3.,.35)); D_=kl(t,(0,9.),(.2,7.6),(1.6,6.6),(2.4,5.6)); el=kf(t,(0,.55),(1.4,.80),(2.6,1.15)); cp=np.array([math.sin(a_)*D_*math.cos(el),-math.cos(a_)*D_*math.cos(el),D_*math.sin(el)]); sh=shk(t,.035,12); lk=np.array([0,.1,-.3-.6*float(ss(.8,2.4,t))]); key(c,f,cp+sh,lk+sh*.4,roll=kf(t,(0,.25),(2.6,-.12)),up=(0,0,1)); keyv(c.data,'lens',f,kf(t,(0,24),(2.4,27))); keyv(c.data.dof,'focus_distance',f,float(np.linalg.norm(cp)-.8)); keyv(dl.data,'energy',f,260*float(ss(OPEN+.2,OPEN+1.3,t))); keyv(al.data,'energy',f,46*(1-.5*float(ss(OPEN,OPEN+1.4,t))))
+        for i,(x,y,rz) in enumerate(((2.35,1.9,-.7),(-2.15,2.4,.6))): G[i].put(f,(x,y,.80+.22+.10*abs(math.sin(t*9+i))),eul=(0,0,rz),scale=.85)
+        hr=HRr(t)
+        for i,o in enumerate(B):
+            u_=((t/bl[i]+bt[i])%1.); ra=(hr*.92+.25+bq[i]*(1.0)) if hr>.3 else bq[i]*2.1; p=(math.cos(ba[i]+int(t/bl[i]+bt[i])*2.4)*ra,math.sin(ba[i]+int(t/bl[i]+bt[i])*2.4)*ra); g_=u_**.6*bs[i]*(1 if u_<.93 else .02); key(o,f,(p[0],p[1],.16+.22*u_*bs[i]*2),scale=(g_+1e-4,g_+1e-4,g_*.85+1e-4))
+    def upd(f):
+        t=f/FPS; hr=max(HRr(t),1e-3); dp=DP(t); q=R/(hr*(1+edge*.55)+1e-6); w=1/(1+q**(5.)); rim=np.exp(-((q-1.12)/.22)**2)*min(1,hr); et=ss(3.0,1.2,R)*float(ss(.0,.6,t)); Z=.22*n1-dp*w*(1+.10*n2)-.10*et*(.5+n2)-.12*rim*(-1+.8*n3)*0+.06*rim*n3; me.vertices.foreach_set('co',np.stack([X*(1-.10*rim),Y*(1-.10*rim),Z],-1).astype(np.float32).ravel()); me.update()
+        C=np.array([.96,.93,.85])*(1+.05*n1)[...,None]; br=np.clip(np.exp(-np.maximum(q-1.0,0)/.30)*(1.1+n2)*min(1,hr*1.5),0,1)[...,None]; C=C*(1-br)+np.array([.62,.26,.03])*br; dpk=ss(.1,3.2,-Z)[...,None]; ins=ss(1.02,.88,q)[...,None]*min(1,hr*2); tub=(.5+.5*np.sin(A*46+3*n2)*np.sin(Z*9))[...,None]; C=C*(1-ins)+((np.array([.95,.50,.08])*(.72+.28*tub))*(1-dpk)+np.array([.35,.04,.01])*dpk)*ins; colattr(me,np.clip(C,0,1).reshape(-1,3))
+        ho=hr*1.16; lv=.15+.05*np.sin(Ra*5-t*9)*np.exp(-Ra*.4)+.05*na; sp=1.5+.9*float(ss(0,.9,t)); ed=sp*(1+.22*np.sin(Aa*3+.6)+.12*np.sin(Aa*5+t*2)); Za=lv*ss(ed,ed*.80,Ra)-.32*ss(ed*.86,ed*1.02,Ra); fall=ss(ho*1.16,ho*.90,Ra) if hr>.15 else 0*Ra; Za=Za-fall*(dp*1.05+.9); am.vertices.foreach_set('co',np.stack([Xa,Ya,Za],-1).astype(np.float32).ravel()); am.update()
+        for i,g in enumerate(G): g.set(t+i,mo=.5+.35*math.sin(t*14+i),wide=.7,sq=.12*math.sin(t*9+i),hands=((-1.1,-.4,.5+.35*math.sin(t*13+i)),(1.1,-.4,.5-.35*math.sin(t*13+i))))
+    return upd
+if __name__=='__main__': run('c4',build)

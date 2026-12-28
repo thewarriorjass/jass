@@ -1,0 +1,489 @@
+{
+"a1": [
+[
+"YOU ARE",
+"A GERM."
+],
+[
+"CONGRATULATIONS!"
+],
+[
+"YOU JUST",
+"BOUGHT A HOUSE!"
+]
+],
+"a2": [
+[
+"YOU ARE",
+"A GERM."
+],
+[
+"AND TODAY..."
+],
+[
+"YOU BOUGHT",
+"A HOUSE."
+]
+],
+"b1": [
+[
+"IT'S BIG!"
+],
+[
+"IT'S WHITE!"
+],
+[
+"AND IT'S IN..."
+],
+[
+"GRANDMA'S MOUTH."
+]
+],
+"b2": [
+[
+"IT'S BIG."
+],
+[
+"IT'S WHITE."
+],
+[
+"AND IT'S",
+"INSIDE..."
+],
+[
+"GRANDMA."
+]
+],
+"c1": [
+[
+"OOH! CANDY!"
+]
+],
+"c2": [
+[
+"MMM! CANDY!"
+],
+[
+"YUMMY!"
+]
+],
+"d1": [
+[
+"YOU EAT",
+"THE SUGAR."
+],
+[
+"AND THEN..."
+],
+[
+"YOU POOP",
+"ACID."
+]
+],
+"d2": [
+[
+"HERE IS",
+"HOW IT WORKS."
+],
+[
+"YOU EAT SUGAR."
+],
+[
+"AND YOU",
+"POOP ACID."
+]
+],
+"t1": [
+[
+"OH!"
+],
+[
+"EXCUSE ME!"
+]
+],
+"t2": [
+[
+"OOPSIE!"
+],
+[
+"EXCUSE ME!"
+]
+],
+"e1": [
+[
+"THE ACID EATS",
+"A HOLE IN"
+],
+[
+"THE TOOTH."
+],
+[
+"AND GRANDMA?"
+],
+[
+"SHE FEELS"
+],
+[
+"NOTHING."
+]
+],
+"e2": [
+[
+"ACID",
+"MELTS TEETH."
+],
+[
+"AND GRANDMA?"
+],
+[
+"SHE CAN'T",
+"FEEL A THING."
+]
+],
+"f1": [
+[
+"SO YOU DIG!"
+],
+[
+"A BEDROOM!"
+],
+[
+"A SWIMMING",
+"POOL!"
+],
+[
+"AND A DISCO!"
+]
+],
+"f2": [
+[
+"TIME TO DIG!"
+],
+[
+"A BEDROOM!"
+],
+[
+"A SWIMMING",
+"POOL!"
+],
+[
+"AND A DISCO!"
+]
+],
+"g1": [
+[
+"PARTY!"
+],
+[
+"PARTY!"
+],
+[
+"WOO HOO!"
+]
+],
+"g2": [
+[
+"WOO HOO!"
+],
+[
+"LET'S PARTY!"
+]
+],
+"h1": [
+[
+"BUT DIG",
+"TOO DEEP..."
+],
+[
+"AND YOU FIND..."
+],
+[
+"THE NERVE."
+]
+],
+"h2": [
+[
+"BUT THE DEEPER",
+"YOU GO..."
+],
+[
+"THE CLOSER",
+"YOU GET..."
+],
+[
+"TO THE NERVE."
+]
+],
+"i1": [
+[
+"NOBODY..."
+],
+[
+"TOUCH..."
+],
+[
+"THE NERVE."
+]
+],
+"i2": [
+[
+"SHHH."
+],
+[
+"DO NOT..."
+],
+[
+"TOUCH..."
+],
+[
+"THE NERVE."
+]
+],
+"j1": [
+[
+"AAAAAAAH!"
+],
+[
+"AAAAAAAAAH!"
+]
+],
+"j2": [
+[
+"AAH!"
+],
+[
+"AAAAH!"
+],
+[
+"MY TOOTH!"
+]
+],
+"k1": [
+[
+"UH OH."
+],
+[
+"SHE CALLED",
+"THE LANDLORD."
+]
+],
+"k2": [
+[
+"UH OH."
+],
+[
+"HERE COMES",
+"THE LANDLORD."
+]
+],
+"l1": [
+[
+"OPEN WIDE,",
+"PLEASE."
+]
+],
+"l2": [
+[
+"HELLO THERE."
+],
+[
+"OPEN WIDE."
+]
+],
+"m1": [
+[
+"IT'S A DRILL!"
+],
+[
+"FOUR HUNDRED",
+"THOUSAND SPINS"
+],
+[
+"A MINUTE!"
+],
+[
+"RUN!"
+]
+],
+"m2": [
+[
+"A DRILL!"
+],
+[
+"FOUR HUNDRED",
+"THOUSAND SPINS"
+],
+[
+"A MINUTE!"
+],
+[
+"RUN! RUN!"
+]
+],
+"n1": [
+[
+"DRILLED."
+],
+[
+"FILLED."
+],
+[
+"SEALED."
+]
+],
+"n2": [
+[
+"DRILLED!"
+],
+[
+"FILLED!"
+],
+[
+"SEALED!"
+]
+],
+"o1": [
+[
+"WELL."
+],
+[
+"THERE GOES THE",
+"NEIGHBORHOOD."
+]
+],
+"o2": [
+[
+"AND THERE GOES",
+"THE NEIGHBORHOOD."
+]
+],
+"p1": [
+[
+"BUT DON'T CRY!"
+],
+[
+"TWO BILLION",
+"PEOPLE"
+],
+[
+"HAVE A CAVITY."
+],
+[
+"PICK ONE!"
+]
+],
+"p2": [
+[
+"GOOD NEWS!"
+],
+[
+"TWO BILLION",
+"PEOPLE"
+],
+[
+"HAVE A CAVITY",
+"RIGHT NOW."
+],
+[
+"PICK ONE!"
+]
+],
+"q1": [
+[
+"THERE IS ONLY",
+"ONE THING WE FEAR."
+],
+[
+"OH NO!"
+],
+[
+"THE TOOTHBRUSH!"
+]
+],
+"q2": [
+[
+"WE FEAR ONLY",
+"ONE THING."
+],
+[
+"THE TOOTHBRUSH."
+]
+],
+"q3": [
+[
+"OH NO!"
+],
+[
+"IT'S THE",
+"TOOTHBRUSH!"
+]
+],
+"t3": [
+[
+"BOOP!"
+]
+],
+"t4": [
+[
+"AAAH!"
+],
+[
+"RUN! RUN!"
+]
+],
+"r1": [
+[
+"MORE CANDY,",
+"DEARS?"
+]
+],
+"r2": [
+[
+"WHO WANTS",
+"MORE CANDY?"
+]
+],
+"x1": [
+[
+"NEXT TRIP:"
+],
+[
+"INSIDE..."
+],
+[
+"A SNORE."
+]
+],
+"x2": [
+[
+"NEXT TRIP?"
+],
+[
+"INSIDE..."
+],
+[
+"A SNORE!"
+]
+],
+"y1": [
+[
+"SUBSCRIBE..."
+],
+[
+"OR GRANDMA",
+"MOVES IN!"
+]
+],
+"y2": [
+[
+"SUBSCRIBE."
+],
+[
+"OR GRANDMA..."
+],
+[
+"MOVES IN",
+"WITH YOU."
+]
+]
+}
