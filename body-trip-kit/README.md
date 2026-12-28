@@ -122,9 +122,25 @@ Before writing anything, look at the reference: make a contact sheet of the fini
 - (#6) A cut plus a white flash plus an explosion within half a second is already three flashes. Keep the flashes at such a cut small (`flash.py`, aim for 2.5 or less).
 - (#6) Let the speech checker listen to the finished mix, not only to the takes. A word that trails off at the end of a line can get lost ("mouth" was heard as "mound"); lift that word a little in `mix2.py`.
 - (#6) Never compute a big sculpted mesh while two voice recorders are running: the memory runs out and one of them is killed.
+- (#7) Funny comes from contrast, not from jokes: a dead serious narrator, a silly subject, and a pause before the punch line. Set every pause by hand (`gaps` in `mkchoice7.py`). "You are a fart. ... I'm so sorry." works only with the gap.
+- (#7) Voice acting: record short mood clips first (deadpan, sly, happy, panic, guard, disgust, warm, straining, evil; `mood7.py`), pick the best clip per mood, and let the narrator hear it right before he speaks a line of that mood. The nine best clips are ready in `voice/moods/`, and `setup.sh` puts them in place. Same voice, far more range than one setting for everything. Two different wordings per line give the judge something real to choose from.
+- (#7) Check the start of every line: "Gut bugs" was heard as "Cut buds". Adding a soft word in front ("Your gut bugs") fixed it.
+- (#7) Other characters: move pitch and throat size with Praat (`character()` in `pickvo7.py`), plus a small-speaker filter for the elevator voice. One short line each is enough.
+- (#7) One recorder alone makes a take in 20 seconds; two recorders, a judge and a render together make everything four times slower. Record, then judge, then render.
+- (#7) Several people in a story: one long scene file with sections (`g2.py`) and `BASE` in `tl.py`. Every person has a pose function with smile, puffed cheeks, blush, green face, sweat, open mouth and hair blown up, so the reaction shots cost nothing extra.
+- (#7) People without a "cartoon" look: sculpted heads, real hair strands, and mirrored sunglasses instead of eyes. The reflections in the glasses do half the work.
+- (#7) Gas and smoke: a small 3D volume that shades itself (`smoke.py`), drawn over the picture. A flat 2D cloud looked like slime. Start puffs small at the mouth and let them grow while they drift.
+- (#7) The biggest laugh needs silence on both sides: cut the music, one tiny "pip", a short line, then the blast; afterwards an empty second, a polite "ding-dong", and only then the next line.
+- (#7) Make low sounds buzzy (energy between 300 and 2700 Hz), or a phone speaker will not play them at all.
+- (#7) Two worlds, two kinds of music: action groove inside the body, polite elevator music that carries on where it left off every time we are back in the elevator.
+- (#7) Around a big blast, cut straight to the moment it happens. Two dark frames between a bright cut and a bright cloud count as an extra flash.
+- (#7) In a wide shot with faces, captions go on the ceiling, not on the back row (`CAPY` in `comp7_shots.py`).
+- (#7) Keep something awkward abstract: the "exit" is a yellow balloon neck, not body parts. It is funnier and it can stay up on every platform.
 
-## Where #7 can beat #6
+## Where #8 can beat #7
 
-- The teaser of #6 already holds the look: hot pink tunnel, green wobbling bubble, ice burst (`q13.py`).
-- One long unbroken ride of 4 to 5 seconds through three places without a cut.
-- A second person in the same shot (somebody in an elevator who notices).
+- The teaser of #7 already holds the look: big white teeth, a dark brown hole, a dive into it (`g9.py`).
+- Bring one of the elevator people back as a running joke (Grandma and her teeth are waiting).
+- Teeth can be extremely glossy and wet: a photoreal, very clean start that gets darker and hotter the deeper we go, down to the nerve.
+- Sound is the star here: the drill, the ice water, the nerve that screams.
+- The bacteria from `g4.py` can move in as a building crew. Give them one line of dialogue.

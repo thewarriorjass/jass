@@ -18,6 +18,7 @@ LIFT = ('lift', 'full', 'breath', 'hold', 'pip', 'boom', 'after', 'who', 'fact')
 def CAPY(t):
     n = shot(min(int(t * FPS + 1e-6), NF - 1))[0]; return {'open': 385, 'lift': 245, 'full': 245, 'hold': 245, 'pip': 245, 'boom': 245, 'after': 245, 'who': 245, 'fact': 245, 'breath': 300, 'next': 350, 'flap': 350}.get(n, 330)
 def hp(d, f, dflt=(540, 960, 120, 5)): X = TR.get(d); return X[int(np.clip(f, 0, len(X) - 1))] if X else dflt
+DFL = json.load(open(f'{HERE}/deflick.json'))['g6'] if os.path.exists(f'{HERE}/deflick.json') else None
 GR = {'open': dict(sat=1.16, con=.34), 'beans': dict(sat=1.20, con=.32), 'bugs': dict(sat=1.16, con=.32), 'evil': dict(sat=1.12, con=.34), 'ride': dict(sat=1.16, con=.36), 'clench': dict(sat=1.16, con=.36), 'burst': dict(sat=1.16, con=.34), 'blood': dict(sat=1.12, con=.32), 'flap': dict(sat=1.14, con=.32), 'next': dict(sat=1.16, con=.34)}
 def puffs(img, t, L, seed=2, **kw):
     """L: list of (x, y, r) in screen pixels with strength; one cloud map from many puffs"""
@@ -66,7 +67,9 @@ def frame(i, ui=True):
     elif n == 'next': a = aft('dive'); u = float(ss(-.4, .8, a)); ub = .24 * np.exp(-k / 2.5) + .12 * u; z = 1.05; buzz_(1 + 3 * u); ca = 1.2 + 3 * u; hit(T('next') + .02, 30, 7)
     if n == 'next': img = img * (.80 + .16 * float(ss(-.3, .3, aft('dive'))))
     if n in ('after', 'who', 'fact'): img = np.clip(img, 0, 1) ** .84
-    img = grade(img, **GR.get(n, dict(sat=1.15, con=.32)))
+    G_ = dict(GR.get(n, dict(sat=1.15, con=.32)))
+    if n == 'ride' and DFL: w_ = float(ss(-.35, -.05, aft('go')) * ss(.35, -.05, aft('chk'))); img = img * (1 - w_ + w_ * DFL['g'][min(f, len(DFL['g']) - 1)] ** .4545); G_['sat'] -= .05 * w_; G_['con'] -= .08 * w_
+    img = grade(img, **G_)
     if n == 'pip': u = float(ss(0, .25, q)); L = img.mean(-1, keepdims=True); img = lerp(img, (L + (img - L) * .62) * .80, u); img = vig(img, (0, 0, .02), .62 * u, .42)
     if n == 'hold': img = vig(img, (.95, .03, .02), (.10 + .12 * sum(t >= x for x in HCUT)) * (.72 + .28 * np.sin(t * 13)), .46)
     # light drawn into the scene
@@ -128,7 +131,7 @@ def overlay(img, i, t, n, k, K, q):
     draw_tank(img, t, i)
     if t < T('lift') - .001: hud.badge(img, t)
     if n == 'open':
-        you(img, X[0], X[1], X[2], q, .10, w0('fart', .8) - .03, -1, 1); fw = w0('fart', .8); word(img, 'FART', 390, 540, 1560, t, fw, HIT['tiny'] + .02, -7, GRN, 14 * np.exp(-max(t - fw, 0) * 5) + 2, i, .10); word(img, 'poot.', 105, 760, 1500, t, HIT['tiny'] + .03, w0('sorry', 9) - .03, 6, WHT, 2, i, .06); word(img, 'SORRY.', 190, 540, 1590, t, w0('sorry', 99), 99, 0, WHT, 0, i, .10)
+        you(img, X[0], X[1], X[2], q, .10, HIT['tiny'] - .05, -1, 1, by_=1345 - 760 * float(ss(w0('fart', .8) - .06, w0('fart', .8) + .10, t))); fw = w0('fart', .8); word(img, 'FART', 390, 540, 1560, t, fw, HIT['tiny'] + .02, -7, GRN, 14 * np.exp(-max(t - fw, 0) * 5) + 2, i, .10); word(img, 'poot.', 105, 760, 1500, t, HIT['tiny'] + .03, w0('sorry', 9) - .03, 6, WHT, 2, i, .06); word(img, 'SORRY.', 190, 540, 1590, t, w0('sorry', 99), 99, 0, WHT, 0, i, .10)
     if n == 'lift':
         for j, (nm, s_, c_) in enumerate((('teen', 'HIM?', YEL), ('boss', 'HIM?', (255, 150, 40)), ('curl', 'HER?', PNK), ('gran', 'GRANDMA?', GRN))):
             p0, p1 = PUSH[j] + .02, PUSH[j + 1] - .14

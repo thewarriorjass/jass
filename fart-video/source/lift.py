@@ -24,7 +24,7 @@ class Lift:
             le=emit('ledm%d'%sd,((1.,.10,.45),(.05,.65,1.))[sd>0],3.2); strands('ledst%d'%sd,np.stack([0*np.linspace(0,1,8)+sd*(XW-.45),0*np.linspace(0,1,8)+YB-.45,np.linspace(ZF,ZC,8)],1)[None],np.full((1,8),.22),le,nseg=10)
         u=np.linspace(0,1,30); strands('rail',np.stack([-XW+1.2+u*(2*XW-2.4),0*u+YB-1.8,0*u-16.],1)[None],np.full((1,30),.42),br,nseg=16); box('floor',princ('fl',(.10,.09,.12),.3,coat=.6),(-XW,YD,ZF-1),(XW,YB,ZF)); cp=box('ceil',dk,(-XW,YD,ZC),(XW,YB,ZC+1)); pl=emit('lamp',(1.,.90,.74),5.5)
         for x in (-7.6,7.6): box('lampp',pl,(x-4.8,3,ZC-.35),(x+4.8,21,ZC-.05),.2)
-        s.sign=picture('sign','sign',(0,YB-.12,13.4),6.6,6.6*1.28); s.lb=light('AREA',(0,9,ZC-1),4200,(1.,.88,.72),17,look=(0,8,-20)); s.lf=light('AREA',(-16,-40,18),7000,(1.,.86,.72),14,look=(0,4,0)); s.lr=light('AREA',(26,-34,2),3800,(.60,.78,1.),12,look=(0,4,0)); light('AREA',(0,-46,-26),2600,(1.,.92,.84),16,look=(0,0,-12)); s.lm=glow('POINT',(-14,20,4),1500,(1.,.15,.55),2.); s.lc=glow('POINT',(14,20,4),1500,(.1,.6,1.),2.)
+        s.sign=picture('sign','sign',(-.8,YB-.12,16.0),6.3,6.3*1.28); s.lb=light('AREA',(0,9,ZC-1),4200,(1.,.88,.72),17,look=(0,8,-20)); s.lf=light('AREA',(-16,-40,18),7000,(1.,.86,.72),14,look=(0,4,0)); s.lr=light('AREA',(26,-34,2),3800,(.60,.78,1.),12,look=(0,4,0)); light('AREA',(0,-46,-26),2600,(1.,.92,.84),16,look=(0,0,-12)); s.lm=glow('POINT',(-14,20,4),1500,(1.,.15,.55),2.); s.lc=glow('POINT',(14,20,4),1500,(.1,.6,1.),2.)
         s.dr=[]
         if doors:
             for sd in (-1,1): d=box('door',st,(min(0,sd*17.2),YD-1.4,ZF),(max(0,sd*17.2),YD-.7,ZC+1),.12); e=box('dseam',dk,(sd*.02-.05,YD-1.5,ZF),(sd*.02+.05,YD-.6,ZC+1)); e.parent=d; s.dr.append((sd,d))

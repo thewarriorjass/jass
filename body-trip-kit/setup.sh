@@ -13,7 +13,8 @@ cp -n "$REPO"/mosquito-video/source/*.{py,sh,json,txt} "$W/$N/"
 cp -n "$KIT"/tools/* "$REPO"/pimple-video/source/voice2/*.json "$REPO"/pimple-video/source/voice2/{lines,mkchoice,comp4}.py "$W/$N/"   # current narrator first
 cp -n "$REPO"/pimple-video/source/*.{py,sh,json,txt} "$W/$N/"
 cp -n "$REPO"/sneeze-video/source/*.{py,sh,json} "$KIT"/voice/ref_*.wav "$KIT"/voice/narrator_splinter.flac "$KIT/Anton.ttf" "$W/$N/"; cp -n "$KIT"/tex/* "$W/$N/tex/"
-sed -i "s#\b[smpbg]z/#$N/#g" "$W/$N"/*.py "$W/$N"/*.sh
+mkdir -p "$W/$N/moods"; cp -n "$KIT"/voice/moods/* "$W/$N/moods/"   # the narrator in nine moods: what he hears just before he speaks a line
+sed -i "s#\b[smpbg]z/#$N/#g" "$W/$N"/*.py "$W/$N"/*.sh "$W/$N/moods/pick.json"
 ( [ -x "$W/venv/bin/python" ] || "$PY" -m venv "$W/venv"; "$W/venv/bin/pip" install -q --no-deps -r "$KIT/requirements-blender.txt" && echo ok ) > "$W/log/venv.log" 2>&1 &
 ( [ -x "$W/ttsv/bin/python" ] || "$PY" -m venv "$W/ttsv"; "$W/ttsv/bin/pip" install -q --no-deps -r "$KIT/requirements-voice.txt" && echo ok ) > "$W/log/ttsv.log" 2>&1 &
 # Model files. They come out of public container images because the usual download host is not on the default network list.
