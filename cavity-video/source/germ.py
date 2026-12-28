@@ -58,11 +58,11 @@ class Germ:
         if s.gl: s.gl.location=tuple(top[1]+np.array([0,-.055,-.02-gl])); s.gl.rotation_euler=(-.10+gl*.6,lean*.5,0); s.gl.scale=(.92+.8*inf+.12*sq,)*3
         v=np.linspace(0,1,14)
         for j,h in enumerate(hands): a=top[3-j]*.93; h=np.asarray(h,float); mid=(a+h)/2+np.array([(-1,1)[j]*.30,.05,-.22+.04*math.sin(t*9+j)]); A.append((1-v)[:,None]**2*a+2*(v*(1-v))[:,None]*mid+v[:,None]**2*h)
-        s.A=A; o=strands('garm_'+s.k,np.array(A),arms*(1.15-.45*v)[None]*np.ones((2,1)),s.am,nseg=12); o.parent=s.g; H=[]
+        s.A=A; o=strands('garm_'+s.k,np.array(A),arms*(1.15-.45*v)[None]*np.ones((2,1)),s.am,nseg=12,carry=True); o.parent=s.g; H=[]
         for j,a in enumerate(A):
             d=nrm((a[-1]-a[-3])[None])[0]; x=nrm(np.cross(d,[.2,1,.3])[None])[0]
             for k in (-1,0,1): e=nrm((d+x*k*.75)[None])[0]; H.append(a[-1]+e*np.linspace(-.02,.20,5)[:,None])
-        o=strands('gha_'+s.k,np.array(H),arms*np.array([.78,.80,.78,.72,.45])[None]*np.ones((6,1)),s.am,nseg=10); o.parent=s.g
+        o=strands('gha_'+s.k,np.array(H),arms*np.array([.78,.80,.78,.72,.45])[None]*np.ones((6,1)),s.am,nseg=10,carry=True); o.parent=s.g
 if __name__=='__main__':
     def build(s):
         from mosq import env

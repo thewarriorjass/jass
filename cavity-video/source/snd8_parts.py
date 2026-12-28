@@ -144,11 +144,15 @@ q = ST['snore']; LU = (76, 79, 84, 83, 79, 76, 77, 74, 72, 76, 79, 84, 86, 83, 7
 for k, t0 in enumerate(np.arange(q + .05, H_['dive'] - .1, .27)): mu.add(note(440 * 2 ** ((LU[k % 15] - 69) / 12), .8, .003, 4., (1, .1, .25)), t0, .17, (-1) ** k * .3, HALL); k % 4 == 0 and mu.add(note(440 * 2 ** (((48, 53, 55, 48)[(k // 4) % 4] - 69) / 12), 1.1, .01, 2.4, (1, .4, .15)), t0, .30, 0, ROOM)
 rise(H_['dive'], DUR - .03, (49., 73.4, 98.), 1900, .30, 1.3, True, 4)
 
+BOOPV = .34
 # hard silence: nobody touch the nerve. Only the hum, a heartbeat, one stretched finger... boop
 a, b = int(HUSH * SR), int((H_['boop'] - .004) * SR); w = mu.b[a:b]; mu.b[a:b] = w * np.exp(-np.arange(len(w)) / (.05 * SR))[:, None]
 w = fx.b[a:b]; dry = Track(); L = H_['boop'] - HUSH; dry.add(hum_(max(.3, L)), HUSH, .045)
 for k, t0 in enumerate(np.arange(HUSH + .35, H_['boop'] - .55, .78)): dry.add(heart(), t0, .34 + .05 * k)
-dry.add(rubber(.5, 420, 900), H_['boop'] - .72, .035, .1, ROOM); bw = w0('boopw', H_['boop'] - .32); t = T(.12); dry.add(norm(np.sin(2 * np.pi * np.cumsum(np.interp(t, [0, .12], [520, 1050])) / SR) * np.sin(np.pi * t / .12)), bw + .02, .16, .1, ROOM)
+dry.add(rubber(.5, 420, 900), H_['boop'] - .72, .035, .1, ROOM); bw = w0('boopw', H_['boop'] - .32); t = T(.22); f0 = np.interp(t, [0, .05, .14, .22], [250, 430, 410, 330]); ph = 2 * np.pi * np.cumsum(f0) / SR
+# a soft toy-like "boop": all made here, no voice, so nobody can mishear it as a rude word
+oo = sum(np.sin(k * ph) / k ** 1.6 * (1 / (1 + ((k * f0 - 330) / 160) ** 2) + .32 / (1 + ((k * f0 - 800) / 140) ** 2) + .03) for k in range(1, 9)); oo = norm(oo * np.clip(t / .012, 0, 1) * np.clip((.215 - t) / .05, 0, 1) ** .7)
+dry.add(norm(np.sin(2 * np.pi * 150 * t) * np.exp(-t * 60)), bw, .16, .1, ROOM); dry.add(oo, bw + .008, BOOPV, .1, ROOM); u = T(.05); dry.add(norm(np.sin(2 * np.pi * np.cumsum(np.interp(u, [0, .05], [900, 300])) / SR) * np.exp(-u * 90)), bw + .225, .14, .1, ROOM)
 fx.b[a:b] = w * np.exp(-np.arange(len(w)) / (.05 * SR))[:, None] + dry.b[a:b]
 os.makedirs(f'{HERE}/aud', exist_ok=True)
 for n_, tr in (('fx', fx), ('mu', mu)): sf.write(f'{HERE}/aud/{n_}.wav', tr.b[:N], SR, subtype='FLOAT'); print(n_, 'peak', np.abs(tr.b[:N]).max().round(2), 'rms', np.sqrt((tr.b[:N] ** 2).mean()).round(3))

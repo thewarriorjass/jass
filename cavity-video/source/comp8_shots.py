@@ -7,7 +7,7 @@ def level(t):
 KICK = ('melt', 'bed', 'pool', 'disco', 'see', 'boop', 'b2')
 def draw_tank(img, t, i):
     a0, a1 = HIT['melt'] + .06, T('evict') - .01
-    if not a0 <= t < a1 or T('scream') <= t < T('d1') or HUSH <= t < T('scream') or T('feel') <= t < T('dig'): return
+    if not a0 <= t < a1 or T('scream') <= t < T('d1') or HUSH <= t < T('scream') or T('house') <= t < HIT['down'] - .05 or T('feel') <= t < T('dig'): return
     s = t - a0; v = level(t); hot = float(ss(HIT['down'], HIT['see'] + .2, t)) * (t < T('scream')); q = rng(i, 3); k = max([np.exp(-(t - HIT[x]) * 8) for x in KICK if t >= HIT[x]] + [np.exp(-(t - T('dig')) * 6) * (t >= T('dig'))], default=0.); z = t > HIT['boop'] and t < T('scream'); fx_ = float(ss(HIT['b2'] - .02, HIT['b2'] + .30, t)) if t >= T('d2') else 0.
     g = tank(v, t, k + .8 * z, hot, fx_); sc = 1.28 * hud.pop(s, .2, .3) * (1 + .22 * k); j = 3 * hot + 9 * k + 26 * z; hud.paste(img, g, 165 + q.normal(0, j), (1190 if t < T('d1') else 1250) + q.normal(0, j), sc, 1., q.normal(0, hot * 1. + 2 * k + 5 * z) - 5)
 
@@ -107,7 +107,7 @@ def overlay(img, i, t, n, k, K, q):
     draw_tank(img, t, i)
     if t < T('big') - .001: hud.badge(img, t)
     if n == 'open':
-        you(img, X[0], X[1], X[2], q, .08, HIT['sold'] - .12, -1, 1, by_=1290); g_ = w0('germ', .7); word(img, 'A GERM!', 300, 540, 1560, t, g_, w0('cong', g_ + .9) - .03, -6, GRN, jw('germ', 14) + 2, i, .10); word(img, 'NEW HOUSE!', 204, 550, 1590, t, w0('house', 99), 99, -5, YEL, jw('house') + 2, i, .10)
+        you(img, X[0], X[1], X[2], q, .08, HIT['sold'] - .12, -1, 1, by_=1290); g_ = w0('germ', .7); word(img, 'A GERM!', 300, 540, 1560, t, g_, w0('cong', g_ + .9) - .03, -6, GRN, jw('germ', 14) + 2, i, .10); word(img, 'KA-CHING!', 236, 540, 1570, t, HIT['sold'] + .32, w0('house', 99) - .42, 6, (120, 235, 60), 14 * np.exp(-max(aft('sold') - .32, 0) * 4) + 2, i, .10); word(img, 'NEW HOUSE!', 204, 550, 1590, t, w0('house', 99), 99, -5, YEL, jw('house') + 2, i, .10)
     if n == 'big':
         word(img, 'BIG!', 430, 540, 1540, t, w0('big', T('big') + .1), w0('white', 99) - .03, -7, YEL, jw('big', 16) + 2, i, .09); word(img, 'WHITE!', 330, 540, 1560, t, w0('white', 99), 99, 5, WHT, jw('white', 14) + 2, i, .09)
         a = t - w0('white', 99)
@@ -130,8 +130,8 @@ def overlay(img, i, t, n, k, K, q):
         if t >= HIT['boop']: word(img, 'ZAP!!!', 400, 545, 1540, t, HIT['boop'], 99, -9, YEL, 26, i, .06)
     if n == 'scream' and t >= HIT['scr']: word(img, 'AAAAAAH!', 262, 545, 1600, t, HIT['scr'], 99, -5, (255, 236, 60), 18 * np.exp(-max(aft('scr'), 0) * .8) + 8, i, .08)
     if n == 'lord':
-        word(img, 'UH OH.', 260, 540, 1600, t, w0('uh', T('lord') + .1), HIT['rise'] - .10, -4, WHT, 1, i, .09); word(img, 'THE LANDLORD!', 188, 545, 1610, t, w0('lord', HIT['rise'] + .1), HIT['say'] - .05, -5, RED, jw('lord', 14) + 2, i, .10); word(img, 'OPEN WIDE!', 240, 545, 1610, t, w0('open', HIT['say']), 99, 4, CYA, 1, i, .10)
-    if n == 'drill': word(img, 'DRILL!', 350, 550, 1560, t, w0('drill', T('drill') + .1), w0('four', 99) - .03, -7, WHT, 10, i, .08); word(img, '400,000', 262, 545, 1530, t, w0('four', 99), w0('run', 99) - .03, -4, CYA, jw('four', 12) + 5, i, .10); word(img, 'SPINS A MINUTE', 150, 545, 1722, t, w0('four', 99) + .35, w0('run', 99) - .03, -4, WHT, 3, i, .10); word(img, 'RUN!!!', 390, 545, 1560, t, w0('run', 99), 99, -8, RED, 20, i, .07)
+        word(img, 'UH OH.', 260, 540, 1600, t, w0('uh', T('lord') + .1), HIT['rise'] - .10, -4, WHT, 1, i, .09); word(img, 'THE LANDLORD!', 172, 545, 1610, t, w0('lord', HIT['rise'] + .1), HIT['say'] - .05, -5, RED, jw('lord', 14) + 2, i, .10); word(img, 'OPEN WIDE!', 222, 545, 1610, t, w0('open', HIT['say']), 99, 4, CYA, 1, i, .10)
+    if n == 'drill': word(img, 'DRILL!', 350, 550, 1560, t, w0('drill', T('drill') + .1), w0('four', 99) - .03, -7, WHT, 10, i, .08); word(img, '400,000', 255, 545, 1478, t, w0('four', 99), w0('run', 99) - .03, -4, CYA, jw('four', 12) + 5, i, .10); word(img, 'SPINS A MINUTE', 146, 545, 1712, t, w0('four', 99) + .35, w0('run', 99) - .03, -4, WHT, 3, i, .10); word(img, 'RUN!!!', 390, 545, 1560, t, w0('run', 99), 99, -8, RED, 20, i, .07)
     if n in ('d1', 'd2', 'd3'): stamp(img, dict(d1='DRILLED.', d2='FILLED.', d3='SEALED.')[n], 565, 1590, t, w0(n, HIT['b' + n[1]]), dict(d1=YEL, d2=WHT, d3=CYA)[n], 268, dict(d1=-6, d2=5, d3=-6)[n])
     if n == 'd3' and t > HIT['b3'] + .45: a = t - HIT['b3'] - .45; star(img, 660, 800, 620, float(np.clip(1 - abs(a - .16) / .2, 0, 1)) * 1.2, a * 1.4)
     if n == 'city': word(img, '2 BILLION!', 228, 540, 1640, t, w0('n2', 99), w0('pick', 99) - .04, -5, YEL, jw('n2', 14) + 2, i, .10); word(img, 'PICK ONE!', 236, 540, 1640, t, w0('pick', 99), 99, 5, GRN, jw('pick', 16) + 2, i, .09)
@@ -143,6 +143,6 @@ def overlay(img, i, t, n, k, K, q):
         word(img, 'A SNORE!', 270, 545, 1590, t, w0('snore', T('snore') + 1.3), w0('sub', 99) - .08, -5, CYA, jw('snore', 10) + 1, i, .10)
         for j in range(9):
             tt = T('snore') + .12 + j * .40; a = t - tt
-            if 0 < a < 1.7 and t < HIT['dive']: hud.paste(img, T_(('Z',), 210, .10, (170, 215, 255)), 690 + 130 * np.sin(a * 2.6 + j) + 130 * a, 900 - 390 * a, .28 + .55 * a, float(min(1, a * 6) * ss(1.7, 1.1, a)), 16 * np.sin(a * 3 + j))
+            if 0 < a < 1.7 and t < HIT['dive']: hud.paste(img, T_(('Z',), 210, .10, (170, 215, 255)), 750 + 42 * np.sin(a * 2.6 + j) + 135 * a, 900 - 380 * a, .28 + .50 * a, float(min(1, a * 6) * ss(1.7, 1.15, a)), 16 * np.sin(a * 3 + j))
         t >= w0('sub', 99) and pill(img, t, w0('sub', 99))
     captions(img, t)

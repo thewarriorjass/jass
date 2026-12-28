@@ -208,9 +208,12 @@ def points(name, P, R, mat, vel=None):
     pc.update_tag(); return D.objects["o_" + name]
 
 
-def strands(name, C, R, mat, nseg=8, cap=True):
+def strands(name, C, R, mat, nseg=8, cap=True, carry=False):
     """many tapered tubes as one mesh. C (n,m,3) centre lines, R (n,m) radii"""
-    C = np.asarray(C, float); n, m = C.shape[:2]; T = np.gradient(C, axis=1); T /= np.linalg.norm(T, axis=-1, keepdims=True) + 1e-9; ref = np.where(np.abs(T[..., 2:3]) < .9, np.array([0, 0, 1.]), np.array([1., 0, 0])); N = np.cross(T, ref); N /= np.linalg.norm(N, axis=-1, keepdims=True) + 1e-9; B = np.cross(T, N); th = np.linspace(0, 2 * np.pi, nseg, endpoint=False)
+    C = np.asarray(C, float); n, m = C.shape[:2]; T = np.gradient(C, axis=1); T /= np.linalg.norm(T, axis=-1, keepdims=True) + 1e-9; ref = np.where(np.abs(T[..., 2:3]) < .9, np.array([0, 0, 1.]), np.array([1., 0, 0])); N = np.cross(T, ref); N /= np.linalg.norm(N, axis=-1, keepdims=True) + 1e-9
+    if carry:      # carry the cross-section along the tube, so it never flips where the tube points straight up
+        for q in range(1, m): u = N[:, q - 1] - T[:, q] * (N[:, q - 1] * T[:, q]).sum(-1, keepdims=True); N[:, q] = u / (np.linalg.norm(u, axis=-1, keepdims=True) + 1e-9)
+    B = np.cross(T, N); th = np.linspace(0, 2 * np.pi, nseg, endpoint=False)
     V = C[:, :, None] + np.asarray(R)[:, :, None, None] * (np.cos(th)[:, None] * N[:, :, None] + np.sin(th)[:, None] * B[:, :, None]); idx = np.arange(n * m * nseg).reshape(n, m, nseg); a, b = idx[:, :-1], idx[:, 1:]; F = np.stack([a, np.roll(a, -1, 2), np.roll(b, -1, 2), b], -1).reshape(-1, 4); F = np.concatenate([F[:, [0, 1, 2]], F[:, [0, 2, 3]]])
     me = D.meshes.get(name) or D.meshes.new(name); fast_mesh(me, V.reshape(-1, 3), F)
     if not me.materials: me.materials.append(mat)
