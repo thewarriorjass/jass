@@ -1,6 +1,6 @@
 # Body Trip: series style guide and starter kit
 
-Everything needed to make the next episode look, sound and feel exactly like the last one. **Reference episode: `brainfreeze-video/inside_a_brain_freeze.mp4` (#6), then `mosquito-video/inside_a_mosquito.mp4` (#5), `pimple-video/inside_a_pimple_v2.mp4` (#4) and `sneeze-video/inside_a_sneeze_realistic.mp4` (#3).** Match them, then beat them.
+Everything needed to make the next episode look, sound and feel exactly like the last one. **Reference episode: `fart-video/inside_a_fart.mp4` (#7, the funny one), then `brainfreeze-video/inside_a_brain_freeze.mp4` (#6), `mosquito-video/inside_a_mosquito.mp4` (#5), `pimple-video/inside_a_pimple_v2.mp4` (#4) and `sneeze-video/inside_a_sneeze_realistic.mp4` (#3).** Match them, then beat them.
 
 | # | Episode | Folder |
 |---|---|---|
@@ -9,7 +9,8 @@ Everything needed to make the next episode look, sound and feel exactly like the
 | 4 | Inside a Pimple | `pimple-video/` |
 | 5 | Inside a Mosquito | `mosquito-video/` |
 | 6 | Inside a Brain Freeze | `brainfreeze-video/` |
-| 7 | Inside a Fart (promised at the end of #6: "Next trip: inside a fart! Subscribe, before it gets out!" The last picture is a hot pink tunnel with a wobbling green gas bubble that swells and pops into blue ice.) | `fart-video/` |
+| 7 | Inside a Fart | `fart-video/` |
+| 8 | Inside a Cavity (promised at the end of #7: "Next trip: inside... a cavity." The last picture is a big white tooth with a dark brown hole; the camera dives in, then green gas covers the lens and the video loops.) | `cavity-video/` |
 
 ## Start here
 
@@ -17,9 +18,9 @@ Everything needed to make the next episode look, sound and feel exactly like the
 bash body-trip-kit/setup.sh <work folder> pz
 ```
 
-It builds a Blender (Python) environment, a voice environment, the narrator voice model and a speech checker, and puts a working copy of the brain freeze project (older episodes fill the gaps) in `<work folder>/pz/`, ready to adapt. It prints `READY` when everything is verified. Run it first, in the background, and write the script while it works.
+It builds a Blender (Python) environment, a voice environment, the narrator voice model and a speech checker, and puts a working copy of the fart project (older episodes fill the gaps) in `<work folder>/pz/`, ready to adapt. It prints `READY` when everything is verified. Run it first, in the background, and write the script while it works.
 
-Before writing anything, look at the reference: make a contact sheet of the finished video (about 36 frames), look at `brainfreeze-video/stills/`, and read `README.md`, `tl.py`, `shots.json`, `comp6_shots.py`, `snd6_parts.py`, `w2.py` and two or three `q*.py` scenes in `brainfreeze-video/source/`.
+Before writing anything, look at the reference: make a contact sheet of the finished video (about 36 frames), look at `fart-video/stills/`, and read `README.md`, `tl.py`, `shots.json`, `comp7_shots.py`, `snd7_parts.py`, `w2.py` and two or three `g*.py` scenes in `fart-video/source/`.
 
 ## The format (do not change)
 
@@ -27,7 +28,7 @@ Before writing anything, look at the reference: make a contact sheet of the fini
 - **You are the character.** Second person, present tense. A tiny hero object travels through the body ("You're a speck of pollen, and you just flew up the wrong nose!"). It gets a yellow "YOU" label with an arrow in the first two seconds and stays on screen in most shots.
 - About 17 shots in 32 seconds, average under 2 seconds. Something hits, bursts, slams, snaps or zooms every 1 to 2 seconds. The camera never rests, except for one deliberate breath-hold just before the biggest moment.
 - Story shape: hook in the first line, a fast chain of cause and effect, a pressure build-up, a held breath, one huge explosion, a slow-motion payoff with a number, a "never do this" warning, a true story, then the teaser for the next trip plus subscribe. The last frames flash into the first ones so the video loops.
-- Red pill badge at the top for the first seconds: `BODY TRIP #7` (change the number in `hud.py`).
+- Red pill badge at the top for the first seconds: `BODY TRIP #8` (change the number in `hud.py`).
 - Realistic macro photography look, wet, glossy, saturated. Believable, not gory. No cartoon faces, eyes or outlines on anything. No real people; faces are sculpted and wear mirrored sunglasses.
 - Simple words. Short sentences. A 10-year-old should follow it with the sound off.
 
