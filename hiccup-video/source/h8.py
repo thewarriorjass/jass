@@ -1,4 +1,5 @@
 """Shot 9: hold your breath, 3-2-1, the giant turns purple above a small city. Shot 10 (from C1): the biggest hiccup of all: the whole city jumps. Shot 11 (from C2): everything comes back down."""
+import os
 from air import *
 C1=int(ENV('C1',100)); C2=int(ENV('C2',165)); N=int(ENV('N8',260)); HAT=ENV('H8HAT',1.3); BZ=C1/FPS
 GZ=-14.5
@@ -53,7 +54,7 @@ def build(s):
             if A: P=x+np.array([v*t,0,0]); e=(0,0,0 if v>0 else math.pi)
             else: a=min(q,1.35*1.+.05*i); k=(24+1.3*i); LT=2*k/G_; a=min(q,LT); z=k*a-.5*G_*a*a; P=x+np.array([v*BZ+.0,-vv*.10*a,z]); e=(w*a*(a<LT)*1.2,w*a*(a<LT),0 if v>0 else math.pi)
             key(e_,f,P,eul=e)
-        sub=[1,1,1]; keyv(LL[0].data,'energy',f,1500*(1-.45*(t/BZ if A else 0))); hp=onscreen(cp,lk,le,.66+.05*math.sin(t*3),.02+.03*math.sin(t*4),14.) if A else (np.array([3.6+5*q,-7-5*q,-3+14*q]) if B else onscreen(cp,lk,le,-.64+.05*math.sin(t*2),.22+.03*math.sin(t*3),16.)); h.put(f,hp,.85,eul=(t,t,0),cam=cp)
+        sub=[1,1,1]; keyv(LL[0].data,'energy',f,1500*(1-.45*(t/BZ if A else 0))); hp=onscreen(cp,lk,le,.66+.05*math.sin(t*3),.02+.03*math.sin(t*4),14.) if A else (np.array([float(x) for x in os.environ['HB'].split(',')]) if 'HB' in os.environ else np.array([3.6+5*q,-7-5*q,-3+14*q]) if B else onscreen(cp,lk,le,-.64+.05*math.sin(t*2),.22+.03*math.sin(t*3),16.)); h.put(f,hp,.85,eul=(t,t,0),cam=cp)
     def upd(f):
         t=f/FPS; A=f<C1; C=f>=C2; q=max(t-BZ,0)
         p.red((-9.5+18.5*float(ss(-.02,.95,t/BZ))) if A else (12 if not C else -20),k=.80 if A else .55*math.exp(-q*1.2) if not C else 0.,hot=.0); h.shape(t,wob=.09); h.blow(t); s.frame_set(f); cp=np.array(c.location); on=not A and not C; R=3+34*(1-math.exp(-q*2.6)); P=np.stack([R*(.8+.4*dr/1.2)*np.cos(aa),-6+R*.55*np.sin(aa),GZ+.6+3.*q*np.abs(np.sin(aa*7+dr*9))],1); points('dst',P,dr*(1+2.2*q)*on*max(0,1-q/1.7)*(np.linalg.norm(P-cp,axis=1)>5)+1e-5,dm); P=d0+dv*q-np.array([0,0,15.])*q*q; points('deb',P,rr*(not A)*(P[:,2]>GZ)*(np.linalg.norm(P-cp,axis=1)>5)+1e-5,rk,vel=(dv-np.array([0,0,30.])*q)/FPS*(not A))
