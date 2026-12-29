@@ -19,7 +19,7 @@ def build(s):
     from mathutils import Euler,Quaternion as Q_
     BQ=[(Euler((0,e[1],0)).to_quaternion()@Euler((0,0,math.pi/2)).to_quaternion()) for _,e,_ in cards]; cv=np.stack([r.normal(0,4.2,len(cards)),-r.uniform(4,13,len(cards)),r.uniform(2.5,10,len(cards))],1); cax=nrm(r.normal(0,1,(len(cards),3))); cw=r.uniform(5,14,len(cards))
     # the cake
-    icg=princ('ice1',(1.,.30,.52),.25,coat=.6,sss=.4,sss_r=(1,.6,.6),sss_s=.3,bump=.12,bscale=3); crm=princ('crm',(1.,.94,.84),.24,coat=.5,sss=.5,sss_r=(1,.85,.65),sss_s=.25,emis=(1,.95,.88),es=.10,bump=.2,bscale=3); cho=princ('cho',(.20,.05,.02),.25,coat=1); ck=link(D.objects.new('cake',None)); 
+    icg=princ('ice1',(.02,.55,.95),.25,coat=.6,sss=.4,sss_r=(1,.6,.6),sss_s=.3,bump=.12,bscale=3); crm=princ('crm',(1.,.16,.46),.24,coat=.6,sss=.4,sss_r=(1,.5,.6),sss_s=.25,emis=(1.,.10,.40),es=.12,bump=.2,bscale=3); cho=princ('cho',(.20,.05,.02),.25,coat=1); ck=link(D.objects.new('cake',None)); 
     def cyl(nm,R0,z0,z1,m): z=np.linspace(0,1,12); o,_=lathe(nm,[0]+[R0*(1-.02)]+[R0]*10+[R0*.97,R0*.9,0],[z0]+[z0]+list(np.linspace(z0+.05,z1-.12,10))+[z1-.03,z1,z1],m); o.parent=ck; return o
     cyl('k1',3.9,0,2.3,icg); cyl('k2',2.7,2.3,4.1,crm); a=np.linspace(0,2*np.pi,200); zd=lambda a,b:.35+.45*np.abs(np.sin(a*b))
     def drip(nm,R0,z,m,b):

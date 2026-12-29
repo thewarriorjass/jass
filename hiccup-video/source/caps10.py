@@ -25,6 +25,6 @@ for c in caps: print(c[0],c[1],' / '.join(c[2]))
 def f(k,*ws,dflt=None,n=0):
     X=[x[1] for x in WD.get(k,[]) if any(x[0].lower().strip('.,!?:-').startswith(w) for w in ws)]; return X[n] if len(X)>n else dflt
 T0=tl.ST; H=tl.HIT
-ev=dict(hicw=f('a','hiccup'),fast=f('b','fast','giant'),way=f('b','way'),ball=f('c','balloon'),mus=f('c','muscle'),craz=f('d','crazy'),yank=f('d','yank'),whoa=f('e','whoa'),slam=f('f','slam'),thehic=f('g','hic'),an1=f('g','another'),an2=f('g','another',n=1),quick=f('h','quick',dflt=T0['hold']+.05),n3=f('h','three','3',dflt=T0['hold']+1.6),n2=f('h','two','2',dflt=T0['hold']+2.3),n1=f('h','one','1',dflt=T0['hold']+3.),
+ev=dict(hicw=f('a','hiccup'),fast=f('b','fast','giant'),way=f('b','way'),ball=f('c','balloon'),mus=f('c','giant'),craz=f('d','crazy'),yank=f('d','yank'),whoa=f('e','whoa'),slam=f('f','slam'),thehic=f('g','hic'),an1=f('g','another'),an2=f('g','another',n=1),quick=f('h','quick',dflt=T0['hold']+.05),n3=f('h','three','3',dflt=T0['hold']+1.6),n2=f('h','two','2',dflt=T0['hold']+2.3),n1=f('h','one','1',dflt=T0['hold']+3.),
  nob=f('j','nobody'),ice=f('k','ice'),prom=f('k','no'),free=f('l','free'),bye=f('l','bye'),two=f('n','two','2'),air=f('a','air'),sixty=f('m','six','68',dflt=T0['man']+1.6),doc=f('n','doctor'),yawn=f('r','yawn'),sub=f('s','subs',dflt=T0['sub']+.05))
 ev={k:round(v-.02,3) for k,v in ev.items() if v is not None}; json.dump(ev,open('events.json','w')); print(ev)

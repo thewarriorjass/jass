@@ -44,7 +44,7 @@ def frame(i, ui=True):
     def buzz_(a): nonlocal dx, dy, r; dx += a * np.sin(t * 97); dy += a * np.cos(t * 83); r += .045 * a * np.sin(t * 61)
     aft = lambda h: t - HIT[h]; on = lambda h: t >= HIT[h]; dec = lambda h, w: np.exp(-max(aft(h), 0) * w) * (aft(h) >= 0); dw = lambda e, w: np.exp(-max(t - w0(e), 0) * w) * (t >= w0(e))
     inn = lambda a, m=4: a * max(0, 1 - k / m) ** 2; out = lambda a, m=4: a * max(0, 1 - end / m) ** 2
-    if n == 'open': a = aft('hic0'); u = float(ss(-.5, 0, a)) * (a < 0); buzz_(1 + 5 * u); hit(HIT['hic0'], 130, 5.5); z = 1.04 + .05 * u + .18 * dec('hic0', 6); ub = .04 * u + .26 * dec('hic0', 6) + out(.34, 5); ca = 1 + 3 * u + 9 * dec('hic0', 5); top = .16; fl = .10 * dec('hic0', 14); hit(w0('air', .8), 22, 8)
+    if n == 'open': a = aft('hic0'); u = float(ss(-.5, 0, a)) * (a < 0); buzz_(1 + 5 * u); hit(HIT['hic0'], 130, 5.5); z = 1.04 + .05 * u + .18 * dec('hic0', 6); ub = .04 * u + .26 * dec('hic0', 6) + out(.34, 5); ca = 1 + 3 * u + 9 * dec('hic0', 5); top = .16; fl = .03 * dec('hic0', 14); hit(w0('air', .8), 22, 8)
     elif n == 'soda': a = aft('fast'); wp = (inn(900), 0); buzz_(1 + 4 * (a > 0)); hit(HIT['fast'], 70, 6); z = 1.04 + .12 * dec('fast', 6); ca = 1.5 + 6 * dec('fast', 5); ub = .10 * dec('fast', 7) + out(.30, 5)
     elif n == 'belly': a = aft('bump'); ub = .30 * np.exp(-k / 3) + .16 * dec('bump', 6) + out(.24, 4); buzz_(1.5); hit(w0('ball'), 40, 7); hit(HIT['bump'], 120, 5); z = 1.04 + .06 * dw('ball', 6) + .16 * dec('bump', 6); ca = 1.5 + 8 * dec('bump', 5)
     elif n == 'zap': a = aft('zap'); ub = .20 * np.exp(-k / 2.5) + .16 * dec('yank', 6) + out(.34, 5); hit(HIT['zap'], 100, 5); hit(HIT['yank'], 150, 5); buzz_(2 + 8 * dec('zap', 1.)); z = 1.05 + .10 * dec('zap', 6) + .18 * dec('yank', 6); ca = 2 + 8 * dec('zap', 4) + 9 * dec('yank', 5); fl = .16 * dec('zap', 13); flc = (1, .85, .35)
@@ -84,7 +84,7 @@ def frame(i, ui=True):
     if abs(wp[0]) + abs(wp[1]) > 5: s = 1; dx += s * wp[0] * .55; dy += s * wp[1] * .55; img = whip(img, wp[0], wp[1])
     z = max(z, 1.02 + 1.2 * (abs(dx) / W if abs(wp[0]) < 5 else .02) + 1.2 * (abs(dy) / H if abs(wp[1]) < 5 else .02) + abs(r) * .03); img = warp(img, z, dx, dy, r); img = chroma(img, float(ca))
     # cream and cold water on the lens
-    if n == 'cake' and aft('cake') > .05: a = aft('cake') - .05; img = lens(img, splat_map(12, 6, 30, 74, 3), (1., .97, .97), .78, min(1, .4 + a * 8), 150 * a * a + 30 * a, .10)
+    if n == 'cake' and aft('cake') > .05: a = aft('cake') - .05; img = lens(img, splat_map(12, 6, 30, 74, 3), (1., .30, .58), .78, min(1, .4 + a * 8), 150 * a * a + 30 * a, .10)
     if fl > .004: img = img + np.array(flc, np.float32) * float(min(fl, 1.6))
     img = finish(img, i, .75, top=top, bl=.36)
     if not ui: return img

@@ -30,9 +30,9 @@ def build(s):
     LV,LF=polygonize(sl,(.2,-1.9,1.6),(4.6,2.5,8.8),.10); LV=np.asarray(LV); lm=princ('lun',(1.,.34,.50),.32,coat=.8,sss=.4,sss_s=.2,col2=(.95,.16,.36),nscale=2.6,rim=(.6,.30,1.),rim_s=.5,bump=.5,bscale=9); LO=[]
     for sg in (1,-1): m_=D.meshes.new('lung'); fast_mesh(m_,LV*np.array([sg,1,1]),LF if sg>0 else LF[:,::-1]); m_.materials.append(lm); LO.append(link(D.objects.new('lung',m_)))
     # ribs behind everything, pale
-    rm=princ('rib',(.85,.78,.70),.4,coat=.4); a=np.linspace(-1.9,1.9,40); RC=[np.stack([6.3*np.sin(a)*k,.6+5.0*np.cos(a)*k,z-1.3*np.cos(a)*0+1.1*np.cos(a)],1) for z,k in ((8.3,.75),(6.6,.88),(4.9,.97),(3.2,1.03),(1.5,1.06),(-.2,1.04))]; strands('ribs',np.array(RC),np.tile(.30*np.sin(np.linspace(.02,np.pi-.02,40))**.35,(6,1)),rm,nseg=12)
+    rm=princ('rib',(.85,.78,.70),.4,coat=.4); a=np.linspace(-1.9,1.9,40); RC=[np.stack([6.3*np.sin(a)*k,.6+5.0*np.cos(a)*k,z-1.3*np.cos(a)*0+1.1*np.cos(a)],1) for z,k in ((8.3,.75),(6.6,.88),(4.9,.97),(3.2,1.03),(1.5,1.06),(-.2,1.04))]; strands('ribs',np.array(RC),np.tile(.30*np.sin(np.linspace(.0001,np.pi-.0001,40))**.35,(6,1)),rm,nseg=12)
     # the nerve: down between the lungs, onto the muscle
-    nm=mat_nerve('nv3'); nk=9; un=np.linspace(0,1,120); NC=[]
+    nm=mat_nerve('nv3'); nk=9; un=np.linspace(-.35,1,120); NC=[]
     for i in range(nk): a_=i/nk*6.28; tp=np.array([.15*math.cos(a_),-1.8+.15*math.sin(a_),11.]); en=np.array([2.6*math.cos(a_)*.8,-1.6+1.3*math.sin(a_),0]); NC.append((tp,en,r.uniform(0,6.28)))
     nr=np.tile(.105*(1-.35*un),(nk,1)); st0=strands('nerv',np.zeros((nk,120,3))+np.stack([un*0,un*0,un*5],1),nr,nm,nseg=8); lmz=emit('zp3',(1.,.92,.45),11.); ZL=glow('POINT',(0,-3.5,3.8),0,(1.,.75,.20),1.)
     KL=[light('AREA',(-7,-10,5),1500,(1,.74,.55),3,look=(0,0,1)),light('AREA',(9,-6,1),1500,(.35,.50,1),3,look=(0,0,0)),light('AREA',(0,7,12),2200,(.55,.30,1),4,look=(0,0,3)),light('AREA',(-2,-7,-9),500,(.6,1,.5),3,look=(0,0,-1))]; h=Air(3.)
