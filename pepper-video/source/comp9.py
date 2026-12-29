@@ -326,7 +326,7 @@ def overlay(img, i, t, n, k, K, q):
     if n == 'thund': word(img, 'KA-BOOM!', 252, 540, 1610, t, HIT['thun'], 99, -6, YEL, jit('thun', 22) + 4, i, .09)
     if n == 'nope': word(img, 'NOPE.', 380, 540, 1600, t, w0('dont', T('nope') + .7), 99, -5, YEL, jw('dont', 10), i, .10)
     if n == 'next': word(img, 'A HICCUP!', 250, 545, 1590, t, HIT['hic1'] - .02, 99, -5, YEL, jit('hic1', 14) + 1, i, .08)
-    if n == 'sub': t < HIT['hic'] and t >= w0('sub') and pill(img, t, w0('sub')); word(img, 'HIC!', 560, 540, 1420, t, HIT['hic'], 99, -8, YEL, jit('hic', 24) + 3, i, .08)
+    if n == 'sub': t < HIT['hic'] and t >= w0('sub') and pill(img, t, w0('sub')); word(img, 'HIC!', 440, 540, 270, t, HIT['hic'], 99, -8, YEL, jit('hic', 24) + 3, i, .08)
     captions(img, t)
 if __name__ == '__main__':
     out = sys.argv[1]; P = [int(x) if x.isdigit() else int(round((T(x.split('+')[0]) + float(x.split('+')[1])) * FPS)) for x in sys.argv[2:]]; I = [(cv2.resize(np.clip(frame(i), 0, 1), (360, 640), interpolation=cv2.INTER_AREA) * 255).astype(np.uint8)[..., ::-1].copy() for i in P]

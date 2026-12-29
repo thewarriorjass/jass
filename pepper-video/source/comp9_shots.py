@@ -165,5 +165,5 @@ def overlay(img, i, t, n, k, K, q):
     if n == 'thund': word(img, 'KA-BOOM!', 252, 540, 1610, t, HIT['thun'], 99, -6, YEL, jit('thun', 22) + 4, i, .09)
     if n == 'nope': word(img, 'NOPE.', 380, 540, 1600, t, w0('dont', T('nope') + .7), 99, -5, YEL, jw('dont', 10), i, .10)
     if n == 'next': word(img, 'A HICCUP!', 250, 545, 1590, t, HIT['hic1'] - .02, 99, -5, YEL, jit('hic1', 14) + 1, i, .08)
-    if n == 'sub': t < HIT['hic'] and t >= w0('sub') and pill(img, t, w0('sub')); word(img, 'HIC!', 560, 540, 1420, t, HIT['hic'], 99, -8, YEL, jit('hic', 24) + 3, i, .08)
+    if n == 'sub': t < HIT['hic'] and t >= w0('sub') and pill(img, t, w0('sub')); word(img, 'HIC!', 440, 540, 270, t, HIT['hic'], 99, -8, YEL, jit('hic', 24) + 3, i, .08)
     captions(img, t)
