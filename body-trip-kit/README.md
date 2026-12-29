@@ -1,6 +1,6 @@
 # Body Trip: series style guide and starter kit
 
-Everything needed to make the next episode look, sound and feel exactly like the last one. **Reference episode: `cavity-video/inside_a_cavity.mp4` (#8), then `fart-video/inside_a_fart.mp4` (#7, the first funny one), `brainfreeze-video/inside_a_brain_freeze.mp4` (#6), `mosquito-video/inside_a_mosquito.mp4` (#5), `pimple-video/inside_a_pimple_v2.mp4` (#4) and `sneeze-video/inside_a_sneeze_realistic.mp4` (#3).** Match them, then beat them.
+Everything needed to make the next episode look, sound and feel exactly like the last one. **Reference episode: `pepper-video/inside_the_hottest_pepper.mp4` (#9), which follows `brainfreeze-video/inside_a_brain_freeze.mp4` (#6), the one that got the views.** Also worth a look: `fart-video/inside_a_fart.mp4` (#7), `cavity-video/inside_a_cavity.mp4` (#8), `mosquito-video/inside_a_mosquito.mp4` (#5), `pimple-video/inside_a_pimple_v2.mp4` (#4), `sneeze-video/inside_a_sneeze_realistic.mp4` (#3). Match them, then beat them.
 
 | # | Episode | Folder |
 |---|---|---|
@@ -11,7 +11,24 @@ Everything needed to make the next episode look, sound and feel exactly like the
 | 6 | Inside a Brain Freeze | `brainfreeze-video/` |
 | 7 | Inside a Fart | `fart-video/` |
 | 8 | Inside a Cavity | `cavity-video/` |
-| 9 | Inside a Snore (promised at the end of #8: "Next trip: inside... a snore. Subscribe, or Grandma moves in!" The last picture is Grandma asleep in a night cap with her mouth wide open; the camera dives in and the video loops.) | `snore-video/` |
+| 9 | Inside the Hottest Pepper | `pepper-video/` |
+| 10 | Inside a Hiccup (promised at the end of #9: "Next trip: inside a hiccup. Subscribe before you get them too! Hic!") | `hiccup-video/` |
+
+## What the audience liked (read this first)
+
+- **#6 Brain Freeze did much better than #8 Cavity.** One result per video proves nothing by itself, but the two films differ in clear ways, and #9 goes back to the side that worked:
+
+| | #6 Brain Freeze (did well) | #8 Cavity (did not) |
+|---|---|---|
+| Length | 39 s | 57 s |
+| Idea | a feeling everybody has had | germs who buy a house |
+| Look | realistic close-ups of a body | cartoon characters |
+| Payoff | one huge picture (the head freezes) | many small jokes |
+| End | a twist and a tip you can use today | mostly comedy |
+
+- So: 36 to 42 seconds, one feeling everybody knows, named in the first two seconds, a real-looking body, one chain of cause and effect, 3-2-1, one huge picture, a twist ("nothing is burning"), a tip, a true story, the next trip.
+- After every upload, look at the average watch time and the second at which people leave. That is worth more than any opinion.
+- "Inside a Snore" was promised at the end of #8. It can come back later, short and in the realistic style.
 
 ## Start here
 
@@ -19,17 +36,17 @@ Everything needed to make the next episode look, sound and feel exactly like the
 bash body-trip-kit/setup.sh <work folder> pz
 ```
 
-It builds a Blender (Python) environment, a voice environment, the narrator voice model and a speech checker, and puts a working copy of the fart project (older episodes fill the gaps) in `<work folder>/pz/`, ready to adapt. It prints `READY` when everything is verified. Run it first, in the background, and write the script while it works.
+It builds a Blender (Python) environment, a voice environment, the narrator voice model and a speech checker, and puts a working copy of the pepper project (older episodes fill the gaps) in `<work folder>/pz/`, ready to adapt. It prints `READY` when everything is verified. Run it first, in the background, and write the script while it works.
 
-Before writing anything, look at the reference: make a contact sheet of the finished video (about 36 frames), look at `fart-video/stills/`, and read `README.md`, `tl.py`, `shots.json`, `comp7_shots.py`, `snd7_parts.py`, `w2.py` and two or three `g*.py` scenes in `fart-video/source/`.
+Before writing anything, look at the reference: make a contact sheet of the finished video (about 36 frames), look at `pepper-video/stills/`, and read `README.md`, `plan9.py`, `tl.py`, `comp9_shots.py`, `snd9_parts.py`, `hot.py` and two or three `r*.py` scenes in `pepper-video/source/`. The fire clips are made with `python firesim2.py wall`, `torch` and `burst`.
 
 ## The format (do not change)
 
-- Vertical 1080x1920, 30 fps, 28 to 38 seconds, one take of pure momentum.
+- Vertical 1080x1920, 30 fps, 36 to 42 seconds, one take of pure momentum.
 - **You are the character.** Second person, present tense. A tiny hero object travels through the body ("You're a speck of pollen, and you just flew up the wrong nose!"). It gets a yellow "YOU" label with an arrow in the first two seconds and stays on screen in most shots.
 - About 17 shots in 32 seconds, average under 2 seconds. Something hits, bursts, slams, snaps or zooms every 1 to 2 seconds. The camera never rests, except for one deliberate breath-hold just before the biggest moment.
 - Story shape: hook in the first line, a fast chain of cause and effect, a pressure build-up, a held breath, one huge explosion, a slow-motion payoff with a number, a "never do this" warning, a true story, then the teaser for the next trip plus subscribe. The last frames flash into the first ones so the video loops.
-- Red pill badge at the top for the first seconds: `BODY TRIP #9` (change the number in `hud.py`).
+- Red pill badge at the top for the first seconds: `BODY TRIP #10` (change the number in `hud.py`).
 - Realistic macro photography look, wet, glossy, saturated. Believable, not gory. No cartoon faces, eyes or outlines on anything. No real people; faces are sculpted and wear mirrored sunglasses.
 - Simple words. Short sentences. A 10-year-old should follow it with the sound off.
 
@@ -152,12 +169,20 @@ Before writing anything, look at the reference: make a contact sheet of the fini
 - (#8) Run the speech checker on the finished mix and read it as an automatic subtitle: a whispered one-syllable "boop" came back as a swear word. Tiny one-word lines are safer as a made sound (see `BOOPV` in `snd8_parts.py`) with the word on screen.
 - (#8) Arms and other tubes that bend to straight up: call `strands(..., carry=True)`, otherwise the tube flips and shows a gap at the elbow. Look at every joint at full size before the final frames.
 - (#8) After a late fix, set only the changed frames aside and run `render_all8.py` again: it skips frames that exist, so a new film takes about ten minutes.
+- (#9) Build the cut from the voice, not the other way round: `plan9.py` reads the spoken words and puts every hit on its word. Changing a take then takes half a minute, and nothing has to be moved by hand.
+- (#9) Record short second versions of every line early. The first script ran 47 seconds; shorter lines brought it to 42 without cutting a single idea. Take the liveliest take for the very first line.
+- (#9) Fire must be simulated, not drawn. `firesim2.py` makes three small loops, `hot.py` bends them around a head. Never squash a flame clip to make it lower: fade it instead, or it looks like lava.
+- (#9) Sparks and glowing drops: keep emission below about 1.5. Stronger ones turn pale pink instead of orange.
+- (#9) Take the giant word away after one second when the picture behind it is the payoff.
+- (#9) Look at every anatomy shot as a stranger would. A correct picture of the vocal cords could be misread, so the hiccup is now told on the face, which is also clearer and funnier.
+- (#9) In a shot that waits for something (water, then milk), move the camera closer while it waits.
 
-## Where #9 can beat #8
+## Where #10 can beat #9
 
-- Grandma is already asleep with her mouth open (`c2.py`, frames 500 and up, `gran8.py`): start inside that mouth.
-- You could be a breath of air. The soft palate and the uvula are the drum kit; let the snore be the music and everything shake to it.
-- Sound is the star: one snore that grows from a purr to a chainsaw to an earthquake, seen from inside.
-- The people who have to listen are the comedy: a husband, a dog, the neighbours, a car alarm.
-- Take care with the health part: loud snoring with pauses in breathing can be sleep apnea. Say "see a doctor" kindly, and check the facts with sources first.
-- The germs from `germ.py` still live in that mouth. They would like to sleep too.
+- The hiccup is a feeling everybody knows, and nobody can stop watching somebody who has it. Keep the recipe above.
+- You could be the breath that gets caught: the diaphragm jerks, you are sucked in, and two folds slam shut in front of you. Tell the slam with a door, a gate or the face, see the note about anatomy shots.
+- The rhythm is the gift: a hiccup every few seconds, always at the worst moment, each one bigger. Let the narrator get them too.
+- One huge picture: the hiccup that shakes everything.
+- Tip and twist: check with sources which home remedies have any evidence, and say honestly that nobody knows for sure what hiccups are good for. The longest attack on record lasted for decades: check the number and the name with sources first.
+- Hiccups that last longer than two days are a reason to see a doctor.
+- `r16.py` already has the face that hiccups.
