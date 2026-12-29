@@ -1,6 +1,6 @@
 # Body Trip: series style guide and starter kit
 
-Everything needed to make the next episode look, sound and feel exactly like the last one. **Reference episode: `pepper-video/inside_the_hottest_pepper.mp4` (#9), which follows `brainfreeze-video/inside_a_brain_freeze.mp4` (#6), the one that got the views.** Also worth a look: `fart-video/inside_a_fart.mp4` (#7), `cavity-video/inside_a_cavity.mp4` (#8), `mosquito-video/inside_a_mosquito.mp4` (#5), `pimple-video/inside_a_pimple_v2.mp4` (#4), `sneeze-video/inside_a_sneeze_realistic.mp4` (#3). Match them, then beat them.
+Everything needed to make the next episode look, sound and feel exactly like the last one. **Reference episode: `hiccup-video/inside_a_hiccup.mp4` (#10), which follows `brainfreeze-video/inside_a_brain_freeze.mp4` (#6), the one that got the views.** Also worth a look: `pepper-video/inside_the_hottest_pepper.mp4` (#9), `fart-video/inside_a_fart.mp4` (#7), `cavity-video/inside_a_cavity.mp4` (#8), `mosquito-video/inside_a_mosquito.mp4` (#5), `pimple-video/inside_a_pimple_v2.mp4` (#4), `sneeze-video/inside_a_sneeze_realistic.mp4` (#3). Match them, then beat them.
 
 | # | Episode | Folder |
 |---|---|---|
@@ -12,7 +12,8 @@ Everything needed to make the next episode look, sound and feel exactly like the
 | 7 | Inside a Fart | `fart-video/` |
 | 8 | Inside a Cavity | `cavity-video/` |
 | 9 | Inside the Hottest Pepper | `pepper-video/` |
-| 10 | Inside a Hiccup (promised at the end of #9: "Next trip: inside a hiccup. Subscribe before you get them too! Hic!") | `hiccup-video/` |
+| 10 | Inside a Hiccup | `hiccup-video/` |
+| 11 | Inside a Yawn (promised at the end of #10: "Next trip: inside a yawn! Subscribe, before you catch it!") | `yawn-video/` |
 
 ## What the audience liked (read this first)
 
@@ -36,9 +37,9 @@ Everything needed to make the next episode look, sound and feel exactly like the
 bash body-trip-kit/setup.sh <work folder> pz
 ```
 
-It builds a Blender (Python) environment, a voice environment, the narrator voice model and a speech checker, and puts a working copy of the pepper project (older episodes fill the gaps) in `<work folder>/pz/`, ready to adapt. It prints `READY` when everything is verified. Run it first, in the background, and write the script while it works.
+It builds a Blender (Python) environment, a voice environment, the narrator voice model and a speech checker, and puts a working copy of the hiccup project (older episodes fill the gaps) in `<work folder>/pz/`, ready to adapt. It prints `READY` when everything is verified. Run it first, in the background, and write the script while it works.
 
-Before writing anything, look at the reference: make a contact sheet of the finished video (about 36 frames), look at `pepper-video/stills/`, and read `README.md`, `plan9.py`, `tl.py`, `comp9_shots.py`, `snd9_parts.py`, `hot.py` and two or three `r*.py` scenes in `pepper-video/source/`. The fire clips are made with `python firesim2.py wall`, `torch` and `burst`.
+Before writing anything, look at the reference: make a contact sheet of the finished video (about 36 frames), look at `hiccup-video/stills/`, and read `README.md`, `plan10.py`, `tl.py`, `comp10_shots.py`, `snd10_parts.py`, `air.py` and two or three `h*.py` scenes in `hiccup-video/source/`. If you need fire, make the clips with `python firesim2.py wall`, `torch` and `burst`.
 
 ## The format (do not change)
 
@@ -46,7 +47,7 @@ Before writing anything, look at the reference: make a contact sheet of the fini
 - **You are the character.** Second person, present tense. A tiny hero object travels through the body ("You're a speck of pollen, and you just flew up the wrong nose!"). It gets a yellow "YOU" label with an arrow in the first two seconds and stays on screen in most shots.
 - About 17 shots in 32 seconds, average under 2 seconds. Something hits, bursts, slams, snaps or zooms every 1 to 2 seconds. The camera never rests, except for one deliberate breath-hold just before the biggest moment.
 - Story shape: hook in the first line, a fast chain of cause and effect, a pressure build-up, a held breath, one huge explosion, a slow-motion payoff with a number, a "never do this" warning, a true story, then the teaser for the next trip plus subscribe. The last frames flash into the first ones so the video loops.
-- Red pill badge at the top for the first seconds: `BODY TRIP #10` (change the number in `hud.py`).
+- Red pill badge at the top for the first seconds: `BODY TRIP #11` (change the number in `hud.py`).
 - Realistic macro photography look, wet, glossy, saturated. Believable, not gory. No cartoon faces, eyes or outlines on anything. No real people; faces are sculpted and wear mirrored sunglasses.
 - Simple words. Short sentences. A 10-year-old should follow it with the sound off.
 
@@ -179,12 +180,20 @@ Before writing anything, look at the reference: make a contact sheet of the fini
 - (#9) Look at every anatomy shot as a stranger would. A correct picture of the vocal cords could be misread, so the hiccup is now told on the face, which is also clearer and funnier.
 - (#9) In a shot that waits for something (water, then milk), move the camera closer while it waits.
 
-## Where #10 can beat #9
+- (#10) `mkchoice10.py rel` writes an empty timeline on the very first run, so `build_audio10.sh` works from nothing as soon as the takes are scored.
+- (#10) `onscreen()` in `air.py` puts a thing at a fixed place on the screen in front of a moving camera. Use it for the hero in every shot where the hero only watches: twice he had silently floated out of the picture.
+- (#10) Faces come from `mkf.py`: one line of numbers per face (puffed cheeks, five steps of a yawn), sculpted once and kept as a file. Make the box bigger for puffed cheeks, or they are cut open. Never pinch the lips between two puffed cheeks: that shape can be misread.
+- (#10) Clear glasses of water look milky with much body colour: keep `body` near .2 and make the mixed colour a strong blue.
+- (#10) In a red tunnel, pale and pink rings along the wall give speed and depth that wall texture alone does not.
+- (#10) A ride out of the body needs somewhere to arrive: end it in a bright sky, reached before the cut, not a small light at the end.
+- (#10) Hiccup sounds: record "Oh no! Hic! Hic!" as one line and cut the single hics out with `a` and `b`. "Hic!" alone drifts to another voice.
 
-- The hiccup is a feeling everybody knows, and nobody can stop watching somebody who has it. Keep the recipe above.
-- You could be the breath that gets caught: the diaphragm jerks, you are sucked in, and two folds slam shut in front of you. Tell the slam with a door, a gate or the face, see the note about anatomy shots.
-- The rhythm is the gift: a hiccup every few seconds, always at the worst moment, each one bigger. Let the narrator get them too.
-- One huge picture: the hiccup that shakes everything.
-- Tip and twist: check with sources which home remedies have any evidence, and say honestly that nobody knows for sure what hiccups are good for. The longest attack on record lasted for decades: check the number and the name with sources first.
-- Hiccups that last longer than two days are a reason to see a doctor.
-- `r16.py` already has the face that hiccups.
+## Where #11 can beat #10
+
+- A yawn spreads: people yawn when they see, hear or even read about one. Say it in the first two seconds ("Try to watch this without yawning") and count the viewers who failed. No other episode has a built-in challenge for the comments.
+- You could again be a breath of air: the jaw drops, a huge slow breath pulls you in, the ears pop, the lungs stretch, the eyes water, and out you go into the next person, who then yawns too. That is a chain across faces, a bus, a city, a zoo.
+- One huge picture: a yawn that travels around the whole Earth.
+- Honest twist, to check with sources first: nobody is sure why we yawn. Cooling the brain and waking up are ideas, not facts, and "you need more oxygen" was tested and did not hold up.
+- Many animals yawn too, and some dogs seem to catch yawns from people. Check before using it.
+- `h16.py` already has the face that yawns (`yw1` to `yw4` in `mkf.py`), and `yawnsnd()` in `snd10_parts.py` has a yawn sound.
+- Slow is the danger: a yawn is long. Keep the cuts fast and let only one yawn play in full length, at the big moment.

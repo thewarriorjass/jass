@@ -38,7 +38,7 @@ def build(s):
         elif B:
             L,E_,op=jump(q,1.35); p.face(f,'open'); eul=tuple(E_+[-.10,0,0]); loc=tuple(L+[0,0,1.6*math.sin(min(q*2.6,math.pi))]); sc=1.; W_=(C2-C1)/FPS; cp=np.array([kf(q,(0,-1.),(W_,3.2)),kf(q,(0,-14.),(.14,-33.),(W_,-29.)),kf(q,(0,-4.),(.14,-10.),(W_,-8.))]); lk=np.array([0,-3.,kf(q,(0,-1.),(.14,-3.2),(W_,-2.6))]); rl=.10*math.exp(-q*3)+.04*math.sin(q*3); amp=.03+1.1*math.exp(-q*4.); le=kf(q,(0,30),(.12,27),(W_,28)); fd=float(np.linalg.norm(cp-np.array([0,-3.,-1.])))
         else:
-            hb=max(u-HAT,0); wh=.35*math.exp(-hb*8)*math.cos(hb*22)*(u>=HAT); p.face(f,'shut'); eul=(.02+.05*wh,.03*math.sin(u*1.8),.08*math.sin(u*1.4)); loc=(0,0,-.8*wh); sc=1.; W_=(N-C2)/FPS; cp=np.array([kf(u,(0,2.6),(W_,.4)),kf(u,(0,-27.),(HAT,-26.),(W_,-22.5)),kf(u,(0,-6.),(W_,-1.))]); lk=np.array([0,0,kf(u,(0,-2.8),(HAT,-1.),(W_,-.6))]); rl=.02*math.sin(u); amp=.02+.18*math.exp(-hb*7)*(u>=HAT); le=32; fd=float(np.linalg.norm(cp-np.array([0,-1.,2.])))
+            hb=max(u-HAT,0); wh=.35*math.exp(-hb*8)*math.cos(hb*22)*(u>=HAT); p.face(f,'shut'); eul=(.02+.05*wh,.03*math.sin(u*1.8),.08*math.sin(u*1.4)); loc=(0,0,-.8*wh); sc=1.; W_=(N-C2)/FPS; cp=np.array([kf(u,(0,2.6),(W_,.4)),kf(u,(0,-27.),(HAT,-26.),(W_,-22.5)),kf(u,(0,-6.),(W_,-1.))]); lk=np.array([0,0,kf(u,(0,-2.8),(HAT,.6),(W_,1.0))]); rl=.02*math.sin(u); amp=.02+.18*math.exp(-hb*7)*(u>=HAT); le=32; fd=float(np.linalg.norm(cp-np.array([0,-1.,2.])))
         key(p.g,f,loc,eul=eul,scale=sc); sh=shk(t,amp,13); key(c,f,cp+sh,lk+sh*.4,roll=rl,up=(0,0,1)); keyv(c.data,'lens',f,le); keyv(c.data.dof,'focus_distance',f,fd)
         for i,((o,hh),x) in enumerate(zip(HO,P0)):
             if A: P=x+np.array([0,0,.04*abs(math.sin(t*31+i))*(t/BZ)**3]); e=(0,0,0)
@@ -53,7 +53,7 @@ def build(s):
             if A: P=x+np.array([v*t,0,0]); e=(0,0,0 if v>0 else math.pi)
             else: a=min(q,1.35*1.+.05*i); k=(24+1.3*i); LT=2*k/G_; a=min(q,LT); z=k*a-.5*G_*a*a; P=x+np.array([v*BZ+.0,-vv*.10*a,z]); e=(w*a*(a<LT)*1.2,w*a*(a<LT),0 if v>0 else math.pi)
             key(e_,f,P,eul=e)
-        sub=[1,1,1]; keyv(LL[0].data,'energy',f,1500*(1-.45*(t/BZ if A else 0))); hp=np.array([4.1+.3*math.sin(t*3),-6,-3.+.4*math.sin(t*4)]) if A else (np.array([3.6+5*q,-7-5*q,-3+14*q]) if B else np.array([-4.6+.3*math.sin(t*2),-6.,4.5-1.*u+.4*math.sin(t*3)])); h.put(f,hp,.85,eul=(t,t,0),cam=cp)
+        sub=[1,1,1]; keyv(LL[0].data,'energy',f,1500*(1-.45*(t/BZ if A else 0))); hp=onscreen(cp,lk,le,.66+.05*math.sin(t*3),.02+.03*math.sin(t*4),14.) if A else (np.array([3.6+5*q,-7-5*q,-3+14*q]) if B else onscreen(cp,lk,le,-.64+.05*math.sin(t*2),.22+.03*math.sin(t*3),16.)); h.put(f,hp,.85,eul=(t,t,0),cam=cp)
     def upd(f):
         t=f/FPS; A=f<C1; C=f>=C2; q=max(t-BZ,0)
         p.red((-9.5+18.5*float(ss(-.02,.95,t/BZ))) if A else (12 if not C else -20),k=.80 if A else .55*math.exp(-q*1.2) if not C else 0.,hot=.0); h.shape(t,wob=.09); h.blow(t); s.frame_set(f); cp=np.array(c.location); on=not A and not C; R=3+34*(1-math.exp(-q*2.6)); P=np.stack([R*(.8+.4*dr/1.2)*np.cos(aa),-6+R*.55*np.sin(aa),GZ+.6+3.*q*np.abs(np.sin(aa*7+dr*9))],1); points('dst',P,dr*(1+2.2*q)*on*max(0,1-q/1.7)*(np.linalg.norm(P-cp,axis=1)>5)+1e-5,dm); P=d0+dv*q-np.array([0,0,15.])*q*q; points('deb',P,rr*(not A)*(P[:,2]>GZ)*(np.linalg.norm(P-cp,axis=1)>5)+1e-5,rk,vel=(dv-np.array([0,0,30.])*q)/FPS*(not A))

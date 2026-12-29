@@ -2,12 +2,13 @@
 # One-command workshop for the Body Trip videos (Linux, Python 3.13, CPU only, ~13 GB of disk, a few minutes).
 #   bash body-trip-kit/setup.sh <work folder> <short project name>       e.g.  setup.sh "$SCRATCH" pz
 # Result: <work>/venv (Blender as a Python module + picture and sound tools), <work>/ttsv + <work>/tts (narrator voice and
-# speech checker), and <work>/<name>/ holding a working copy of the pepper project (older episodes fill the gaps) to adapt. Safe to run again.
+# speech checker), and <work>/<name>/ holding a working copy of the hiccup project (older episodes fill the gaps) to adapt. Safe to run again.
 set -u
 KIT="$(cd "$(dirname "$0")" && pwd)"; REPO="$(dirname "$KIT")"; W="$(mkdir -p "$1" && cd "$1" && pwd)"; N="${2:-pz}"; PY=$(command -v python3.13 || command -v python3)
 mkdir -p "$W/$N/tex" "$W/$N/takes" "$W/$N/aud" "$W/$N/fin" "$W/$N/out" "$W/$N/deliver" "$W/tts/raw_voice" "$W/tts/raw_check" "$W/tts/cbm" "$W/tts/whm" "$W/log"
 cp -n "$KIT/Anton.ttf" "$REPO"/sneeze-video/source/{core,hud,audio,blib}.py "$W/"
-cp -n "$REPO"/pepper-video/source/*.{py,sh,json,txt} "$W/$N/"   # newest episode first, everything below only fills the gaps
+cp -n "$REPO"/hiccup-video/source/*.{py,sh,json,txt} "$W/$N/"   # newest episode first, everything below only fills the gaps
+cp -n "$REPO"/pepper-video/source/*.{py,sh,json,txt} "$W/$N/"
 cp -n "$REPO"/cavity-video/source/*.{py,sh,json,txt} "$W/$N/"
 cp -n "$REPO"/fart-video/source/*.{py,sh,json,txt} "$W/$N/"
 cp -n "$REPO"/brainfreeze-video/source/*.{py,sh,json,txt} "$W/$N/"

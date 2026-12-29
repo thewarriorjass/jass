@@ -14,18 +14,18 @@ def draw_count(img, t, i):
     """the hiccup counter: comes in with the slam, gets kicked at every hiccup, flies off with the big one; back for the man with 68 years of them"""
     a0, a1 = HIT['slam'] - .02, HIT['boom'] + .55; m0, m1 = T('man') + .10, T('doc') - .02; q = rng(i, 3)
     if m0 <= t < m1:
-        s = t - m0; hp_ = [x for x in HIT['hops'] if x <= t]; k = np.exp(-(t - hp_[-1]) * 8) if hp_ else 0.; u = float(np.clip((t - HIT['hops'][0]) / max(.1, HIT['hops'][-1] - HIT['hops'][0]), 0, 1)); v = 5 + 9994 * u ** 1.6 if u > 0 else 4; g = counter(v, t, k, 1.); hud.paste(img, g, 205 + q.normal(0, 7 * u + 6 * k), 1300 + q.normal(0, 7 * u + 6 * k), .98 * hud.pop(s, .2, .3) * (1 + .12 * k), 1., q.normal(0, 2 * u + 2 * k)); return
+        s = t - m0; hp_ = [x for x in HIT['hops'] if x <= t]; k = np.exp(-(t - hp_[-1]) * 8) if hp_ else 0.; u = float(np.clip((t - HIT['hops'][0]) / max(.1, HIT['hops'][-1] - HIT['hops'][0]), 0, 1)); v = 5 + 9994 * u ** 1.6 if u > 0 else 4; g = counter(v, t, k, float(0 < u < 1)); hud.paste(img, g, 205 + q.normal(0, 7 * u + 6 * k), 1190 + q.normal(0, 7 * u + 6 * k), .98 * hud.pop(s, .2, .3) * (1 + .12 * k), 1., q.normal(0, 2 * u + 2 * k)); return
     if not a0 <= t < a1 or HUSH <= t < HIT['boom']: return
     v = 0.; k = 0.
     for x, n_ in HICS:
         if t >= x: v = n_ - 1 + float(ss(0, .12, t - x)); k = np.exp(-(t - x) * 7)
-    e = t - HIT['boom']; x, y, r, sc = 205 + q.normal(0, 10 * k), 1300 + q.normal(0, 10 * k), q.normal(0, 3 * k), .98 * hud.pop(t - a0, .16, .3) * (1 + .22 * k)
+    e = t - HIT['boom']; x, y, r, sc = 205 + q.normal(0, 10 * k), 1190 + q.normal(0, 10 * k), q.normal(0, 3 * k), .98 * hud.pop(t - a0, .16, .3) * (1 + .22 * k)
     if e > .10: e -= .10; x -= 1500 * e; y += -2700 * e + 5200 * e * e; r -= 900 * e; sc *= 1 + 1.4 * e
     hud.paste(img, counter(v, t, k), x, y, sc, 1., r)
 
 
 #=====
-CAPS_Y = dict(hold=300, boom=300, why=300, tip=300, man=300)
+CAPS_Y = dict(open=425, hold=300, boom=300, tip=300, man=300, why=1190)
 def CAPY(t): return CAPS_Y.get(shot(min(int(t * FPS + 1e-6), NF - 1))[0], 330)
 def hp(d, f, dflt=(540, 960, 120, 5)): X = TR.get(d); return X[int(np.clip(f, 0, len(X) - 1))] if X and X[int(np.clip(f, 0, len(X) - 1))] else dflt
 
@@ -113,14 +113,14 @@ def overlay(img, i, t, n, k, K, q):
         W3 = [w0('n3', T('hold') + .02), w0('n2', T('hold') + .6), w0('n1', T('hold') + 1.2), 99]
         for j_, dg in enumerate('321'):
             if W3[j_] <= t < W3[j_ + 1]: q_ = t - W3[j_]; hud.paste(img, T_((dg,), 560, .08, (YEL, ORA, RED)[j_]), 640, 1530, (1 + 1.0 * max(0, 1 - q_ / .10) ** 2) * (1 + .10 * q_), min(1, .3 + q_ / .06), (-5, 4, -3)[j_])
-    if n == 'boom': word(img, 'HIC!', 640, 540, 380, t, HIT['boom'], 99, -7, YEL, jit('boom', 28) + 4, i, .10)
-    if n == 'why': word(img, 'NOBODY', 300, 540, 1480, t, w0('nob'), 99, -4, WHT, jw('nob', 10), i, .10); word(img, 'KNOWS!', 330, 540, 1730, t, w0('nob') + .26, 99, -4, YEL, 1, i, .10)
-    if n == 'tip': word(img, 'ICE WATER!', 250, 540, 1610, t, HIT['ice'], w0('prom') - .04, -6, CYA, jit('ice', 16) + 1, i, .09); word(img, 'NO PROMISES!', 205, 540, 1610, t, w0('prom'), 99, 4, YEL, jw('prom', 8), i, .10)
+    if n == 'boom': word(img, 'HIC!', 560, 560, 1600, t, HIT['boom'], 99, -7, YEL, jit('boom', 28) + 4, i, .10)
+    if n == 'why': word(img, 'NOBODY', 270, 540, 1470, t, w0('nob'), 99, -4, WHT, jw('nob', 10), i, .10); word(img, 'KNOWS!', 300, 540, 1745, t, w0('nob') + .26, 99, -4, YEL, 1, i, .10)
+    if n == 'tip': word(img, 'ICE WATER!', 212, 540, 1610, t, HIT['ice'], w0('prom') - .04, -6, CYA, jit('ice', 16) + 1, i, .09); word(img, 'NO PROMISES!', 180, 540, 1610, t, w0('prom'), 99, 4, YEL, jw('prom', 8), i, .10)
     if n == 'free': you(img, X[0], X[1], X[2], q, HIT['opens'] - T('free') + .10, w0('free') - T('free') + .25, SIDE('free'), 1); word(img, 'BYE BYE!', 290, 540, 1600, t, w0('bye'), 99, -5, YEL, 5, i, .10)
     if n == 'man':
-        H0, H1 = HIT['hops'][0], HIT['hops'][-1]; u = float(np.clip((t - H0) / max(.1, H1 - H0), 0, 1)); stamp(img, 'TRUE STORY', 700, 1300, t, T('man') + .20, YEL, 120, 7); word(img, str(int(round(1922 + 68 * u))), 420, 560, 1640, t, T('man') + .12, 99, -4, WHT if u < 1 else RED, 5 * (0 < u < 1), i, .10)
+        H0, H1 = HIT['hops'][0], HIT['hops'][-1]; u = float(np.clip((t - H0) / max(.1, H1 - H0), 0, 1)); stamp(img, 'TRUE STORY', 560, 1440, t, T('man') + .20, YEL, 130, 5); word(img, str(int(round(1922 + 68 * u))), 330, 520, 1690, t, T('man') + .12, 99, -4, WHT if u < 1 else RED, 5 * (0 < u < 1), i, .10)
     if n == 'doc':
         word(img, 'DAY 1', 300, 540, 1600, t, T('doc') + .20, w0('two', T('doc') + .75), -5, YEL, 2, i, .10); word(img, 'DAY 2', 340, 540, 1600, t, w0('two', T('doc') + .75), HIT['doc'] - .02, 5, ORA, 3, i, .10); word(img, 'DOCTOR!', 300, 520, 1630, t, HIT['doc'], 99, -5, RED, jit('doc', 14), i, .09)
     if n == 'next': word(img, 'A YAWN!', 330, 545, 1600, t, HIT['yawn'] - .02, 99, -5, YEL, jit('yawn', 8) + 1, i, .12)
-    if n == 'sub': t < HIT['hic'] and t >= w0('sub') and pill(img, t, w0('sub')); word(img, 'HIC!', 440, 540, 330, t, HIT['hic'], 99, -8, YEL, jit('hic', 24) + 3, i, .08)
+    if n == 'sub': t < HIT['hic'] and t >= w0('sub') and pill(img, t, w0('sub')); word(img, 'HIC!', 440, 560, 1580, t, HIT['hic'], 99, -8, YEL, jit('hic', 24) + 3, i, .08)
     captions(img, t)

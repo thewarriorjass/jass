@@ -46,3 +46,6 @@ def boxm(name,mat,sz=(1,1,1),bev=.0):
     me=D.meshes.new(name); x,y,z=[q/2 for q in sz]; me.from_pydata([(-x,-y,-z),(x,-y,-z),(x,y,-z),(-x,y,-z),(-x,-y,z),(x,-y,z),(x,y,z),(-x,y,z)],[],[(0,3,2,1),(4,5,6,7),(0,1,5,4),(1,2,6,5),(2,3,7,6),(3,0,4,7)]); me.materials.append(mat); o=link(D.objects.new(name,me))
     if bev: b=o.modifiers.new('b','BEVEL'); b.width=bev; b.segments=3
     return o
+def onscreen(cp,tg,lens,u,v,dist):
+    """the point that is seen at u,v (-1..1 across and up the picture), dist in front of the camera"""
+    cp,tg=np.array(cp,float),np.array(tg,float); F=tg-cp; F/=np.linalg.norm(F); R=np.cross(F,[0,0,1.]); R/=np.linalg.norm(R); U=np.cross(R,F); k=18./lens*dist; return cp+F*dist+R*u*k*9/16+U*v*k
