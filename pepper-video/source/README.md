@@ -11,13 +11,13 @@ The recipe is the one of #6 (Brain Freeze), which did better than #8 (Cavity): o
 - `firesim2.py` -> `hot.py`: a small 2D fire simulator makes three clips (`python firesim2.py wall`, `torch`, `burst`, a few minutes each); `hot.py` puts them on curved sheets around things (crowns, jets, walls) and holds the pepper, the hot drops and the heat alarms.
 - `r1.py` ... `r16.py`: one file per scene. `r8.py` is the big one: the countdown, the head on fire and the calm face. `r16.py` is the hiccup.
 - `comp9_shots.py` + `mk_comp9.py` -> `comp9.py`: colour, shakes, flames at the screen edge, hot-air shimmer, words, captions. `tank9.py`: the thermometer. `snd9_parts.py` + `mk_snd9.py` -> `snd9.py`: all sound effects and music.
-- `proj9.py`: finds "you" on screen for the label. `render_all9.py`: writes the finished frames. `final9q.sh` + `final_list9.txt`: the render queue, can be stopped and started again.
+- `proj9.py`: finds "you" on screen for the label. `render_all9.py`: writes the finished frames; `render_all9b.py` does the same and also lists missing pictures (four times faster than `need9.py`). `final9q.sh` + `final_list9.txt`: the render queue, can be stopped and started again.
 - `flash.py`, `verify2.py`, `asr2.py`, `need9.py`: the checks. `pw9.py`, `thumb9.py`, `thq9.sh`: the thumbnails.
 
 ## Order of work
 1. Script, voice takes, `build_audio9.sh`.
 2. Stills (`st.sh`), moving drafts (`draft9.sh`), sheets of finished frames (`sheet9.sh`), rough cut (`rough9.sh`), flash check. Only then the final frames.
-3. `final9q.sh 4 f`, `need9.py`, `render_all9.py`, `encode9.sh`, checks, `deliver9.sh`.
+3. `final9q.sh 4 f`, `chain9b.sh` (frames, film, checks, thumbnail pictures), `deliver9.sh`.
 
 ## Not in the folder
 The narrator recording that the voice is modelled on, the downloaded tools, the fire clips and the rendered frames.

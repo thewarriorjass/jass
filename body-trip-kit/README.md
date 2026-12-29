@@ -90,6 +90,8 @@ Before writing anything, look at the reference: make a contact sheet of the fini
 
 ## Lessons that cost time
 
+- **Look at the finished hook in steps of 4 frames (`fsheet.py`), not only at one picture per shot.** In #9 this caught a title that stayed on screen under the next two captions, and a "YOU" arrow that jumped from side to side. Rules now: a giant word ends before the next caption starts, a label stays on one side for the whole shot, and frame 0 already shows the first words and the arrow.
+- **Do not touch the finished frames while the film is being encoded:** the file comes out cut short without a clear error. Check the frame count (`verify2.py`) of the very file you send.
 - 4 processor cores, 16 GB, no graphics card. Four single-thread render jobs run well together; more than two heavy tests on top of them runs out of memory and the system kills something. Budget 10 to 45 s per frame per job, about 900 frames: two hours or more for the final frames. Lock story, voice and timing first, test with small stills (`tt2.sh TAG shot:frame ...`), then render everything in one restartable queue (`final3.sh`) that skips finished frames.
 - Start long jobs with `setsid nohup ... &` and a log file. Do not wait on them with `pgrep -f`: it finds itself.
 - Never overwrite or delete: write new versions to new folder names and point `tl.py` at them.

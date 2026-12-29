@@ -46,6 +46,7 @@ def hp(d, f, dflt=(540, 960, 120, 5)): X = TR.get(d); return X[int(np.clip(f, 0,
 
 GR = {'open': dict(sat=1.14, con=.30), 'bite': dict(sat=1.14, con=.32), 'key': dict(sat=1.14, con=.32), 'fire': dict(sat=1.18, con=.36), 'milk': dict(sat=1.20, con=.36), 'wave': dict(sat=1.14, con=.28), 'champ': dict(sat=1.18, con=.34), 'thund': dict(sat=1.18, con=.36)}
 w0 = lambda e, d=99: EV.get(e, d)
+SIDE = lru_cache(None)(lambda n: (lambda i: (lambda s_: 1 if hp(s_[1], s_[2] + 8)[0] < 540 else -1)(shot(i)))(int(T(n) * FPS + 2)))      # a label stays on one side for the whole shot
 
 
 def frame(i, ui=True):
@@ -136,11 +137,11 @@ def overlay(img, i, t, n, k, K, q):
     draw_tank(img, t, i)
     if t < T('bite') - .02: hud.badge(img, t)
     if n == 'open':
-        a_, b_ = w0('hot1', 1.), w0('hot2', 1.5); e_ = w0('here', b_ + 1.); you(img, X[0], X[1], X[2], q, .05, a_ - .04, 1 if X[0] < 540 else -1, 1, by_=1500); word(img, 'HOTTEST', 220, 540, 400, t, a_, e_, -4, WHT, 3, i, .10); word(img, 'PEPPER!', 270, 540, 640, t, b_, e_, -4, RED, 5, i, .10)
+        a_, b_ = w0('hot1', 1.), w0('hot2', 1.5); e_ = w0('andh', b_ + .8) - .02; you(img, X[0], X[1], X[2], q, -.30, a_ - .04, -1, 1, by_=1500); word(img, 'ON EARTH!', 235, 560, 1610, t, w0('earth', b_ + .4), e_ + .10, -6, YEL, 5, i, .10); word(img, 'HOTTEST', 220, 540, 400, t, a_, e_, -4, WHT, 3, i, .10); word(img, 'PEPPER!', 270, 540, 640, t, b_, e_, -4, RED, 5, i, .10)
         word(img, 'CHOMP!', 270, 540, 1620, t, HIT['gape'] + .04, 99, -6, YEL, 6, i, .10)
     if n == 'bite': word(img, 'CRUNCH!', 300, 560, 1500, t, HIT['crunch'], 99, -7, YEL, jit('crunch', 18) + 2, i, .09)
     if n == 'splat': word(img, 'SPLAT!', 310, 560, 1540, t, HIT['land'], HIT['land'] + .95, -7, ORA, jit('land', 16), i, .10); word(img, 'HEAT ALARMS!', 164, 580, 1590, t, w0('alm'), 99, -4, RED, jw('alm', 10) + 2, i, .10)
-    if n == 'key': X_ = X; t < HIT['key'] - .06 and you(img, X[0], X[1], X[2], q, .06, 9, 1 if X[0] < 540 else -1, 1); word(img, 'CLICK!', 320, 580, 1540, t, HIT['key'], 99, -7, YEL, jit('key', 16), i, .09)
+    if n == 'key': X_ = X; t < HIT['key'] - .06 and you(img, X[0], X[1], X[2], q, .06, 9, SIDE('key'), 1); word(img, 'CLICK!', 320, 580, 1540, t, HIT['key'], 99, -7, YEL, jit('key', 16), i, .09)
     if n == 'alarm':
         for j, (x_, y_, s_, r_) in enumerate(((760, 720, 150, 9), (420, 1010, 180, -8), (690, 1330, 220, 6), (480, 1610, 270, -6))): word(img, 'BEEP!', s_, x_, y_, t, HIT['go'] + .10 + .20 * j, 99, r_, (YEL, ORA, YEL, RED)[j], 6, i, .09)
     if n == 'nerve':
@@ -160,7 +161,7 @@ def overlay(img, i, t, n, k, K, q):
         a = t - w0('water')
         if 0 <= a and t < HIT['slam']: word(img, 'WATER?', 250, 540, 1600, t, w0('water') - .02, 99, -5, BLU, 2, i, .10); u = float(np.clip((a - .12) / .16, 0, 1)); u > 0 and [cv2.line(img, (250, 700), (int(250 + 580 * min(1, u * 2)), int(700 + 640 * min(1, u * 2))), c_, w_, cv2.LINE_AA) for c_, w_ in (((.05, .01, .02), 74), ((1., .10, .06), 50))]; u > .5 and [cv2.line(img, (830, 700), (int(830 - 580 * (u - .5) * 2), int(700 + 640 * (u - .5) * 2)), c_, w_, cv2.LINE_AA) for c_, w_ in (((.05, .01, .02), 74), ((1., .10, .06), 50))]
         word(img, 'MILK!', 430, 540, 1600, t, HIT['slam'], 99, -6, WHT, jit('slam', 18) + 1, i, .09)
-    if n == 'wave': t < HIT['wash'] - .02 and you(img, X[0], X[1], X[2], q, .05, 9, 1 if X[0] < 540 else -1, 1); word(img, 'BYE BYE!', 260, 540, 1590, t, w0('bye', HIT['wash']), 99, -5, YEL, 5, i, .10)
+    if n == 'wave': t < HIT['wash'] - .02 and you(img, X[0], X[1], X[2], q, .05, 9, 1, 1); word(img, 'BYE BYE!', 260, 540, 1590, t, w0('bye', HIT['wash']), 99, -5, YEL, 5, i, .10)
     if n == 'champ': stamp(img, 'TRUE STORY', 540, 1640, t, T('champ') + .22, YEL, 170, -6)
     if n == 'thund': word(img, 'KA-BOOM!', 252, 540, 1610, t, HIT['thun'], 99, -6, YEL, jit('thun', 22) + 4, i, .09)
     if n == 'nope': word(img, 'NOPE.', 380, 540, 1600, t, w0('dont', T('nope') + .7), 99, -5, YEL, jw('dont', 10), i, .10)
