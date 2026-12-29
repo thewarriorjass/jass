@@ -99,7 +99,7 @@ def frame(i, ui=True):
     if n == 'bite' and on('crunch'): lines(img, i, 46, (1, .55, .30), .45 * dec('crunch', 3), 540, 900, 300)
     if n == 'splat': lines(img, i, 40, (1, .75, .40), .45 * dec('land', 3.2), 540, 1000, 330)
     if n == 'key' and on('key'): lines(img, i, 40, (1, .9, .55), .50 * dec('key', 3.4), 540, 940, 330)
-    if n == 'alarm': img = vig(img, (1., .02, .02), .26, .55)
+    if n == 'alarm': img = vig(img, (.30, .0, .03), .42, .62)
     if n == 'nerve' and on('zap'): lightning(img, i, (540, 1000), 3, .42 * np.exp(-aft('zap') * 1.5), (420, 950), (1., .42, .06), 5); lines(img, i, 34, (1, .7, .35), .36 * dec('zap', 3), 540, 900, 330)
     if n == 'race' and not on('arr'): lines(img, i, 36, (1, .80, .55), .30, 540, 900, 380)
     if n == 'race' and on('burn'): lines(img, i, 40, (1, .55, .2), .40 * dec('burn', 3), 540, 940, 330)
