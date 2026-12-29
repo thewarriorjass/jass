@@ -25,7 +25,7 @@ def draw_count(img, t, i):
 
 
 #=====
-CAPS_Y = dict(open=330, hold=300, boom=300, tip=300, man=300, why=1190)
+CAPS_Y = dict(open=425, hold=300, boom=300, tip=300, man=300, why=1190)
 def CAPY(t): return CAPS_Y.get(shot(min(int(t * FPS + 1e-6), NF - 1))[0], 330)
 @lru_cache(1)
 def sodatex():
@@ -43,7 +43,7 @@ def dive(img, u, hole, i):
 def hp(d, f, dflt=(540, 960, 120, 5)): X = TR.get(d); return X[int(np.clip(f, 0, len(X) - 1))] if X and X[int(np.clip(f, 0, len(X) - 1))] else dflt
 
 
-GR = {'open': dict(sat=1.16, con=.30), 'belly': dict(sat=1.14, con=.30), 'zap': dict(sat=1.16, con=.32), 'boom': dict(sat=1.18, con=.32), 'tip': dict(sat=1.24, con=.42), 'man': dict(sat=1.16, con=.32), 'doc': dict(sat=1.18, con=.34), 'suck': dict(sat=1.14, con=.28), 'free': dict(sat=1.16, con=.30)}
+GR = {'open': dict(sat=1.16, con=.30), 'belly': dict(sat=1.14, con=.30), 'zap': dict(sat=1.16, con=.32), 'boom': dict(sat=1.18, con=.32), 'tip': dict(sat=1.10, con=.32), 'man': dict(sat=1.16, con=.32), 'doc': dict(sat=1.18, con=.34), 'suck': dict(sat=1.14, con=.28), 'free': dict(sat=1.16, con=.30)}
 w0 = lambda e, d=99: EV.get(e, d)
 SIDE = lru_cache(None)(lambda n: (lambda i: (lambda s_: 1 if hp(s_[1], s_[2] + 8)[0] < 540 else -1)(shot(i)))(int(T(n) * FPS + 2)))      # a label stays on one side for the whole shot
 
@@ -71,7 +71,7 @@ def frame(i, ui=True):
         if t >= HUSH: z += .07 * float(ss(HUSH, HIT['boom'], t))
     elif n == 'boom': a = aft('boom'); hit(HIT['boom'], 165, 3.6); buzz_(2 + 20 * np.exp(-a * 2.6)); fl = .55 * dec('boom', 12); flc = (1, .86, .95); ub = .01 + .34 * np.exp(-a * 5.5) + out(.10, 3); z = 1.05 + .20 * dec('boom', 5); ca = 2 + 13 * dec('boom', 2.8); cx, cy = 540, 760
     elif n == 'why': z = 1.03 + .012 * q; ca = .6; ub = .05 * np.exp(-k / 2) + out(.24); hit(HIT['hat'], 90, 7); z += .10 * dec('hat', 8); ca += 4 * dec('hat', 7)
-    elif n == 'tip': word(img, 'HIC!', 240, 540, 1590, t, HIT['ghop'], w0('ice') - .55, 6, GRN, jit('ghop', 12), i, .08); wp = (inn(900), 0) if k < 8 else (0, 0); hit(HIT['ice'], 120, 5.5); hit(HIT['ghop'], 45, 8); z = 1.05 + .05 * dec('ghop', 8) + .16 * dec('ice', 6.5); ca = 1.2 + 8 * dec('ice', 6); ub = .12 * dec('ice', 7) + out(.30); cy = 1000; hit(w0('prom'), 26, 8)
+    elif n == 'tip': wp = (inn(900), 0) if k < 8 else (0, 0); hit(HIT['ice'], 120, 5.5); hit(HIT['ghop'], 45, 8); z = 1.05 + .05 * dec('ghop', 8) + .16 * dec('ice', 6.5); ca = 1.2 + 8 * dec('ice', 6); ub = .12 * dec('ice', 7) + out(.30); cy = 1000; hit(w0('prom'), 26, 8)
     elif n == 'free': a = aft('opens'); buzz_(2 + 4 * (a > 0)); ub = .20 * np.exp(-k / 2.5) + .12 * dec('opens', 6) + .07 * (a > .2) + out(.34, 6); hit(HIT['opens'], 70, 6); z = 1.05 + .10 * dec('opens', 6); ca = 2 + 5 * dec('opens', 6); r += 1.4 * np.sin(q * 6) * (a > 0)
     elif n == 'man':
         wp = (0, inn(700)); z = 1.04; ca = 1.; buzz_(1); ub = out(.26)
@@ -116,7 +116,7 @@ def overlay(img, i, t, n, k, K, q):
     X = hp(shot(i)[1], shot(i)[2]); aft = lambda h: t - HIT[h]; jit = lambda h, a=9: a * np.exp(-max(t - HIT[h], 0) * 5); jw = lambda e, a=12: a * np.exp(-max(t - w0(e), 0) * 5); L_ = K / FPS; GRN, RED, YEL, ORA, CYA, WHT, BLU = (150, 255, 60), (255, 52, 30), (255, 214, 10), (255, 130, 20), (130, 230, 255), (255, 255, 255), (70, 180, 255)
     draw_count(img, t, i)
     if t < T('soda') - .02: hud.badge(img, t)
-    if n == 'open': word(img, 'HIC!', 380, 540, 1580, t, HIT['cold'], w0('air', .9) - .42, -8, YEL, jit('cold', 24) + 2, i, .05); you(img, X[0], X[1], X[2], q, w0('air', .9) - T('open') - .40, HIT['hic0'] - T('open') - .06, -1, 1, by_=1500); word(img, 'HIC!', 460, 540, 1560, t, HIT['hic0'], 99, -8, YEL, jit('hic0', 24) + 3, i, .08)
+    if n == 'open': word(img, 'HIC!', 380, 540, 1580, t, HIT['cold'], w0('air', .9) - .42, -8, YEL, jit('cold', 24) + 2, i, .05); you(img, X[0], X[1], X[2], q, w0('air', .9) - T('open') - .40, HIT['hic0'] - T('open') - .06, -1, 1, by_=1500); word(img, 'HIC!', 460, 540, 1655, t, HIT['hic0'], 99, -8, YEL, jit('hic0', 24) + 3, i, .08)
     if n == 'soda': t < w0('way', HIT['fast']) and you(img, X[0], X[1], X[2], q, .10, 9, 1, 1); word(img, 'TOO FAST!', 262, 540, 1610, t, max(HIT['fast'], w0('way')) + .02, 99, -5, GRN, jit('fast', 12) + 4, i, .10)
     if n == 'belly': tag(img, 'STOMACH', 560, 1190, 360, 1560, q, w0('ball') - T('belly') - .45, HIT['bump'] - T('belly') - .05, (255, 130, 190), 130); word(img, 'BUMP!', 330, 540, 1600, t, HIT['bump'], w0('mus') - .04, -7, YEL, jit('bump', 18), i, .09); tag(img, 'GIANT MUSCLE', 600, 760, 560, 1600, q, w0('mus') - T('belly') - .02, 99, RED, 150)
     if n == 'zap': word(img, 'ZAP!', 420, 540, 1590, t, HIT['zap'], w0('craz') + .30, -8, YEL, jit('zap', 22) + 5, i, .09); word(img, 'YANK!', 390, 540, 1590, t, HIT['yank'], 99, 5, RED, jit('yank', 22) + 2, i, .09)
@@ -130,7 +130,7 @@ def overlay(img, i, t, n, k, K, q):
             if W3[j_] <= t < W3[j_ + 1]: q_ = t - W3[j_]; hud.paste(img, T_((dg,), 560, .08, (YEL, ORA, RED)[j_]), 640, 1530, (1 + 1.0 * max(0, 1 - q_ / .10) ** 2) * (1 + .10 * q_), min(1, .3 + q_ / .06), (-5, 4, -3)[j_])
     if n == 'boom': word(img, 'HIC!', 560, 560, 1600, t, HIT['boom'], 99, -7, YEL, jit('boom', 28) + 4, i, .10)
     if n == 'why': word(img, 'NOBODY', 270, 540, 1470, t, w0('nob'), 99, -4, WHT, jw('nob', 10), i, .10); word(img, 'KNOWS!', 300, 540, 1745, t, w0('nob') + .26, 99, -4, YEL, 1, i, .10)
-    if n == 'tip': word(img, 'ICE WATER!', 212, 540, 1610, t, HIT['ice'], w0('prom') - .04, -6, CYA, jit('ice', 16) + 1, i, .09); word(img, 'NO PROMISES!', 180, 540, 1610, t, w0('prom'), 99, 4, YEL, jw('prom', 8), i, .10)
+    if n == 'tip': word(img, 'HIC!', 300, 540, 1610, t, HIT['ghop'], w0('ice') - .45, 6, GRN, jit('ghop', 12), i, .08); word(img, 'ICE WATER!', 212, 540, 1610, t, HIT['ice'], w0('prom') - .04, -6, CYA, jit('ice', 16) + 1, i, .09); word(img, 'NO PROMISES!', 180, 540, 1610, t, w0('prom'), 99, 4, YEL, jw('prom', 8), i, .10)
     if n == 'free': you(img, X[0], X[1], X[2], q, HIT['opens'] - T('free') + .10, w0('free') - T('free') + .25, SIDE('free'), 1); word(img, 'BYE BYE!', 290, 540, 1600, t, w0('bye'), 99, -5, YEL, 5, i, .10)
     if n == 'man':
         H0, H1 = HIT['hops'][0], HIT['hops'][-1]; u = float(np.clip((t - H0) / max(.1, H1 - H0), 0, 1)); stamp(img, 'TRUE STORY', 560, 1440, t, T('man') + .20, YEL, 130, 5); word(img, str(int(round(1922 + 68 * u))), 330, 520, 1690, t, T('man') + .12, 99, -4, WHT if u < 1 else RED, 5 * (0 < u < 1), i, .10)

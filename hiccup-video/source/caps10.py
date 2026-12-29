@@ -11,7 +11,7 @@ for k in [o['id'] for o in sorted(VO.values(),key=lambda o:o['t']) if o['id'] in
         m=sum(len(l.split()) for l in G); starts.append((k,i,T[i],T[i:i+m],G)); i+=m
 for q,(k,i,t0,T,G) in enumerate(starts):
     if G[0] in HIDE: continue      # the giant word shows these
-    o=VO[k]; e=o['t']+o['d']+.25; nx=starts[q+1][2] if q+1<len(starts) else tl.DUR-.1; end=min(nx,e if nx>e else nx); T=list(T); T[0]=max(0,T[0]-.05)
+    o=VO[k]; e=o['t']+o['d']+.25; nx=starts[q+1][2] if q+1<len(starts) else tl.DUR-.1; end=min(nx-.05,e); T=list(T); T[0]=max(0,T[0]-.05)
     for j in range(len(T)):
         a=T[j]; b=T[j+1] if j+1<len(T) else end-.05*(nx<=e); L=[];c=0
         for l in G:
