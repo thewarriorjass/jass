@@ -47,10 +47,13 @@ def yawnsnd(d): t = T(d); f = np.interp(t, [0, d * .35, d], [190, 330, 120]); p 
 # ================= 1 open: air, a giant face, HIC
 h = H_['hic0']; e = E_('open'); fx.add(boom(1.1, 92, 32), 0, .62); fx.add(whoosh(.4, 300, 6000, .8), 0, .30); fx.add(wind(e, 300, 2600, .4), 0, .22, rev=HALL); fx.add(ding(1318, .7), .10, .12, .3, HALL); fx.add(ding(1760, .7), .22, .10, -.3, HALL)
 fx.add(air(.5, 200, 3600, lambda u: u ** 1.6), h - .52, .42, 0, HALL); fx.add(norm(riser(max(.4, h - .9), 90, 1300)), .9, .22); pump(.5, h - .1, .6, 1., .30, .14); hit(h, 1.3); hop(h, 1.1); fx.add(boing(.9, 150), h + .04, .36, 0, HALL); fx.add(whoosh(.5, 5000, 400, .4), h + .05, .3)
+hop(H_['cold'], .9); hit(H_['cold'], .9); fx.add(boing(.6, 180), H_['cold'] + .03, .3, 0, ROOM); fx.add(whoosh(.35, 5000, 500, .3), H_['cold'] + .03, .35)
+fx.add(gulp(), ST['belly'] - .12, .7, 0, WET); fx.add(bp(nz(.7), 250, 2200) * np.sin(np.pi * T(.7) / .7) ** 2 * .8, ST['belly'] - .35, .5, 0, WET)
+for t0 in ST['belly'] + rng.uniform(-.25, .35, 16): fx.add(bubble(), t0, rng.uniform(.2, .45), rng.uniform(-.8, .8), WET)
 # ================= 2 soda
-q = ST['soda']; h = H_['fast']; e = E_('soda'); fx.add(boom(.8, 88, 34), q, .5); fx.add(fizz(e - q), q, .30, 0, ROOM); fx.add(ding(2349, .5), q + .06, .16, .3, HALL); hit(h, .7)
-for k, t0 in enumerate(np.arange(h, e - .08, .147)): fx.add(gulp(), t0, .62, (-1) ** k * .2, ROOM); fx.add(bubble(), t0 + .06, .30, (-1) ** k * .6, WET)
-fx.add(norm(riser(e - h, 140, 1500)), h, .16); cutw('belly')
+q = ST['soda']; h = H_['fast']; e = E_('soda'); fx.add(boom(.8, 88, 34), q, .5); fx.add(fizz(e - q), q, .15, 0, ROOM); fx.add(ding(2349, .5), q + .06, .16, .3, HALL); hit(h, .7)
+for k, t0 in enumerate(np.arange(h, e - .08, .147)): fx.add(gulp(), t0, .40, (-1) ** k * .2, ROOM); fx.add(bubble(), t0 + .06, .18, (-1) ** k * .6, WET)
+fx.add(norm(riser(e - h, 140, 1500)), h, .08); cutw('belly')
 # ================= 3 belly: balloon rubber, then the bump
 q = ST['belly']; h = H_['bump']; b = w0('ball', h - .8); fx.add(boom(.9, 80, 30), q, .5); fx.add(rubber(max(.4, h - q - .1), 55, 240), q + .05, .24, 0, ROOM); fx.add(squirt(.6), b - .1, .30, 0, WET); fx.add(fizz(E_('belly') - q), q, .22); drops(q, h, 14)
 for t0 in np.sort(rng.uniform(q, h, 16)): fx.add(bubble(), t0, rng.uniform(.12, .30), rng.uniform(-.8, .8), WET)
@@ -94,6 +97,8 @@ for k, h in enumerate(H_['hops']):
 c0 = H_['hops'][0]; [fx.add(norm(bp(nz(.012), 1800, 8000)), t0, .16, -.5, ROOM) for t0 in np.arange(c0, H_['hops'][-1], .045)]; bell(H_['hops'][-1], .3); cutw('doc')
 # ================= 15 doctor
 q = ST['doc']; h = H_['doc']; fx.add(boom(.5, 92, 40), q, .3); [fx.add(ding(f_, .2), t0, .13, 0, ROOM) for t0, f_ in ((q + .2, 784), (w0('two', q + .75), 988))]; pump(q + .1, h - .1, .6, .9, .34, .24); fx.add(whoosh(.3, 300, 7000, .95), h - .28, .45); hit(h, .8); fx.add(metal(.8), h, .34, rev=HALL); pump(h + .15, E_('doc'), 1., 1., .30, .24); cutw('next')
+hop(H_['dhic'], 1.05); hit(H_['dhic'], 1.0); bell(H_['dhic'] + .05, .2); fx.add(metal(.6), H_['dhic'] + .06, .3, rev=HALL)
+fx.add(hicsnd(), H_['ghop'], .34, .1, ROOM); fx.add(boing(.4, 260), H_['ghop'] + .02, .24, 0, ROOM); fx.add(thump(300, 110, .10, 5, .4), H_['ghop'] + .28, .4, 0, ROOM)
 # ================= 16 the yawn, 17 subscribe, hic, 18 loop
 q = ST['next']; a = H_['yawn']; h = H_['hic']; fx.add(boom(1.1, 80, 28), q, .5); [fx.add(ding(f_, .8), q + .1 + .16 * k, .10, (-1) ** k * .5, HALL) for k, f_ in enumerate((1047, 1319, 1568, 2093))]; fx.add(yawnsnd(.95), a + .42, .24, 0, HALL, .4); fx.add(air(max(.6, ST['sub'] - a), 200, 3000, lambda u: u), a - .10, .20, 0, HALL); fx.add(whoosh(.30, 300, 6500, .85), ST['sub'] - .26, .34)
 if 'sub' in EV and EV['sub'] < h: s0 = EV['sub']; fx.add(wet(.10, 420, 900), s0, .35); c = T(.06); fx.add(norm(bp(nz(.06), 1500, 8000) * np.exp(-c * 120) + 1.3 * np.sin(2 * np.pi * 230 * c) * np.exp(-c * 70)), s0 + .62, .75, rev=ROOM); fx.add(ding(2093, 1.1), s0 + .68, .20, .3, HALL); fx.add(ding(2637, 1.), s0 + .80, .16, -.3, HALL)
@@ -107,8 +112,8 @@ def sting(t0, n, d=1., cut=5000, g=.36): mu.add(stab(n, d, cut), t0, g, rev=HALL
 def oom(a, b, root=98., g=.22):
     """bouncy tuba and chord, for the farm"""
     for k, t0 in enumerate(np.arange(a, b - .05, B)): mu.add(bass(root * (1, .749)[k % 2], .24, 700), t0, g * 1.5); mu.add(stab((root * 2, root * 2.52, root * 3), .12, 3600), t0 + B / 2, g, (-1) ** k * .4, ROOM)
-h = H_['hic0']; sting(0, (82.4, 164.8, 246.9, 329.6), .7, 5000, .30); groove(0, h - .30, 1.); arps(0, h - .30, .09); rise(h - .7, h - .03, (61.7, 65.4, 92.5), 2100, .22, 1.2, True, 4); sting(h, (98., 196., 246.9, 293.7, 392.), .9, 6000, .42); groove(h, ST['soda'] - .02, 1.2, 49.)
-h = H_['fast']; groove(ST['soda'], h - .02, 1.0, 55.); sting(h, (110., 220., 277.2, 329.6), .7, 5500, .30); groove(h, ST['belly'] - .02, 1.25, 55.); arps(h, ST['belly'] - .05, .13, 1.122)
+h = H_['hic0']; sting(H_['cold'], (82.4, 164.8, 246.9, 329.6), .7, 5000, .30); groove(0, h - .30, 1.); arps(0, h - .30, .09); rise(h - .7, h - .03, (61.7, 65.4, 92.5), 2100, .22, 1.2, True, 4); sting(h, (98., 196., 246.9, 293.7, 392.), .9, 6000, .42); groove(h, ST['soda'] - .02, 1.2, 49.)
+h = H_['fast']; groove(ST['soda'], h - .02, .85, 55.); sting(h, (110., 220., 277.2, 329.6), .7, 4000, .18); groove(h, ST['belly'] - .02, .95, 55.); arps(h, ST['belly'] - .05, .06, 1.122)
 h = H_['bump']; groove(ST['belly'], h - .05, 1., 49.); rise(w0('ball', h - .8), h - .04, (73.4, 77.8, 110.), 1900, .22, 1.2, True, 4); sting(h, (98., 196., 233.1, 293.7), .9, 5500, .38); groove(h, ST['zap'] - .02, 1.1, 49.)
 h = H_['zap']; y = H_['yank']; sting(h, (87.3, 174.6, 207.7, 261.6, 349.2), .8, 6000, .38); groove(h, y - .05, 1.25, 43.7); arps(h, y - .1, .13, 1.06); rise(h + .2, y - .04, (55., 58.3, 82.4), 1900, .22, 1.2, True, 5); sting(y, (82.4, 87.3, 164.8, 174.6), 1.1, 6000, .42); groove(y, ST['suck'] - .02, 1.2, 41.2)
 h = H_['slam']; groove(ST['suck'], ST['gate'] - .02, 1.35, 49.); arps(ST['suck'], ST['gate'] - .04, .15, 1.5); rise(ST['gate'], h - .04, (61.7, 65.4, 92.5, 130.8), 2500, .30, 1.2, True, 6); sting(h, (82.4, 87.3, 164.8, 174.6, 329.6), 1.2, 6000, .46); a = w0('thehic', h + .9); groove(a, ST['cards'] - .02, 1.1, 49.); sting(a, (98., 196., 246.9, 293.7), .5, 5500, .32)

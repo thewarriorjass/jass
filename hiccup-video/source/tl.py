@@ -19,7 +19,7 @@ def shot(i):
 
 def at(n, s): return ST[n] + s - (A0[n] - BASE.get(n, 0)) / FPS      # film time of a scene time
 c = {k: [float(x) for x in str(v).split(',')] for k, v in CUE.items()}
-_of = dict(hic0=('open', 'H1HIC'), fast=('soda', 'H2FAST'), bump=('belly', 'H3BUMP'), zap=('zap', 'H3ZAP'), yank=('zap', 'H3YANK'), slam=('gate', 'H5GATE'), cards=('cards', 'H7HIC'), cake=('cake', 'H7CAKE'), hat=('why', 'H8HAT'), ice=('tip', 'H11ICE'), opens=('free', 'H5OPEN'), hop=('man', 'H13T1'), doc=('doc', 'H14DOC'), yawn=('next', 'H16Y'), hic=('sub', 'H16HIC'))
+_of = dict(cold=('open', 'H1H0'), dhic=('doc', 'H14HIC'), ghop=('tip', 'H11HOP'), hic0=('open', 'H1HIC'), fast=('soda', 'H2FAST'), bump=('belly', 'H3BUMP'), zap=('zap', 'H3ZAP'), yank=('zap', 'H3YANK'), slam=('gate', 'H5GATE'), cards=('cards', 'H7HIC'), cake=('cake', 'H7CAKE'), hat=('why', 'H8HAT'), ice=('tip', 'H11ICE'), opens=('free', 'H5OPEN'), hop=('man', 'H13T1'), doc=('doc', 'H14DOC'), yawn=('next', 'H16Y'), hic=('sub', 'H16HIC'))
 HIT = {k: at(n, c[q][0]) for k, (n, q) in _of.items() if n in ST and q in c}; HIT['boom'] = ST['boom']; HIT['end'] = DUR
 _p = float(CUE['H13PER']); HIT['hops'] = [HIT['hop'] + _p * i for i in range(int((LEN['man'] + 4 / FPS - float(CUE['H13T1'])) / _p) + 1)]
 HUSH = ST['boom'] - float(CUE.get('HUSH', .32))                             # everything goes quiet just before the big one
