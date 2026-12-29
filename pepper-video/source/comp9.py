@@ -118,7 +118,7 @@ def flames(img, t, h, a=1., seed=0, y1=1980, sp=1.):
     """a wall of real simulated fire standing on the lower edge of the screen, h pixels tall"""
     if h < 30 or a < .02: return img
     C = clip('wall'); q = C[int(t * 30 * sp + seed * 37) % len(C)].astype(np.float32) / 255; q = np.roll(q, seed * 131, 1); hh = int(max(h, 1000)); q = cv2.resize(np.concatenate([q, q, q[:, :96]], 1), (1296, hh), interpolation=cv2.INTER_CUBIC)[:, 90:90 + W]; g = np.zeros((H, W), np.float32); y0 = int(y1 - hh); s0 = max(0, -y0); e = min(H, y1); g[max(0, y0):e] = q[s0:s0 + e - max(0, y0)]
-    up = np.clip((y1 - YY) / h, 0, 3); g = np.clip(np.clip(g, 0, 1) * (1 - .55 * np.minimum(up, 1)) - .85 * np.clip(up - .35, 0, 2) ** 1.5 * (hh > h), 0, 1); al = (np.clip(g * 2.3, 0, 1) * a)[..., None]; gl = cv2.resize(cv2.GaussianBlur(cv2.resize(g, (W // 8, H // 8), interpolation=cv2.INTER_AREA), (0, 0), 9), (W, H)); return img * (1 - al) + firecol(g) * al + (gl * a * .55)[..., None] * np.array([1., .22, .02], np.float32)
+    up = np.clip((y1 - YY) / h, 0, 3); g = np.clip(np.clip(g, 0, 1) * (1 - .55 * np.minimum(up, 1)) - .85 * np.clip(up - .35, 0, 2) ** 1.5 * (hh > h), 0, 1); al = (ss(.10, .42, g) * a)[..., None]; gl = cv2.resize(cv2.GaussianBlur(cv2.resize(g, (W // 8, H // 8), interpolation=cv2.INTER_AREA), (0, 0), 9), (W, H)); return img * (1 - al) + firecol(g) * al + (gl * a * .55)[..., None] * np.array([1., .22, .02], np.float32)
 
 
 @lru_cache(1)
@@ -313,7 +313,7 @@ def overlay(img, i, t, n, k, K, q):
         W3 = [w0('n3', T('head') + .02), w0('n2', T('head') + .6), w0('n1', T('head') + 1.2), 99]
         for j_, dg in enumerate('321'):
             if W3[j_] <= t < W3[j_ + 1]: q_ = t - W3[j_]; hud.paste(img, T_((dg,), 620, .08, (YEL, ORA, RED)[j_]), 570, 1480, (1 + 1.0 * max(0, 1 - q_ / .10) ** 2) * (1 + .10 * q_), min(1, .3 + q_ / .06), (-5, 4, -3)[j_])
-    if n == 'fire': a_ = w0('aah', HIT['fire'] + .7); word(img, 'FIRE!', 470, 540, 330, t, HIT['fire'], HIT['fire'] + .92, -6, YEL, jit('fire', 24) + 5, i, .10); word(img, 'AAAAAAH!', 250, 540, 1660, t, a_, 99, -4, WHT, 16, i, .12)
+    if n == 'fire': a_ = w0('aah', HIT['fire'] + .7); word(img, 'FIRE!', 470, 540, 330, t, HIT['fire'], HIT['fire'] + .92, -6, YEL, jit('fire', 24) + 5, i, .10); word(img, 'AAAAAAH!', 225, 540, 1735, t, a_, 99, -4, WHT, 16, i, .12)
     if n == 'calm': word(img, 'NO FIRE.', 250, 540, 1600, t, w0('noth'), w0('trick') - .03, -4, GRN, 1, i, .10); word(img, 'A TRICK!', 270, 540, 1600, t, w0('trick'), 99, 5, YEL, jw('trick', 12) + 1, i, .10)
     if n == 'sweat':
         for j_, (e_, s_, c_, r_) in enumerate((('sweat', 'SWEAT!', CYA, -6), ('tears', 'TEARS!', BLU, 6), ('snot', 'SNOT!', GRN, -7))): word(img, s_, (300, 310, 400)[j_], 540, 1610, t, w0(e_), w0(('tears', 'snot', 'zz')[j_]) - .03, r_, c_, jw(e_, 14) + 2, i, .09)
