@@ -70,7 +70,7 @@ def frame(i, ui=True):
         for e_ in ('n3', 'n2', 'n1'): z += .05 * dw(e_, 7); hit(w0(e_), 34, 8); ca += 3 * dw(e_, 6)
         if t >= HUSH: z += .07 * float(ss(HUSH, HIT['boom'], t))
     elif n == 'boom': a = aft('boom'); hit(HIT['boom'], 165, 3.6); buzz_(2 + 20 * np.exp(-a * 2.6)); fl = .55 * dec('boom', 12); flc = (1, .86, .95); ub = .01 + .34 * np.exp(-a * 5.5) + out(.10, 3); z = 1.05 + .20 * dec('boom', 5); ca = 2 + 13 * dec('boom', 2.8); cx, cy = 540, 760
-    elif n == 'why': z = 1.03 + .012 * q; ca = .6; ub = .05 * np.exp(-k / 2) + out(.24); hit(HIT['hat'], 90, 7); z += .10 * dec('hat', 8); ca += 4 * dec('hat', 7)
+    elif n == 'why': u = t - w0('nob'); z = 1.03 + .012 * q + (.12 * float(ss(0, 1.35, u)) if u > 0 else 0); r += 2.2 * np.sin(u * 5.2) * float(ss(0, .3, u)); z += sum(.018 * np.exp(-(t - x_) * 9) for x_ in QT() if t >= x_); ca = .6; ub = .05 * np.exp(-k / 2) + .10 * dw('nob', 7) + out(.24); hit(HIT['hat'], 90, 7); hit(w0('nob'), 60, 7); z += .10 * dec('hat', 8); ca += 4 * dec('hat', 7)
     elif n == 'tip': wp = (inn(900), 0) if k < 8 else (0, 0); hit(HIT['ice'], 120, 5.5); hit(HIT['ghop'], 45, 8); z = 1.05 + .05 * dec('ghop', 8) + .16 * dec('ice', 6.5); ca = 1.2 + 8 * dec('ice', 6); ub = .12 * dec('ice', 7) + out(.30); cy = 1000; hit(w0('prom'), 26, 8)
     elif n == 'free': a = aft('opens'); buzz_(2 + 4 * (a > 0)); ub = .20 * np.exp(-k / 2.5) + .12 * dec('opens', 6) + .07 * (a > .2) + out(.34, 6); hit(HIT['opens'], 70, 6); z = 1.05 + .10 * dec('opens', 6); ca = 2 + 5 * dec('opens', 6); r += 1.4 * np.sin(q * 6) * (a > 0)
     elif n == 'man':
@@ -112,6 +112,17 @@ def stamp(img, s, x, y, t, t0, col, size=200, rot=-10):
     u = min(1, (t - t0) / .10); hud.paste(img, T_((s,), size, .10, col), x, y, 1 + 1.6 * (1 - u) ** 2, min(1, .3 + u), rot)
 
 
+QT = lambda: [EV.get('nob', 99) + .08 + .125 * j for j in range(7)]
+QP = [(935, 640, 380, 12), (150, 985, 400, -14), (900, 235, 300, 16), (165, 300, 340, -12), (965, 1060, 330, 20), (350, 160, 230, -20), (720, 150, 220, 10)]
+def qmarks(img, t):
+    """question marks pop out from behind the head, one after the other, and keep wobbling and drifting outward"""
+    col = [(255, 214, 10), (60, 225, 255), (255, 70, 150), (150, 255, 60), (255, 130, 20), (255, 255, 255), (60, 225, 255), (255, 214, 10), (255, 70, 150)]
+    for j, (x, y, sz, ro) in enumerate(QP):
+        e = t - QT()[j]
+        if e < 0: continue
+        u = min(1, e / .16); u = 1 - (1 - u) ** 3; X, Y = 540 + (x - 540) * (u + .05 * e), 640 + (y - 640) * (u + .05 * e); hud.paste(img, T_(('?',), sz, .13, col[j]), X, Y + 14 * np.sin(e * 9 + j), max(.05, u) * (1 + .35 * np.exp(-e * 8) * np.cos(e * 26)), min(1, e / .05 + .3), ro + 13 * np.sin(e * 8 + j * 1.7))
+
+
 def overlay(img, i, t, n, k, K, q):
     X = hp(shot(i)[1], shot(i)[2]); aft = lambda h: t - HIT[h]; jit = lambda h, a=9: a * np.exp(-max(t - HIT[h], 0) * 5); jw = lambda e, a=12: a * np.exp(-max(t - w0(e), 0) * 5); L_ = K / FPS; GRN, RED, YEL, ORA, CYA, WHT, BLU = (150, 255, 60), (255, 52, 30), (255, 214, 10), (255, 130, 20), (130, 230, 255), (255, 255, 255), (70, 180, 255)
     draw_count(img, t, i)
@@ -129,6 +140,7 @@ def overlay(img, i, t, n, k, K, q):
         for j_, dg in enumerate('321'):
             if W3[j_] <= t < W3[j_ + 1]: q_ = t - W3[j_]; hud.paste(img, T_((dg,), 560, .08, (YEL, ORA, RED)[j_]), 640, 1530, (1 + 1.0 * max(0, 1 - q_ / .10) ** 2) * (1 + .10 * q_), min(1, .3 + q_ / .06), (-5, 4, -3)[j_])
     if n == 'boom': word(img, 'HIC!', 560, 560, 1600, t, HIT['boom'], 99, -7, YEL, jit('boom', 28) + 4, i, .10)
+    if n == 'why': qmarks(img, t)
     if n == 'why': word(img, 'NOBODY', 270, 540, 1470, t, w0('nob'), 99, -4, WHT, jw('nob', 10), i, .10); word(img, 'KNOWS!', 300, 540, 1745, t, w0('nob') + .26, 99, -4, YEL, 1, i, .10)
     if n == 'tip': word(img, 'HIC!', 300, 540, 1610, t, HIT['ghop'], w0('ice') - .45, 6, GRN, jit('ghop', 12), i, .08); word(img, 'ICE WATER!', 212, 540, 1610, t, HIT['ice'], w0('prom') - .04, -6, CYA, jit('ice', 16) + 1, i, .09); word(img, 'NO PROMISES!', 180, 540, 1610, t, w0('prom'), 99, 4, YEL, jw('prom', 8), i, .10)
     if n == 'free': you(img, X[0], X[1], X[2], q, HIT['opens'] - T('free') + .10, w0('free') - T('free') + .25, SIDE('free'), 1); word(img, 'BYE BYE!', 290, 540, 1600, t, w0('bye'), 99, -5, YEL, 5, i, .10)

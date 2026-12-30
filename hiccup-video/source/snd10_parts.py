@@ -86,6 +86,8 @@ for k, t0 in enumerate(np.sort(q + rng.uniform(0, .5, 9))): fx.add(thump(rng.uni
 for t0 in np.arange(q + .62, E_('why') - .3, .66):
     for j_ in range(3): fx.add(beep(4300, .028), t0 + j_ * .048, .045, .5, HALL, .5)
 fx.add(norm(sweep(.55, 1500, 420, 1., (1, 2)) * np.linspace(.2, 1, int(.55 * SR))), h - .56, .16, 0, HALL); hit(h, .55); fx.add(thump(180, 55, .3, 5, .4), h, 1., 0, ROOM); fx.add(boing(.7, 190), h + .03, .40, 0, ROOM); [fx.add(ding(f_, .25), h + .14 + .11 * k, .10, .3, ROOM) for k, f_ in enumerate((1568, 1319))]; cutw('tip')
+def qpop(f): t = T(.13); return norm(np.sin(2 * np.pi * np.cumsum(f * (1 + 1.3 * t / .13)) / SR) * np.minimum(1, t / .003) * np.exp(-t * 26))
+for j_, f_ in enumerate((330, 370, 415, 466, 523, 587, 659)): fx.add(qpop(f_), w0('nob', 99) + .08 + .125 * j_, .20, (.6, -.6, .5, -.5, .6, -.3, .3, -.7, .7)[j_], ROOM)
 # ================= 12 ice water
 q = ST['tip']; h = H_['ice']; fx.add(whoosh(.3, 300, 7000, .95), h - .28, .46, .4); fx.add(norm(riser(max(.3, h - q), 120, 1200)), q, .16); fx.add(fizz(max(.3, h - q)), q, .25); hit(h, 1.); fx.add(shing(2900, .8), h, .30, 0, HALL); fx.add(thump(320, 120, .14, 5, .4), h, .7, 0, ROOM); fx.add(splat(), h + .02, .9, rev=WET); fx.add(squirt(.6), h + .02, .4, -.3, WET); drops(h, E_('tip'), 22, .1, .26); [fx.add(ding(rng.uniform(2200, 4200), .16), h + .05 + .05 * k, .16, rng.uniform(-.7, .7), ROOM) for k in range(9)]; ding2(h + .06, .13)
 # ================= 13 the gate opens

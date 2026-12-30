@@ -187,6 +187,7 @@ Before writing anything, look at the reference: make a contact sheet of the fini
 - (#10) In a red tunnel, pale and pink rings along the wall give speed and depth that wall texture alone does not.
 - (#10) A ride out of the body needs somewhere to arrive: end it in a bright sky, reached before the cut, not a small light at the end.
 - (#10) After the first complete rough cut, throw out the three weakest shots, even when they are good enough. The opening, the ice water and the doctor were all rebuilt that way, and each one got clearly better.
+- (#10) If the voice carries on while the picture calms down (a joke that needs a pause, "nobody knows"), let drawn things keep moving: `qmarks()` in `comp10_shots.py` pops up question marks one after the other with a rising sound, and it needs no new 3D frames.
 - (#10) Start with the event itself: the first hiccup hits on frame 2, before the first word, and snaps the camera from a close-up to the whole face. Compare two or three openings as strips of small frames (`strip.py`) before choosing.
 - (#10) A dull object shot (a glass on a table) comes alive with a face behind it that reacts: near, middle and far in one picture.
 - (#10) A fly-through instead of a cut: the camera dives into the soda, green with bubbles fills the picture, and it opens again in the stomach (`dive()` in `comp10_shots.py`).
