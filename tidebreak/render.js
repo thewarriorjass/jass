@@ -1,0 +1,15 @@
+// Offline export. node render.js <three dir> <out dir> <width> <fps> <workers> [from] [to]
+// Renders chunks in parallel headless browsers; finished chunks are skipped on re-run.
+const http = require('http'), fs = require('fs'), path = require('path'), { spawn } = require('child_process'), { chromium } = require('playwright');
+const [three, out, w = 1080, fps = 30, workers = 3, from = 0, to = 58] = process.argv.slice(2), W = +w, H = W * 16 / 9, F = +fps, C = 2;
+const page = `<!DOCTYPE html><style>@font-face{font-family:Syncopate;font-weight:700;src:url(/assets/syncopate-700.woff2)}</style><script type="importmap">{"imports":{"three":"/three/build/three.module.js","three/addons/":"/three/examples/jsm/"}}</script><canvas id=c></canvas><script type=module>import {createFilm} from '/src/film.js';const c=document.getElementById('c'),f=await createFilm(c,${W},${H});window.grab=t=>{f.frame(t);return c.toDataURL('image/jpeg',.97)};window.ready=1</script>`;
+const srv = http.createServer((q, s) => { const u = decodeURIComponent(q.url); if (u === '/') { s.setHeader('content-type', 'text/html'); return s.end(page); } const f = u.startsWith('/three/') ? three + u.slice(6) : __dirname + u; fs.readFile(f, (e, d) => { if (e) { s.writeHead(404); return s.end(); } s.setHeader('content-type', f.endsWith('.js') ? 'text/javascript' : 'application/octet-stream'); s.end(d); }); });
+srv.listen(0, async () => {
+  fs.mkdirSync(out, { recursive: true }); const jobs = []; for (let a = +from; a < +to; a += C) { const f = path.join(out, `c${String(Math.round(a * 100)).padStart(5, '0')}.mp4`); if (!fs.existsSync(f)) jobs.push([a, Math.min(+to, a + C), f]); }
+  const t0 = Date.now(); let done = 0; const work = async () => {
+    const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] }), p = await b.newPage(); p.on('pageerror', e => console.log('ERR', e.message)); await p.goto(`http://localhost:${srv.address().port}/`); await p.waitForFunction('window.ready', null, { timeout: 120000 });
+    for (let j; (j = jobs.shift());) { const [a, z, f] = j, ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-c:v', 'mjpeg', '-framerate', F, '-i', '-', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '11', '-pix_fmt', 'yuv420p', '-threads', '1', f + '.part.mp4'], { stdio: ['pipe', 'inherit', 'inherit'] }), end = new Promise(r => ff.on('close', r));
+      for (let i = Math.round(a * F); i < Math.round(z * F); i++) { const d = await p.evaluate(t => window.grab(t), i / F); if (!ff.stdin.write(Buffer.from(d.slice(23), 'base64'))) await new Promise(r => ff.stdin.once('drain', r)); done++; }
+      ff.stdin.end(); await end; fs.renameSync(f + '.part.mp4', f); console.log(path.basename(f), done, 'frames', ((Date.now() - t0) / 1000 / done).toFixed(2), 's/frame'); } await b.close(); };
+  await Promise.all(Array.from({ length: +workers }, work)); console.log('done', ((Date.now() - t0) / 60000).toFixed(1), 'min'); srv.close();
+});

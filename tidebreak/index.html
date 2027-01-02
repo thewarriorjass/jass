@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tidebreak</title>
+<meta name="claude:search" content="Tidebreak is a one-minute vertical animated fight film: two original fighters duel over a flooded plain under a shattered moon, ending in a huge energy beam clash. Watch the finished film with sound, or switch to live 3D, pause any moment and drag to orbit the camera around the frozen action. Cel-shaded anime-style short, martial arts energy battle.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syncopate:wght@700&family=Sora:wght@400;600&display=swap">
+<style>
+@font-face{font-family:Syncopate;font-weight:700;src:url(assets/syncopate-700.woff2)}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:#120d26;color:#f3efe6;font:16px/1.55 Sora,system-ui,sans-serif;color-scheme:dark;overflow-x:clip}
+main{display:grid;grid-template-columns:minmax(0,1fr);min-height:100vh}
+.stage{background:#07050f;display:grid;justify-items:center;align-content:center;gap:0}
+.frame{position:relative;width:min(100%,calc((100svh - 76px)*9/16));aspect-ratio:9/16;background:#0b0818;overflow:hidden;touch-action:pan-y}
+.frame video,.frame canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.live .frame{touch-action:none;cursor:grab}.live .frame:active{cursor:grabbing}
+.big{position:absolute;inset:0;width:100%;height:100%;border:0;background:none;color:inherit;cursor:pointer;display:grid;place-items:center}
+.big i{width:84px;height:84px;border-radius:50%;background:#f3efe6;display:grid;place-items:center}
+.big i::before{content:"";border:solid transparent;border-width:17px 0 17px 28px;border-left-color:#120d26;margin-left:7px}
+.note{position:absolute;left:12px;right:12px;bottom:12px;margin:0;font-size:14px;text-align:center;text-shadow:0 1px 6px #000;pointer-events:none}
+.bar{width:min(100%,calc((100svh - 76px)*9/16));height:76px;display:flex;align-items:center;gap:6px;padding:0 10px}
+button{font:inherit;color:inherit}
+.bar button{height:44px;min-width:44px;border:0;border-radius:8px;background:#2a2150;padding:0 12px;cursor:pointer;font-size:14px;font-weight:600;white-space:nowrap}
+.bar button:hover{background:#3a2f6b}
+input[type=range]{flex:1;height:44px;accent-color:#2dffb0;margin:0}
+:focus-visible{outline:3px solid #2dffb0;outline-offset:2px}
+.info{padding:36px 20px 48px;background:linear-gradient(#5a2348,#2b1a4a 46%,#120d26)}
+.in{max-width:560px;margin:auto}
+h1{font:700 clamp(30px,8.4vw,50px)/1.05 Syncopate,Sora,sans-serif;margin:0 0 14px;letter-spacing:-.02em;text-transform:uppercase}
+h2{font-size:19px;margin:0 0 2px;line-height:1.25}p{margin:0 0 18px;max-width:62ch}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:26px 0}
+.two img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;margin-bottom:10px;border-radius:6px}.two p{font-size:15px;margin:0}
+.modes{display:flex;gap:8px;margin:0 0 10px}.modes button{flex:1;min-height:52px;border:2px solid #f3efe6;border-radius:8px;background:none;font-weight:600;cursor:pointer}
+.modes button[aria-pressed=true]{background:#f3efe6;color:#1a1233}
+small{font-size:14px;opacity:.85;display:block}
+@media(min-width:900px){main{grid-template-columns:minmax(0,1.08fr) minmax(0,1fr)}.info{padding:48px;display:grid;align-content:center}.stage{position:sticky;top:0;height:100vh}}
+</style></head><body>
+<main>
+<section class="stage" id="stage" aria-label="Player">
+  <div class="frame" id="frame"><video id="vid" src="tidebreak.mp4" poster="assets/poster.jpg" playsinline preload="metadata"></video><canvas id="cv" hidden></canvas><button class="big" id="big" aria-label="Play"><i></i></button><p class="note" id="note" role="status"></p></div>
+  <div class="bar"><button id="play">Play</button><input id="seek" type="range" min="0" max="58" step="0.01" value="0" aria-label="Position in the film"><button id="mute" aria-pressed="false">Mute</button><button id="reset" hidden>Reset view</button></div>
+</section>
+<section class="info"><div class="in">
+  <h1>Tidebreak</h1>
+  <p>A one-minute duel on a drowned plain, under a moon that has already lost its fight.</p>
+  <div class="modes" role="group" aria-label="How to watch"><button id="mFilm" aria-pressed="true">Film</button><button id="mLive" aria-pressed="false">Live 3D</button></div>
+  <small>In live 3D, pause anywhere and drag to move the camera around the frozen moment. Scroll or pinch to zoom. It needs a reasonably strong graphics chip.</small>
+  <div class="two">
+    <div><img src="assets/iren.jpg" alt="Iren, a fighter with a long white braid, an indigo coat and jade marks under her eyes"><h2>Iren</h2><p>Keeper of the ring gates. She draws light into circles and pulls the lake through them.</p></div>
+    <div><img src="assets/karrow.jpg" alt="Karrow, an armoured warlord with a blank bone mask, one curved horn and a glowing vertical slit"><h2>Karrow</h2><p>A warlord behind a faceless mask. He fights with ember spears and a longbow of fire.</p></div>
+  </div>
+  <small>Contains bright flashes. Everything you see and hear is generated by code: models, motion, effects, score.</small>
+</div></section>
+</main>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.188.0/examples/jsm/"}}</script>
+<script type="module">
+{
+const $ = i => document.getElementById(i), vid = $('vid'), cv = $('cv'), seek = $('seek'), note = $('note'), frame = $('frame');
+const aud = new Audio(); let audReady = null;
+// Hosts without partial requests leave media unseekable; a blob copy always seeks.
+const blobSrc = async (m, url) => { const t = m.currentTime, b = await (await fetch(url)).blob(); await new Promise(r => { m.addEventListener('loadedmetadata', r, { once: true }); m.addEventListener('error', r, { once: true }); m.src = URL.createObjectURL(b); }); m.currentTime = t; };
+let vidBlob = null, wantT = 0;
+async function go(t) { wantT = t; const m = src(); if (m === vid && !(vid.seekable.length && vid.seekable.end(0) > 1)) { if (!vidBlob) { note.textContent = 'Loading the film'; vidBlob = blobSrc(vid, 'tidebreak.mp4').then(() => { note.textContent = ''; }); } await vidBlob; } m.currentTime = wantT; dirty = true; }
+let live = false, film = null, loading = null, dirty = true, view = { yaw: 0, pitch: 0, zoom: 1, keep: 1 }, drag = new Map(), pinch = 0, slow = [], lastT = 0;
+const sizes = [1080, 810, 720, 540, 432, 360]; let si = 0;
+const src = () => live ? aud : vid, now = () => src().currentTime;
+function ui() { const p = !src().paused; $('play').textContent = p ? 'Pause' : 'Play'; $('big').hidden = p || (live && now() > 0); $('mute').textContent = src().muted ? 'Unmute' : 'Mute'; $('mute').setAttribute('aria-pressed', src().muted); $('reset').hidden = !live || (!view.yaw && !view.pitch && view.zoom === 1); }
+function toggle() { const m = src(); if (m.paused) { if (m.ended || m.currentTime > 57.9) m.currentTime = 0; m.play().catch(() => { note.textContent = 'Playback was blocked. Press Play again.'; }); } else m.pause(); note.textContent = ''; }
+function fit() { const want = frame.clientWidth * Math.min(devicePixelRatio || 1, 2); si = Math.max(0, sizes.findIndex(s => s <= want * 1.15)); }
+async function setMode(l) {
+  if (l === live) return; let t = now(); src().pause(); live = l; $('mFilm').setAttribute('aria-pressed', !l); $('mLive').setAttribute('aria-pressed', l); $('stage').classList.toggle('live', l); vid.hidden = l; cv.hidden = !l; aud.muted = vid.muted;
+  if (l && !film) { note.textContent = 'Building the scene'; await new Promise(r => setTimeout(r, 60)); try { audReady ||= blobSrc(aud, 'assets/tidebreak.mp3'); await audReady; loading ||= import('./src/film.js').then(async m => { fit(); return m.createFilm(cv, sizes[si], sizes[si] * 16 / 9); }); film = await loading; if (t < .6) t = 8.07; note.textContent = 'Drag to look around, or press play'; } catch (e) { loading = null; await setMode(false); note.textContent = 'Live 3D could not start on this device, so here is the film instead.'; return; } }
+  go(t); ui();
+}
+function tick(ts) {
+  requestAnimationFrame(tick); if (!src().paused || document.activeElement !== seek) seek.value = now();
+  if (!live || !film) return; const playing = !aud.paused; if (!playing && !dirty) return; dirty = false; film.frame(now(), view);
+  if (playing) { slow.push(ts - lastT); if (slow.length > 30) { const a = slow.sort((x, y) => x - y)[15]; slow = []; if (a > 26 && si < sizes.length - 1) { si++; film.engine.size(sizes[si], Math.round(sizes[si] * 16 / 9)); } } } lastT = ts;
+}
+for (const m of [vid, aud]) for (const e of ['play', 'pause', 'ended', 'seeked', 'volumechange']) m.addEventListener(e, () => { dirty = true; ui(); });
+$('play').onclick = $('big').onclick = toggle; vid.onclick = toggle; $('mute').onclick = () => { vid.muted = aud.muted = !src().muted; };
+seek.oninput = () => go(+seek.value); $('mFilm').onclick = () => setMode(false); $('mLive').onclick = () => setMode(true);
+$('reset').onclick = () => { view = { yaw: 0, pitch: 0, zoom: 1, keep: 1 }; dirty = true; ui(); };
+const moved = () => { view.keep = 0; dirty = true; note.textContent = ''; ui(); };
+frame.addEventListener('pointerdown', e => { if (live && e.target === cv) { drag.set(e.pointerId, [e.clientX, e.clientY]); frame.setPointerCapture(e.pointerId); } });
+frame.addEventListener('pointermove', e => { const p = drag.get(e.pointerId); if (!p) return; const d = [e.clientX - p[0], e.clientY - p[1]]; drag.set(e.pointerId, [e.clientX, e.clientY]); if (drag.size === 1) { view.yaw -= d[0] * .008; view.pitch += d[1] * .006; } else { const [a, b] = [...drag.values()], L = Math.hypot(a[0] - b[0], a[1] - b[1]); if (pinch) view.zoom = Math.min(4, Math.max(.35, view.zoom * pinch / L)); pinch = L; } moved(); });
+for (const e of ['pointerup', 'pointercancel']) frame.addEventListener(e, x => { drag.delete(x.pointerId); pinch = 0; });
+frame.addEventListener('wheel', e => { if (!live) return; e.preventDefault(); view.zoom = Math.min(4, Math.max(.35, view.zoom * Math.exp(e.deltaY * .001))); moved(); }, { passive: false });
+addEventListener('keydown', e => { if (e.code === 'Space' && !/BUTTON|INPUT/.test(e.target.tagName)) { e.preventDefault(); toggle(); } });
+ui(); requestAnimationFrame(tick);
+}
+</script>
+</body></html>
